@@ -1,8 +1,8 @@
 import { defineConfig } from "vite"
-import stylelint from "vite-plugin-stylelint"
-import eslint from "vite-plugin-eslint"
+import checker from "vite-plugin-checker"
 
 export default defineConfig({
+  // 2024 issue: Deprecation Warning: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
   css: {
     preprocessorOptions: {
       scss: {
@@ -10,5 +10,20 @@ export default defineConfig({
       },
     },
   },
-  plugins: [stylelint(), eslint()],
+  plugins: [
+    checker({
+      typescript: true,
+      eslint: {
+        // this is the same linting command as you use in package.json
+        // without --fix of course!
+        lintCommand: "eslint .",
+        useFlatConfig: true,
+      },
+      stylelint: {
+        // this is the same linting command as you use in package.json
+        // without --fix of course!
+        lintCommand: "stylelint src/**/*.{css,scss}",
+      },
+    }),
+  ],
 })
