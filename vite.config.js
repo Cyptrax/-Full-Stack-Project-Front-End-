@@ -3,6 +3,16 @@ import checker from "vite-plugin-checker"
 
 export default defineConfig({
   // 2024 issue: Deprecation Warning: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+  root: "./src",
+  build: {
+    outDir: "../dist",
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        index: "./src/index.html",
+      },
+    },
+  },
   css: {
     preprocessorOptions: {
       scss: {
