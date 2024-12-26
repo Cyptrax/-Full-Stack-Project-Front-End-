@@ -56,7 +56,7 @@ loginForm.addEventListener("submit", function (e: SubmitEvent) {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   }
-  console.log(JSON.stringify(data))
+  // console.log(JSON.stringify(data))
   // console.log(data)
   postLogin(data)
     .then((json) => {

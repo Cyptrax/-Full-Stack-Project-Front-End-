@@ -109,7 +109,10 @@ export class FormValidator {
     errordiv.classList.add("hidden")
   }
 
-  showSummary(errors = this.errors): void {
+  showSummary(errors: Error[] = this.errors): void {
+    if (!Array.isArray(errors)) {
+      errors = [errors]
+    }
     errors.forEach((error) => {
       // const errorElement = this.createSummaryError(error)
       this.createSummaryError(error)
