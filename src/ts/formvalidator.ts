@@ -1,22 +1,7 @@
-type Field =
-  | HTMLInputElement
-  | HTMLTextAreaElement
-  | HTMLSelectElement
-  | NodeListOf<HTMLInputElement>
-
-interface UserValidator {
-  name: string
-  method: (field: Field) => boolean
-  message: string
-}
-
-interface Validator extends UserValidator {
-  field: Field
-}
-
+import { UserValidator, Validator } from "./validator-types.ts"
 type Error = Validator
 
-class FormValidator {
+export class FormValidator {
   validators: Validator[] = []
   errors: Error[] = []
   private form: HTMLFormElement
@@ -124,7 +109,10 @@ class FormValidator {
     errordiv.classList.add("hidden")
   }
 
-  showSummary(errors = this.errors): void {
+  showSummary(errors: Error[] = this.errors): void {
+    if (!Array.isArray(errors)) {
+      errors = [errors]
+    }
     errors.forEach((error) => {
       // const errorElement = this.createSummaryError(error)
       this.createSummaryError(error)
@@ -148,5 +136,3 @@ class FormValidator {
     return li
   }
 }
-
-export { FormValidator }
