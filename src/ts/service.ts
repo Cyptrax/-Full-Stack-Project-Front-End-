@@ -24,3 +24,7 @@ export const postLogin = function (payload: LoginPayload): Promise<string> {
     })
     .then((r: LoginResponse) => r.data)
 }
+
+export function getUsername(): string | null {
+  return localStorage.getItem("username")
+}
