@@ -3,7 +3,22 @@ export interface LoginResponse {
   data: string
 }
 
+export interface RegisterResponse {
+  message: string
+  data: string
+}
+
 export interface LoginPayload {
+  email: string
+  password: string
+}
+
+export interface RegisterPayload {
+  username: string
+  naam: string
+  achternaam: string
+  geboorte: Date
+  city: string
   email: string
   password: string
 }
@@ -23,4 +38,23 @@ export const postLogin = function (payload: LoginPayload): Promise<string> {
       } else return (await r.json()) as LoginResponse
     })
     .then((r: LoginResponse) => r.data)
+}
+
+export const postRegister = function (
+  payload: RegisterPayload,
+): Promise<string> {
+  return fetch(`http://localhost:8080/api/register/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-type": "application/json; charset=UTF-8",
+    },
+  })
+    .then(async (r) => {
+      if (!r.ok) {
+        const error = (await r.json()) as RegisterResponse
+        throw new Error(error.message)
+      } else return (await r.json()) as RegisterResponse
+    })
+    .then((r: RegisterResponse) => r.data)
 }
