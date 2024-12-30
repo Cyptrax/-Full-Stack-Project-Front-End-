@@ -2,6 +2,15 @@ import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
 import { LoginPayload, postLogin } from "./service.ts"
 
+const registerButton = document.getElementById(
+  "registreer-button",
+) as HTMLButtonElement | null
+if (registerButton) {
+  registerButton.addEventListener("click", function () {
+    window.location.href = "../register/"
+  })
+}
+
 const loginForm = document.querySelector("#login-form") as HTMLFormElement
 
 if (!loginForm) {
