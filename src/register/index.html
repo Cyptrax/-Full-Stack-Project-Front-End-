@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>register</title>
+  <link rel="stylesheet" href="../styles/style.scss">
+  <link rel="stylesheet" href="../styles/login.scss">
+
+  <script type="module" src="../ts/register.ts"></script>
+</head>
+<body>
+<header>
+  <a href="#main" class="skiplink">Skip to main content</a>
+  <nav>
+    <button aria-expanded="false" class="hamburger" id="menu">
+          <span aria-hidden="true" class="icon">
+            <span></span><span></span><span></span>
+          </span>
+      <span>Menu</span>
+    </button>
+
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../login/">login</a></li>
+      <li><a href="#">register</a></li>
+      <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="container" id="main">
+    <section>
+      <h1>Sign in</h1>
+      <form action="#" method="post" id="register-form">
+        <div
+          class="errorSummary hidden"
+          role="group"
+          aria-labelledby="errorSummary-heading"
+          tabindex="-1"
+          id="errorsummarytext"
+        >
+          <h2 id="errorSummary-heading">Er is een probleem</h2>
+          <ul class="ulSummary"></ul>
+        </div>
+
+
+        <div>
+          <label for="username">Username<span>*</span></label>
+          <input type="text" id="username" name="username">
+        </div>
+
+        <div>
+          <label for="naam">Naam<span>*</span></label>
+          <input type="text" id="naam" name="naam">
+        </div>
+        <div>
+          <label for="achternaam">Achternaam<span>*</span></label>
+          <input type="text" id="achternaam" name="achternaam">
+        </div>
+        <div>
+          <label for="geboorte">Geboorte<span>*</span></label>
+          <input type="Date" id="geboorte" name="geboorte" placeholder="DD-MM-YYY">
+        </div>
+        <div>
+          <label for="city">City<span>*</span></label>
+          <input type="text" id="city" name="city">
+        </div>
+
+        <div>
+          <label for="email">Email<span>*</span></label>
+          <input type="text" id="email" name="email">
+        </div>
+        <div>
+          <label for="password">Wachtwoord<span>*</span></label>
+          <input type="password" id="password" name="password">
+        </div>
+        <div>
+          <label for="password-repeat">Repeat-Wachtwoord<span>*</span></label>
+          <input type="password" id="password-repeat" name="password-repeat">
+        </div>
+        <div class="button-div">
+          <button type="submit">Registreer</button>
+        </div>
+      </form>
+    </section>
+    <section class="img-section">
+      <img src="../img/login.png" alt="img met vrouw en gsm">
+    </section>
+  </div>
+</main>
+</body>
+</html>
