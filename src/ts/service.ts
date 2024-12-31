@@ -8,6 +8,11 @@ export interface RegisterResponse {
   data: string
 }
 
+export interface Response {
+  message: string
+  data: string
+}
+
 export interface LoginPayload {
   email: string
   password: string
@@ -21,6 +26,17 @@ export interface RegisterPayload {
   city: string
   email: string
   password: string
+}
+
+export interface RentalPayload {
+  name: string
+  description: string
+  category: string
+  userId: number
+  price: number
+  deposit: number
+  soort: string
+  maxRental: number
 }
 
 export const postLogin = function (payload: LoginPayload): Promise<string> {
@@ -57,4 +73,21 @@ export const postRegister = function (
       } else return (await r.json()) as RegisterResponse
     })
     .then((r: RegisterResponse) => r.data)
+}
+
+export const addRental = function (payload: RentalPayload): Promise<string> {
+  return fetch(`http://localhost:8080/api/addrental/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-type": "application/json; charset=UTF-8",
+    },
+  })
+    .then(async (r) => {
+      if (!r.ok) {
+        const error = (await r.json()) as Response
+        throw new Error(error.message)
+      } else return (await r.json()) as Response
+    })
+    .then((r: Response) => r.data)
 }

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Add item</title>
+
+  <link rel="stylesheet" href="../styles/style.scss">
+  <link rel="stylesheet" href="../styles/login.scss">
+
+  <script type="module" src="../ts/add-item.ts"></script>
+  <script type="module" src="../ts/main.ts"></script>
+</head>
+<body>
+<header>
+  <a href="#main" class="skiplink">Skip to main content</a>
+  <nav>
+    <button aria-expanded="false" class="hamburger" id="menu">
+          <span aria-hidden="true" class="icon">
+            <span></span><span></span><span></span>
+          </span>
+      <span>Menu</span>
+    </button>
+
+    <ul class="nav-overlay" id="nav">
+      <li><a href="../">Home</a></li>
+      <li><a href="#">login</a></li>
+      <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
+    </ul>
+    <ul class="nav-right">
+      <li><a href=""><img src="../img/placeholder.png" alt="placeholder-alert"></a></li>
+      <li><a href="../login/"><img src="../img/placeholder.png" alt="placeholder-login"></a></li>
+      <li><img src="../img/placeholder.png" alt="placeholder-additem"></li>
+    </ul>
+    <a href="../" class="logo"><img src="../img/placeholder.png" alt="placeholder-logo"></a>
+  </nav>
+</header>
+
+<main>
+  <div class="container" id="main">
+    <section>
+      <h1>Add item</h1>
+      <form action="#" method="post" id="add-form">
+        <div
+          class="errorSummary hidden"
+          role="group"
+          aria-labelledby="errorSummary-heading"
+          tabindex="-1"
+          id="errorsummarytext"
+        >
+          <h2 id="errorSummary-heading">Er is een probleem</h2>
+          <ul class="ulSummary"></ul>
+        </div>
+
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name">
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <input type="text" id="description" name="description">
+        </div>
+
+        <fieldset id="field">
+          <legend>Item soort</legend>
+          <div>
+            <input type="radio" id="rental" name="drone" value="rental"/>
+            <label for="rental">Rental</label>
+          </div>
+          <div>
+            <input type="radio" id="sale" name="drone" value="sale" />
+            <label for="sale">Sale</label>
+          </div>
+          <div>
+            <input type="radio" id="bid" name="drone" value="bid" />
+            <label for="bid">Bid</label>
+          </div>
+        </fieldset>
+
+        <div id="rental-div">
+          <div>
+            <label for="price-rental">Price</label>
+            <input type="number" id="price-rental" name="price-rental">
+          </div>
+
+          <div>
+            <label for="deposit">Deposit</label>
+            <input type="number" id="deposit" name="deposit">
+          </div>
+
+          <div>
+            <label for="maxRental">MaxRental</label>
+            <input type="number" id="maxRental" name="maxRental">
+          </div>
+
+          <fieldset id="soort">
+            <legend>soort periode</legend>
+            <div>
+              <input type="radio" id="day" name="rental" value="day"/>
+              <label for="day">Day</label>
+            </div>
+            <div>
+              <input type="radio" id="week" name="rental" value="week" />
+              <label for="week">Week</label>
+            </div>
+            <div>
+              <input type="radio" id="month" name="rental" value="month" />
+              <label for="month">Month</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="sale-div">
+          <div>
+            <label for="price-sale">Price</label>
+            <input type="number" id="price-sale" name="price-sale">
+          </div>
+        </div>
+
+        <div id="bid-div">
+          <div>
+            <label for="start-price">Start-Price</label>
+            <input type="number" id="start-price" name="start-price">
+          </div>
+
+          <div>
+            <label for="end-date">End-date</label>
+            <input type="number" id="end-date" name="end-date">
+          </div>
+
+        </div>
+
+
+
+        <div class="button-div">
+          <button type="submit">add item</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+<footer></footer>
+</body>
+</html>
