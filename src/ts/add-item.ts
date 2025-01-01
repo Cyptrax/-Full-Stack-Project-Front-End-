@@ -1,11 +1,26 @@
 import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
-import { addRental, RentalPayload } from "./service.ts"
+import {
+  addAuction,
+  addRental,
+  addSale,
+  AuctionPayload,
+  RentalPayload,
+  SalePayload,
+} from "./service.ts"
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
 let count = 0
+
+const addform = document.querySelector("#add-form") as HTMLFormElement
+
+if (!addform) {
+  throw new Error("Cannot find login form")
+}
+
+const formValidator = new FormValidator(addform)
 
 sale_div.style.display = "none"
 bid_div.style.display = "none"
@@ -129,14 +144,6 @@ if (count == 1) {
   console.log("bid")
 }
 
-const addform = document.querySelector("#add-form") as HTMLFormElement
-
-if (!addform) {
-  throw new Error("Cannot find login form")
-}
-
-const formValidator = new FormValidator(addform)
-
 formValidator.addValidator({
   name: "name",
   method: (field: Field) => {
@@ -205,7 +212,47 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
     addRental(data)
       .then((json) => {
         console.log(json)
-        console.log("Succesvol ingelogd")
+        console.log("Succesvol rental toegevoegd")
+        addform.reset()
+        window.location.href = "../index.html"
+      })
+      .catch((error) => {
+        console.error(error)
+        formValidator.showSummary(error as Validator[])
+      })
+  } else if (count == 2) {
+    const data: SalePayload = {
+      name: formData.get("name") as string,
+      description: formData.get("description") as string,
+      category: "sale",
+      userId: 1,
+      price: parseInt(formData.get("price-sale") as string),
+    }
+    addSale(data)
+      .then((json) => {
+        console.log(json)
+        console.log("Succesvol sale toegevoegd")
+        addform.reset()
+        window.location.href = "../index.html"
+      })
+      .catch((error) => {
+        console.error(error)
+        formValidator.showSummary(error as Validator[])
+      })
+  } else if (count == 3) {
+    const data: AuctionPayload = {
+      name: formData.get("name") as string,
+      description: formData.get("description") as string,
+      category: "auction",
+      userId: 1,
+      startPrice: parseInt(formData.get("start-price") as string),
+      endDate: formData.get("end-date") as unknown as Date,
+    }
+
+    addAuction(data)
+      .then((json) => {
+        console.log(json)
+        console.log("Succesvol sale toegevoegd")
         addform.reset()
         window.location.href = "../index.html"
       })

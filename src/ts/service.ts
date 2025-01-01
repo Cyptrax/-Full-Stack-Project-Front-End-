@@ -39,6 +39,23 @@ export interface RentalPayload {
   maxRental: number
 }
 
+export interface SalePayload {
+  name: string
+  description: string
+  category: string
+  userId: number
+  price: number
+}
+
+export interface AuctionPayload {
+  name: string
+  description: string
+  category: string
+  userId: number
+  startPrice: number
+  endDate: Date
+}
+
 export const postLogin = function (payload: LoginPayload): Promise<string> {
   return fetch(`http://localhost:8080/api/login/`, {
     method: "POST",
@@ -77,6 +94,40 @@ export const postRegister = function (
 
 export const addRental = function (payload: RentalPayload): Promise<string> {
   return fetch(`http://localhost:8080/api/addrental/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-type": "application/json; charset=UTF-8",
+    },
+  })
+    .then(async (r) => {
+      if (!r.ok) {
+        const error = (await r.json()) as Response
+        throw new Error(error.message)
+      } else return (await r.json()) as Response
+    })
+    .then((r: Response) => r.data)
+}
+
+export const addSale = function (payload: SalePayload): Promise<string> {
+  return fetch(`http://localhost:8080/api/addsale/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-type": "application/json; charset=UTF-8",
+    },
+  })
+    .then(async (r) => {
+      if (!r.ok) {
+        const error = (await r.json()) as Response
+        throw new Error(error.message)
+      } else return (await r.json()) as Response
+    })
+    .then((r: Response) => r.data)
+}
+
+export const addAuction = function (payload: AuctionPayload): Promise<string> {
+  return fetch(`http://localhost:8080/api/addauction/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
