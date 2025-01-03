@@ -174,15 +174,15 @@ formValidator.addValidator({
   message: "Invalid description",
 })
 
-formValidator.addValidator({
-  name: "drone",
-  method: () => {
-    return Array.from(radioButtons).some(
-      (radio) => (radio as HTMLInputElement).checked,
-    )
-  },
-  message: "Please select an item type",
-})
+// formValidator.addValidator({
+//   name: "field",
+//   method: () => {
+//     return Array.from(radioButtons).some(
+//       (radio) => (radio as HTMLInputElement).checked,
+//     )
+//   },
+//   message: "Please select an item type",
+// })
 
 addform.addEventListener("submit", function (e: SubmitEvent) {
   e.preventDefault()
