@@ -12,6 +12,7 @@ const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
+const checkboxes = document.querySelectorAll('input[name="category"]')
 let count = 0
 
 const addform = document.querySelector("#add-form") as HTMLFormElement
@@ -175,6 +176,16 @@ formValidator.addValidator({
 })
 
 // formValidator.addValidator({
+//   name: "category",
+//   method: () => {
+//     return Array.from(checkboxes as NodeListOf<HTMLInputElement>).some(
+//       (checkbox) => checkbox.checked,
+//     )
+//   },
+//   message: "Invalid category",
+// })
+
+// formValidator.addValidator({
 //   name: "field",
 //   method: () => {
 //     return Array.from(radioButtons).some(
@@ -192,6 +203,9 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
   }
 
   const formData = new FormData(addform)
+  const selectedCategories = Array.from(checkboxes)
+    .filter((checkbox) => (checkbox as HTMLInputElement).checked)
+    .map((checkbox) => (checkbox as HTMLInputElement).id)
 
   if (count == 1) {
     const selectedSoort = document.querySelector(
@@ -208,6 +222,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       deposit: parseInt(formData.get("deposit") as string),
       soort: soortValue,
       maxRental: parseInt(formData.get("maxRental") as string),
+      itemcat: selectedCategories, // Temp
     }
     addRental(data)
       .then((json) => {
@@ -227,6 +242,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       category: "sale",
       userId: 1,
       price: parseInt(formData.get("price-sale") as string),
+      itemcat: selectedCategories, // Temp
     }
     addSale(data)
       .then((json) => {
@@ -247,6 +263,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       userId: 1,
       startPrice: parseInt(formData.get("start-price") as string),
       endDate: formData.get("end-date") as unknown as Date,
+      itemcat: selectedCategories, // Temp
     }
 
     addAuction(data)
