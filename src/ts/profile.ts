@@ -19,8 +19,20 @@ async function fetchProfile(): Promise<ProfileData | null> {
 }
 
 async function renderProfile(): Promise<void> {
+  // Show loading indicator
+  const loadingElement = document.getElementById("loading")
+  const profileSections = document.querySelectorAll("#profile > section")
+  if (loadingElement) loadingElement.classList.remove("hidden")
+
   const profileData = await fetchProfile()
+
+  // Hide loading indicator
+  if (loadingElement) loadingElement.classList.add("hidden")
+
   if (!profileData) return
+
+  // Show profile sections
+  profileSections.forEach((section) => section.classList.remove("hidden"))
 
   const usernameElement = document.getElementById("username")
   if (usernameElement) {
