@@ -4,14 +4,13 @@ interface ProfileData {
   items: string[]
 }
 
-// Function to fetch the current user's ID from localStorage or another authentication mechanism
 function getCurrentUserId(): string | null {
-  return localStorage.getItem("user_id") // Assuming user_id is stored in localStorage after login
+  return localStorage.getItem("user_id")
 }
 
 async function fetchProfile(userId: string): Promise<ProfileData | null> {
   try {
-    const response = await fetch(`http://localhost:8080/api/users/${userId}`) // Dynamic user ID
+    const response = await fetch(`http://localhost:8080/api/users/${userId}`)
     if (!response.ok) {
       throw new Error("Failed to fetch profile data.")
     }
