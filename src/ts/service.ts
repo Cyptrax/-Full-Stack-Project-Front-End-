@@ -38,6 +38,7 @@ export interface RentalPayload {
   soort: string
   maxRental: number
   itemcat: string[]
+  file: File | null
 }
 
 export interface SalePayload {
@@ -47,6 +48,7 @@ export interface SalePayload {
   userId: number
   price: number
   itemcat: string[]
+  file: File | null
 }
 
 export interface AuctionPayload {
@@ -57,6 +59,7 @@ export interface AuctionPayload {
   startPrice: number
   endDate: Date
   itemcat: string[]
+  file: File | null
 }
 
 export const postLogin = function (payload: LoginPayload): Promise<string> {

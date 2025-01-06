@@ -175,6 +175,17 @@ formValidator.addValidator({
   message: "Invalid description",
 })
 
+formValidator.addValidator({
+  name: "foto",
+  method: (field: Field) => {
+    if (field instanceof HTMLInputElement && field.type === "file") {
+      return field.files ? field.files.length > 0 : false
+    }
+    return false
+  },
+  message: "Invalid foto",
+})
+
 // formValidator.addValidator({
 //   name: "category",
 //   method: () => {
@@ -206,6 +217,8 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
   const selectedCategories = Array.from(checkboxes)
     .filter((checkbox) => (checkbox as HTMLInputElement).checked)
     .map((checkbox) => (checkbox as HTMLInputElement).id)
+  const fileInput = document.getElementById("foto") as HTMLInputElement
+  const file = fileInput.files ? fileInput.files[0] : null
 
   if (count == 1) {
     const selectedSoort = document.querySelector(
@@ -223,6 +236,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       soort: soortValue,
       maxRental: parseInt(formData.get("maxRental") as string),
       itemcat: selectedCategories, // Temp
+      file: file,
     }
     addRental(data)
       .then((json) => {
@@ -243,6 +257,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       userId: 1,
       price: parseInt(formData.get("price-sale") as string),
       itemcat: selectedCategories, // Temp
+      file: file,
     }
     addSale(data)
       .then((json) => {
@@ -264,6 +279,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       startPrice: parseInt(formData.get("start-price") as string),
       endDate: formData.get("end-date") as unknown as Date,
       itemcat: selectedCategories, // Temp
+      file: file,
     }
 
     addAuction(data)
