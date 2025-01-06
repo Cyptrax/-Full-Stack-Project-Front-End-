@@ -1,0 +1,49 @@
+interface ProfileData {
+  username: string
+  profile_picture: string
+  items: string[]
+}
+
+async function fetchProfile(): Promise<ProfileData | null> {
+  try {
+    const response = await fetch("http://localhost:8080/api/users/1") // Hardcoded ID = 1
+    if (!response.ok) {
+      throw new Error("Failed to fetch profile data.")
+    }
+    const data = (await response.json()) as ProfileData
+    return data
+  } catch (error) {
+    console.error("Error fetching profile data:", error)
+    return null
+  }
+}
+
+async function renderProfile(): Promise<void> {
+  const profileData = await fetchProfile()
+  if (!profileData) return
+
+  const usernameElement = document.getElementById("username")
+  if (usernameElement) {
+    usernameElement.textContent = profileData.username
+  }
+
+  const profilePic = document.getElementById(
+    "profile-picture",
+  ) as HTMLImageElement | null
+  if (profilePic) {
+    profilePic.src =
+      profileData.profile_picture ||
+      "https://static.vecteezy.com/system/resources/previews/009/292/244/non_2x/default-avatar-icon-of-social-media-user-vector.jpg"
+  }
+
+  const itemsList = document.querySelector("#my-items ul")
+  if (itemsList) {
+    profileData.items.forEach((item) => {
+      const li = document.createElement("li")
+      li.textContent = item
+      itemsList.appendChild(li)
+    })
+  }
+}
+
+void renderProfile()

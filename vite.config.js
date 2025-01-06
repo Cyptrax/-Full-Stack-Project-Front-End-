@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         index: "./src/index.html",
         login: "./src/login/login.html",
+        profile: "./src/profile/profile.html",
       },
     },
   },

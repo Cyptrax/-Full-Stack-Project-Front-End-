@@ -1,0 +1,63 @@
+// General styling for profile page
+#profile {
+    margin: 2rem auto;
+    padding: 1rem;
+    max-width: 600px;
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  }
+  
+  // Profile username section
+  #profile h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 1rem;
+  }
+  
+  // Profile picture styling
+  #profile img#profile-picture {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gray);
+  }
+  
+  // My items section
+  #my-items {
+    margin-top: 2rem;
+  }
+  
+  #my-items h3 {
+    font-size: 1.5rem;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+  
+  #my-items ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  #my-items ul li {
+    background-color: var(--white);
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+    transition: all 0.3s ease-in-out;
+  }
+  
+  #my-items ul li:hover {
+    background-color: var(--blue);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  
