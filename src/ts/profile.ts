@@ -5,7 +5,7 @@ interface ProfileData {
 }
 
 function getCurrentUserId(): string | null {
-  return localStorage.getItem("user_id")
+  return sessionStorage.getItem("userId")
 }
 
 async function fetchProfile(userId: string): Promise<ProfileData | null> {
@@ -24,45 +24,40 @@ async function fetchProfile(userId: string): Promise<ProfileData | null> {
 
 async function renderProfile(): Promise<void> {
   const userId = getCurrentUserId()
+
   if (!userId) {
-    alert("User not logged in!")
+    console.warn("User not logged in or userId missing in sessionStorage.")
+    alert("You must be logged in to access the profile page.")
     window.location.href = "../login/"
     return
   }
 
-  const loadingElement = document.getElementById("loading")
-  const profileSections = document.querySelectorAll("#profile > section")
-  if (loadingElement) loadingElement.classList.remove("hidden")
+  try {
+    const profileData = await fetchProfile(userId)
+    if (!profileData) {
+      alert("Error loading profile. Please try again later.")
+      return
+    }
 
-  const profileData = await fetchProfile(userId)
+    document.getElementById("username")!.textContent = profileData.username
+    const profilePic = document.getElementById(
+      "profile-picture",
+    ) as HTMLImageElement
+    profilePic.src = profileData.profile_picture || "default-avatar-url.jpg"
+    const itemsList = document.querySelector("#my-items ul")!
+    itemsList.innerHTML = profileData.items
+      .map((item) => `<li>${item}</li>`)
+      .join("")
 
-  if (loadingElement) loadingElement.classList.add("hidden")
+    const loadingElement = document.getElementById("loading")
+    if (loadingElement) {
+      loadingElement.style.display = "none"
+    }
 
-  if (!profileData) return
-
-  profileSections.forEach((section) => section.classList.remove("hidden"))
-
-  const usernameElement = document.getElementById("username")
-  if (usernameElement) {
-    usernameElement.textContent = profileData.username
-  }
-
-  const profilePic = document.getElementById(
-    "profile-picture",
-  ) as HTMLImageElement | null
-  if (profilePic) {
-    profilePic.src =
-      profileData.profile_picture ||
-      "https://static.vecteezy.com/system/resources/previews/009/292/244/non_2x/default-avatar-icon-of-social-media-user-vector.jpg"
-  }
-
-  const itemsList = document.querySelector("#my-items ul")
-  if (itemsList) {
-    profileData.items.forEach((item) => {
-      const li = document.createElement("li")
-      li.textContent = item
-      itemsList.appendChild(li)
-    })
+    const sections = document.querySelectorAll("main#profile section.hidden")
+    sections.forEach((section) => section.classList.remove("hidden"))
+  } catch (error) {
+    console.error("Error fetching profile data:", error)
   }
 }
 

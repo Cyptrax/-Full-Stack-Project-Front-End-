@@ -35,10 +35,21 @@
             /></a>
           </li>
           <li>
-            <a href="../">
-              <i class="fa fa-user"></i>
-              <img src="../img/profile.png" alt="placeholder-login" />
-            </a>
+            <div class="profile-dropdown">
+              <img
+                src="../img/profile.png"
+                alt="Profile Icon"
+                id="profile-icon"
+              />
+              <ul id="dropdown-menu" class="hidden">
+                <li id="login-item"><a href="./login/">Login</a></li>
+                <li id="register-item"><a href="./register/">Register</a></li>
+                <li id="my-account-item" class="hidden">
+                  <a href="./profile/">Account</a>
+                </li>
+                <li id="logout-item" class="hidden"><a href="#">Log Out</a></li>
+              </ul>
+            </div>
           </li>
           <li>
             <a href="./add-items"

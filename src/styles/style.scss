@@ -221,4 +221,43 @@ nav ul li {
     animation-fill-mode: forwards;
     animation-duration: 1s;
   }
+
+  .profile-dropdown {
+    position: relative;
+    height: 100%;
+
+    #profile-icon {
+      height: 100%;
+    }
+
+    #dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 200%;
+      left: -50%;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+      list-style: none;
+
+      li {
+        padding: 10px;
+        text-align: left;
+
+        a {
+          color: #000;
+          text-decoration: none;
+        }
+
+        &:hover {
+          background-color: #f0f0f0;
+        }
+      }
+    }
+
+    &:hover #dropdown-menu {
+      display: block;
+    }
+  }
 }
