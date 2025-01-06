@@ -4,9 +4,14 @@ interface ProfileData {
   items: string[]
 }
 
-async function fetchProfile(): Promise<ProfileData | null> {
+// Function to fetch the current user's ID from localStorage or another authentication mechanism
+function getCurrentUserId(): string | null {
+  return localStorage.getItem("user_id") // Assuming user_id is stored in localStorage after login
+}
+
+async function fetchProfile(userId: string): Promise<ProfileData | null> {
   try {
-    const response = await fetch("http://localhost:8080/api/users/1") // Hardcoded ID = 1
+    const response = await fetch(`http://localhost:8080/api/users/${userId}`) // Dynamic user ID
     if (!response.ok) {
       throw new Error("Failed to fetch profile data.")
     }
@@ -19,19 +24,23 @@ async function fetchProfile(): Promise<ProfileData | null> {
 }
 
 async function renderProfile(): Promise<void> {
-  // Show loading indicator
+  const userId = getCurrentUserId()
+  if (!userId) {
+    alert("User not logged in!")
+    window.location.href = "../login/"
+    return
+  }
+
   const loadingElement = document.getElementById("loading")
   const profileSections = document.querySelectorAll("#profile > section")
   if (loadingElement) loadingElement.classList.remove("hidden")
 
-  const profileData = await fetchProfile()
+  const profileData = await fetchProfile(userId)
 
-  // Hide loading indicator
   if (loadingElement) loadingElement.classList.add("hidden")
 
   if (!profileData) return
 
-  // Show profile sections
   profileSections.forEach((section) => section.classList.remove("hidden"))
 
   const usernameElement = document.getElementById("username")

@@ -219,3 +219,43 @@ nav ul li {
     animation-duration: 1s;
   }
 }
+
+.dropdown {
+  display: inline-block;
+  position: relative;
+
+  .dropdown-toggle {
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    background-color: var(--white);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    list-style: none;
+
+    li {
+      padding: 0.5rem 1rem;
+    }
+
+    li a {
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    li a:hover {
+      color: var(--blue);
+    }
+  }
+
+  &:hover .dropdown-menu {
+    display: block;
+  }
+}
