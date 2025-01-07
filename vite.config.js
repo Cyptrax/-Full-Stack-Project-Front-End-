@@ -10,7 +10,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: "./src/index.html",
-        login: "./src/login/login.html",
+        login: "./src/login/index.html",
+        register: "./src/register/index.html",
+        additem: "./src/add-item/index.html",
       },
     },
   },
