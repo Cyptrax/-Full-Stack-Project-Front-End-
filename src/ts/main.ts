@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const logoutItem = document.getElementById("logout-item")!
 
   // Retrieve userId from sessionStorage
-  const userId = sessionStorage.getItem("userId")
+  const userId = localStorage.getItem("accessToken")
 
   // console.log("Checking login state. Retrieved userId:", userId)
 
@@ -34,12 +34,4 @@ document.addEventListener("DOMContentLoaded", () => {
     myAccountItem.classList.add("hidden")
     logoutItem.classList.add("hidden")
   }
-
-  // Logout functionality
-  logoutItem.addEventListener("click", (e) => {
-    e.preventDefault()
-    sessionStorage.removeItem("userId")
-    // console.log("User logged out. Reloading.")
-    window.location.reload()
-  })
 })

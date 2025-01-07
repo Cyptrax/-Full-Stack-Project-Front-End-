@@ -28,4 +28,5 @@ export const login = (formData: LoginPayload): Promise<void> => {
 // Clear the access token from local storage, effectively logging out the user.
 export const logout = (): void => {
   localStorage.removeItem("accessToken")
+  window.location.href = "../"
 }
