@@ -45,8 +45,5 @@
       "eslint --fix",
       "git add"
     ]
-  },
-  "dependencies": {
-    "dotenv": "^16.4.7"
   }
 }
