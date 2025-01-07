@@ -1,3 +1,5 @@
+const apiUrl = String(import.meta.env.VITE_API_BASE_URL)
+
 export interface LoginResponse {
   message: string
   data: string
@@ -63,7 +65,7 @@ export interface AuctionPayload {
 }
 
 export const postLogin = function (payload: LoginPayload): Promise<string> {
-  return fetch(`http://localhost:8080/api/login/`, {
+  return fetch(`${apiUrl}/login/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
@@ -72,8 +74,8 @@ export const postLogin = function (payload: LoginPayload): Promise<string> {
   })
     .then(async (r) => {
       if (!r.ok) {
-        const error = (await r.json()) as LoginResponse
-        throw new Error(error.message)
+        const error = (await r.json()) as Partial<LoginResponse>
+        throw new Error(error.message ?? "Unknown error")
       } else return (await r.json()) as LoginResponse
     })
     .then((r: LoginResponse) => r.data)
@@ -82,7 +84,7 @@ export const postLogin = function (payload: LoginPayload): Promise<string> {
 export const postRegister = function (
   payload: RegisterPayload,
 ): Promise<string> {
-  return fetch(`http://localhost:8080/api/register/`, {
+  return fetch(`${apiUrl}/register/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
@@ -91,15 +93,15 @@ export const postRegister = function (
   })
     .then(async (r) => {
       if (!r.ok) {
-        const error = (await r.json()) as RegisterResponse
-        throw new Error(error.message)
+        const error = (await r.json()) as Partial<RegisterResponse>
+        throw new Error(error.message ?? "Unknown error")
       } else return (await r.json()) as RegisterResponse
     })
     .then((r: RegisterResponse) => r.data)
 }
 
 export const addRental = function (payload: RentalPayload): Promise<string> {
-  return fetch(`http://localhost:8080/api/addrental/`, {
+  return fetch(`${apiUrl}/addrental/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
@@ -108,15 +110,15 @@ export const addRental = function (payload: RentalPayload): Promise<string> {
   })
     .then(async (r) => {
       if (!r.ok) {
-        const error = (await r.json()) as Response
-        throw new Error(error.message)
+        const error = (await r.json()) as Partial<Response>
+        throw new Error(error.message ?? "Unknown error")
       } else return (await r.json()) as Response
     })
     .then((r: Response) => r.data)
 }
 
 export const addSale = function (payload: SalePayload): Promise<string> {
-  return fetch(`http://localhost:8080/api/addsale/`, {
+  return fetch(`${apiUrl}/addsale/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
@@ -133,7 +135,7 @@ export const addSale = function (payload: SalePayload): Promise<string> {
 }
 
 export const addAuction = function (payload: AuctionPayload): Promise<string> {
-  return fetch(`http://localhost:8080/api/addauction/`, {
+  return fetch(`${apiUrl}/addauction/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {

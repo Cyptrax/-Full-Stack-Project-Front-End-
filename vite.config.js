@@ -1,6 +1,7 @@
-import { defineConfig } from "vite"
 import checker from "vite-plugin-checker"
-
+import { defineConfig } from "vite"
+import dotenv from "dotenv"
+dotenv.config()
 export default defineConfig({
   // 2024 issue: Deprecation Warning: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
   root: "./src",
@@ -39,4 +40,7 @@ export default defineConfig({
       },
     }),
   ],
+  define: {
+    "process.env": JSON.stringify(import.meta.env),
+  },
 })
