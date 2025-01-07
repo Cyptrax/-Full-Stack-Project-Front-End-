@@ -20,3 +20,7 @@ export interface DecodedToken {
 export interface JWTResponse {
   accessToken: string
 }
+
+export interface Product {
+  test: string
+}

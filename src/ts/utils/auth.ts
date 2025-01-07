@@ -3,7 +3,7 @@ import { DecodedToken, JWTResponse, Role } from "../types"
 import { jwtDecode } from "jwt-decode"
 //
 // // Save the received access token to local storage.
-const setAccessToken = (data: JWTResponse) => {
+export const setAccessToken = (data: JWTResponse): void => {
   localStorage.setItem("accessToken", data.accessToken)
 }
 //
