@@ -19,6 +19,8 @@ if (localStorage.getItem("accessToken")) {
 }
 
 const loginForm = document.querySelector("#login-form") as HTMLFormElement
+const apiUrl = String(import.meta.env.VITE_API_BASE_URL)
+console.log(apiUrl)
 
 if (!loginForm) {
   throw new Error("Cannot find login form")
