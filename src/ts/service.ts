@@ -41,6 +41,13 @@ export const postLogin = async function (
 
   const jsonResponse = (await response.json()) as LoginResponse
   console.log("Raw login response:", jsonResponse)
+  localStorage.setItem("accessToken", JSON.stringify(jsonResponse))
+  const accessToken = localStorage.getItem("accessToken")
+  if (accessToken) {
+    console.log(JSON.parse(accessToken))
+  } else {
+    console.warn("No access token found in local storage")
+  }
   return jsonResponse.data
 }
 
