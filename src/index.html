@@ -1,42 +1,77 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Document</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Document</title>
 
-  <link rel="stylesheet" href="../styles/style.scss">
-  <script type="module" src="/ts/main.ts"></script>
-</head>
-<body>
-<header>
-  <a href="#main" class="skiplink">Skip to main content</a>
-  <nav>
-    <button aria-expanded="false" class="hamburger" id="menu">
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <script type="module" src="../ts/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <button aria-expanded="false" class="hamburger" id="menu">
           <span aria-hidden="true" class="icon">
             <span></span><span></span><span></span>
           </span>
-      <span>Menu</span>
-    </button>
+          <span>Menu</span>
+        </button>
 
-    <ul class="nav-overlay" id="nav">
-      <li><a href="#">Home</a></li>
-      <li><a href="./login/">login</a></li>
-      <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
-    </ul>
-    <ul class="nav-right">
-      <li><a href=""><img src="../img/placeholder.png" alt="placeholder-alert"></a></li>
-      <li><a href="../login/"><img src="../img/placeholder.png" alt="placeholder-login"></a></li>
-      <li><img src="../img/placeholder.png" alt="placeholder-additem"></li>
-    </ul>
-    <a href="../" class="logo"><img src="../img/placeholder.png" alt="placeholder-logo"></a>
-  </nav>
-</header>
+        <ul class="nav-overlay" id="nav">
+          <li><a href="../">Home</a></li>
+          <li><a href="./login/">login</a></li>
+          <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
+        </ul>
+        <ul class="nav-right">
+          <li>
+            <a href=""
+              ><img src="../img/notification.png" alt="placeholder-alert"
+            /></a>
+          </li>
+          <li>
+            <div class="profile-dropdown">
+              <img
+                src="../img/profile.png"
+                alt="Profile Icon"
+                id="profile-icon"
+              />
+              <ul id="dropdown-menu" class="hidden">
+                <li id="login-item">
+                  <a href="./login/">Login</a>
+                </li>
+                <li id="register-item">
+                  <a href="./register/">Register</a>
+                </li>
+                <li id="my-account-item" class="hidden">
+                  <a href="./profile/">Account</a>
+                </li>
+                <li id="logout-item" class="hidden">
+                  <a href="./logout/">logout</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="./add-items"
+              ><img src="../img/add-item.png" alt="placeholder-additem"
+            /></a>
+          </li>
+        </ul>
+        <a href="../" class="logo"
+          ><img src="../img/icon.png" alt="placeholder-logo"
+        /></a>
+      </nav>
+    </header>
 
-<p>test</p>
-<a href="./login/">login</a>
-<a href="./register/">register</a>
-</body>
+    <p>test</p>
+    <a href="./login/">login</a>
+    <a href="./register/">register</a>
+    <a href="./profile/">profile</a>
+  </body>
 </html>

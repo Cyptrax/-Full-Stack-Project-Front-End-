@@ -9,3 +9,29 @@ const navbar = function () {
 }
 
 button?.addEventListener("click", navbar)
+
+document.addEventListener("DOMContentLoaded", () => {
+  const loginItem = document.getElementById("login-item")!
+  const registerItem = document.getElementById("register-item")!
+  const myAccountItem = document.getElementById("my-account-item")!
+  const logoutItem = document.getElementById("logout-item")!
+
+  // Retrieve userId from sessionStorage
+  const userId = localStorage.getItem("accessToken")
+
+  // console.log("Checking login state. Retrieved userId:", userId)
+
+  if (userId) {
+    // console.log("User is logged in. Updating dropdown.")
+    loginItem.classList.add("hidden")
+    registerItem.classList.add("hidden")
+    myAccountItem.classList.remove("hidden")
+    logoutItem.classList.remove("hidden")
+  } else {
+    // console.log("No userId found. Showing login/register options.")
+    loginItem.classList.remove("hidden")
+    registerItem.classList.remove("hidden")
+    myAccountItem.classList.add("hidden")
+    logoutItem.classList.add("hidden")
+  }
+})

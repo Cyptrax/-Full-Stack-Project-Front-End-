@@ -1,6 +1,9 @@
+// login.ts
+
 import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
-import { LoginPayload, postLogin } from "./service.ts"
+import { LoginPayload } from "./service.ts"
+import { login } from "./utils/auth.ts"
 
 const registerButton = document.getElementById(
   "registreer-button",
@@ -9,6 +12,10 @@ if (registerButton) {
   registerButton.addEventListener("click", function () {
     window.location.href = "../register/"
   })
+}
+
+if (localStorage.getItem("accessToken")) {
+  window.location.href = "../"
 }
 
 const loginForm = document.querySelector("#login-form") as HTMLFormElement
@@ -57,27 +64,40 @@ formValidator.addValidator({
 
 loginForm.addEventListener("submit", function (e: SubmitEvent) {
   e.preventDefault()
-
-  if (!formValidator.validate()) {
-    return
-  }
-
+  // const formData2 = new FormData(this)
   const formData = new FormData(this)
   const data: LoginPayload = {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   }
-  // console.log(JSON.stringify(data))
-  // console.log(data)
-  postLogin(data)
-    .then((json) => {
-      console.log(json)
-      console.log("Succesvol ingelogd")
+  if (!formValidator.validate()) {
+    return
+  }
+
+  login(data)
+    .then(() => {
+      location.assign("../")
       loginForm.reset()
-      window.location.href = "../index.html"
     })
     .catch((error) => {
-      console.error(error)
+      // console.error(error)
       formValidator.showSummary(error as Validator[])
     })
+
+  // postLogin(data)
+  //   .then((userId) => {
+  //     // userId is the string returned from your backend (jsonResponse.data)
+  //     console.log("Succesvol ingelogd, userId:", userId)
+  //
+  //     // Store the userId in sessionStorage
+  //     sessionStorage.setItem("userId", userId)
+  //
+  //     // Reset form and redirect
+  //     loginForm.reset()
+  //     window.location.href = "../index.html"
+  //   })
+  //   .catch((error) => {
+  //     console.error(error)
+  //     formValidator.showSummary(error as Validator[])
+  //   })
 })

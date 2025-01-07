@@ -72,13 +72,22 @@ export const postLogin = function (payload: LoginPayload): Promise<string> {
       "Content-type": "application/json; charset=UTF-8",
     },
   })
-    .then(async (r) => {
-      if (!r.ok) {
-        const error = (await r.json()) as Partial<LoginResponse>
-        throw new Error(error.message ?? "Unknown error")
-      } else return (await r.json()) as LoginResponse
-    })
-    .then((r: LoginResponse) => r.data)
+
+  if (!response.ok) {
+    const errorBody = (await response.json()) as LoginResponse
+    throw new Error(errorBody.message)
+  }
+
+  const jsonResponse = (await response.json()) as LoginResponse
+  console.log("Raw login response:", jsonResponse)
+  localStorage.setItem("accessToken", JSON.stringify(jsonResponse))
+  const accessToken = localStorage.getItem("accessToken")
+  if (accessToken) {
+    console.log(JSON.parse(accessToken))
+  } else {
+    console.warn("No access token found in local storage")
+  }
+  return jsonResponse.data
 }
 
 export const postRegister = function (
