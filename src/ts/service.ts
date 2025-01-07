@@ -64,8 +64,10 @@ export interface AuctionPayload {
   file: File | null
 }
 
-export const postLogin = function (payload: LoginPayload): Promise<string> {
-  return fetch(`${apiUrl}/login/`, {
+export const postLogin = async function (
+  payload: LoginPayload,
+): Promise<string> {
+  const response = await fetch(`http://localhost:8080/api/login/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
