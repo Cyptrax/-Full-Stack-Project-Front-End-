@@ -26,15 +26,47 @@
 
     <ul class="nav-overlay" id="nav">
       <li><a href="../">Home</a></li>
-      <li><a href="#">login</a></li>
+      <li><a href="./login/">login</a></li>
       <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
     </ul>
     <ul class="nav-right">
-      <li><a href=""><img src="../img/placeholder.png" alt="placeholder-alert"></a></li>
-      <li><a href="../login/"><img src="../img/placeholder.png" alt="placeholder-login"></a></li>
-      <li><img src="../img/placeholder.png" alt="placeholder-additem"></li>
+      <li>
+        <a href=""
+        ><img src="../img/notification.png" alt="placeholder-alert"
+        /></a>
+      </li>
+      <li>
+        <div class="profile-dropdown">
+          <img
+            src="../img/profile.png"
+            alt="Profile Icon"
+            id="profile-icon"
+          />
+          <ul id="dropdown-menu" class="hidden">
+            <li id="login-item">
+              <a href="../login/">Login</a>
+            </li>
+            <li id="register-item">
+              <a href="../register/">Register</a>
+            </li>
+            <li id="my-account-item" class="hidden">
+              <a href="../profile/">Account</a>
+            </li>
+            <li id="logout-item" class="hidden">
+              <a href="../logout/">logout</a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <a href="../add-item/"
+        ><img src="../img/add-item.png" alt="placeholder-additem"
+        /></a>
+      </li>
     </ul>
-    <a href="../" class="logo"><img src="../img/placeholder.png" alt="placeholder-logo"></a>
+    <a href="../" class="logo"
+    ><img src="../img/icon.png" alt="placeholder-logo"
+    /></a>
   </nav>
 </header>
 
