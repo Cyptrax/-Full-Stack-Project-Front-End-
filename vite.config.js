@@ -14,7 +14,7 @@ export default defineConfig({
         login: "./src/login/index.html",
         register: "./src/register/index.html",
         additem: "./src/add-item/index.html",
-        profile: "./src/profile/profile.html",
+        profile: "./src/profile/index.html",
       },
     },
   },
