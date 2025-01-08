@@ -12,13 +12,36 @@ export class FormValidator {
   }
 
   addValidator(validator: UserValidator): void {
-    const field = this.form.elements.namedItem(validator.name)
-    if (!(field instanceof HTMLInputElement)) throw new Error("Field not found")
+    const item = this.form.elements.namedItem(validator.name)
+    const field =
+      item instanceof HTMLInputElement ||
+      item instanceof HTMLTextAreaElement ||
+      item instanceof HTMLSelectElement
+        ? item
+        : item instanceof RadioNodeList
+          ? (item as unknown as NodeListOf<HTMLInputElement>)
+          : null
+    console.log("Field found:", field)
+    if (
+      !(field instanceof HTMLInputElement) &&
+      !(field instanceof HTMLTextAreaElement) &&
+      !(field instanceof HTMLSelectElement) &&
+      !(field instanceof NodeList)
+    )
+      throw new Error("Field not found")
 
     this.validators.push({
       ...validator,
       field,
     })
+  }
+  removeValidatorByName(name: string): void {
+    this.validators = this.validators.filter(
+      (validator) => validator.name !== name,
+    )
+  }
+  removeAllValidators(): void {
+    this.validators = []
   }
 
   validate(): boolean {

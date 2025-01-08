@@ -11,7 +11,7 @@ export interface RentalPayload {
   soort: string
   maxRental: number
   itemcat: string[]
-  file: File | null
+  file: string
 }
 
 export interface SalePayload {
@@ -20,7 +20,7 @@ export interface SalePayload {
   category: string
   price: number
   itemcat: string[]
-  file: File | null
+  file: string
 }
 
 export interface AuctionPayload {
@@ -30,5 +30,5 @@ export interface AuctionPayload {
   startPrice: number
   endDate: Date
   itemcat: string[]
-  file: File | null
+  file: string
 }
