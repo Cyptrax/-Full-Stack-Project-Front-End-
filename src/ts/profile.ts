@@ -1,3 +1,5 @@
+const apiUrl = import.meta.env.VITE_API_BASE_URL as string
+
 interface ProfileData {
   username: string
   profile_picture: string
@@ -10,7 +12,7 @@ function getCurrentUserId(): string | null {
 
 async function fetchProfile(userId: string): Promise<ProfileData | null> {
   try {
-    const response = await fetch(`http://localhost:8080/api/users/${userId}`)
+    const response = await fetch(`${apiUrl}/${userId}`)
     if (!response.ok) {
       throw new Error("Failed to fetch profile data.")
     }
