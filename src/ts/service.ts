@@ -1,6 +1,15 @@
+// import { getAccessToken } from "./utils/auth.ts"
+// import { JWTResponse } from "./types.ts"
+
+import { myFetch } from "./utils/my-fetch.ts"
+
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 export interface LoginResponse {
+  accessToken: string
+}
+
+export interface LoginError {
   message: string
   data: string
 }
@@ -34,7 +43,6 @@ export interface RentalPayload {
   name: string
   description: string
   category: string
-  userId: number
   price: number
   deposit: number
   soort: string
@@ -47,7 +55,6 @@ export interface SalePayload {
   name: string
   description: string
   category: string
-  userId: number
   price: number
   itemcat: string[]
   file: File | null
@@ -57,7 +64,6 @@ export interface AuctionPayload {
   name: string
   description: string
   category: string
-  userId: number
   startPrice: number
   endDate: Date
   itemcat: string[]
@@ -76,20 +82,15 @@ export const postLogin = async function (
   })
 
   if (!response.ok) {
-    const errorBody = (await response.json()) as LoginResponse
+    const errorBody = (await response.json()) as LoginError
     throw new Error(errorBody.message)
   }
 
   const jsonResponse = (await response.json()) as LoginResponse
-  console.log("Raw login response:", jsonResponse)
-  localStorage.setItem("accessToken", JSON.stringify(jsonResponse))
-  const accessToken = localStorage.getItem("accessToken")
-  if (accessToken) {
-    console.log(JSON.parse(accessToken))
-  } else {
-    console.warn("No access token found in local storage")
-  }
-  return jsonResponse.data
+  // console.log("Raw login response:", jsonResponse)
+  // localStorage.setItem("accessToken", JSON.stringify(jsonResponse.data))
+  // setAccessToken({ accessToken: jsonResponse.data })
+  return JSON.stringify(jsonResponse.accessToken)
 }
 
 export const postRegister = function (
@@ -111,53 +112,56 @@ export const postRegister = function (
     .then((r: RegisterResponse) => r.data)
 }
 
-export const addRental = function (payload: RentalPayload): Promise<string> {
-  return fetch(`${apiUrl}/addrental/`, {
+export const addRental = async (payload: RentalPayload): Promise<string> => {
+  const response = await myFetch(`${apiUrl}/addrental/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
       "Content-type": "application/json; charset=UTF-8",
     },
   })
-    .then(async (r) => {
-      if (!r.ok) {
-        const error = (await r.json()) as Partial<Response>
-        throw new Error(error.message ?? "Unknown error")
-      } else return (await r.json()) as Response
-    })
-    .then((r: Response) => r.data)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as RegisterResponse
+    throw new Error(errorBody.message)
+  }
+
+  const jsonResponse = (await response.json()) as RegisterResponse
+  console.log("Raw login response:", jsonResponse)
+  return jsonResponse.data
 }
 
-export const addSale = function (payload: SalePayload): Promise<string> {
-  return fetch(`${apiUrl}/addsale/`, {
+export const addSale = async (payload: SalePayload): Promise<string> => {
+  const response = await myFetch(`${apiUrl}/addsale/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
       "Content-type": "application/json; charset=UTF-8",
     },
   })
-    .then(async (r) => {
-      if (!r.ok) {
-        const error = (await r.json()) as Response
-        throw new Error(error.message)
-      } else return (await r.json()) as Response
-    })
-    .then((r: Response) => r.data)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as RegisterResponse
+    throw new Error(errorBody.message)
+  }
+
+  const jsonResponse = (await response.json()) as RegisterResponse
+  console.log("Raw login response:", jsonResponse)
+  return jsonResponse.data
 }
 
-export const addAuction = function (payload: AuctionPayload): Promise<string> {
-  return fetch(`${apiUrl}/addauction/`, {
+export const addAuction = async (payload: AuctionPayload): Promise<string> => {
+  const response = await myFetch(`${apiUrl}/addauction/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
       "Content-type": "application/json; charset=UTF-8",
     },
   })
-    .then(async (r) => {
-      if (!r.ok) {
-        const error = (await r.json()) as Response
-        throw new Error(error.message)
-      } else return (await r.json()) as Response
-    })
-    .then((r: Response) => r.data)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as RegisterResponse
+    throw new Error(errorBody.message)
+  }
+
+  const jsonResponse = (await response.json()) as RegisterResponse
+  console.log("Raw login response:", jsonResponse)
+  return jsonResponse.data
 }

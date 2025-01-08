@@ -21,6 +21,10 @@ if (!addform) {
   throw new Error("Cannot find login form")
 }
 
+if (!localStorage.getItem("accessToken")) {
+  window.location.href = "../"
+}
+
 const formValidator = new FormValidator(addform)
 
 sale_div.style.display = "none"
@@ -230,7 +234,6 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       category: "rental",
-      userId: 1,
       price: parseInt(formData.get("price-rental") as string),
       deposit: parseInt(formData.get("deposit") as string),
       soort: soortValue,
@@ -238,6 +241,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       itemcat: selectedCategories, // Temp
       file: file,
     }
+    console.log(data)
     addRental(data)
       .then((json) => {
         console.log(json)
@@ -254,7 +258,6 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       category: "sale",
-      userId: 1,
       price: parseInt(formData.get("price-sale") as string),
       itemcat: selectedCategories, // Temp
       file: file,
@@ -275,7 +278,6 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       category: "auction",
-      userId: 1,
       startPrice: parseInt(formData.get("start-price") as string),
       endDate: formData.get("end-date") as unknown as Date,
       itemcat: selectedCategories, // Temp
