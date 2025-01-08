@@ -53,11 +53,12 @@ export const hasRole = (role: Role): boolean => {
 export const refreshAccessToken = async (): Promise<void> => {
   // 1. Make a POST request to the server's refresh token endpoint.
   const refreshToken = localStorage.getItem("refreshToken") || ""
-  postRefreshToken({ refreshToken })
-    .then((accessToken) => setAccessToken({ accessToken }))
-    .catch((error) => {
-      throw new Error(error instanceof Error ? error.message : String(error))
-    })
+  try {
+    const accessToken = await postRefreshToken({ refreshToken })
+    setAccessToken({ accessToken })
+  } catch (error) {
+    throw new Error(error instanceof Error ? error.message : String(error))
+  }
   // 2. Don't forget credentials: 'include' for the request!
   // 3. Check if the response is okay; otherwise, throw an error.
   // 4. Store the new access token in the application state or local storage.

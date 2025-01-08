@@ -1,5 +1,9 @@
 // Filename: my-fetch.ts
-import { getAccessToken, refreshAccessToken, verifyAccessToken } from "./auth.ts"
+import {
+  getAccessToken,
+  refreshAccessToken,
+  verifyAccessToken,
+} from "./auth.ts"
 
 export const myFetch = async (
   url: RequestInfo | string,
