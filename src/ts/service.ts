@@ -161,3 +161,37 @@ export const addAuction = function (payload: AuctionPayload): Promise<string> {
     })
     .then((r: Response) => r.data)
 }
+
+//HOMEPAGE:
+
+import { ApiResponse, ErrorResponse, Item } from "./types"
+
+export const getPopularNow = async (): Promise<Item[]> => {
+  const response = await fetch(`${apiUrl}/home/popular-now`)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as ErrorResponse
+    throw new Error(errorBody.message || "Failed to fetch Popular Now")
+  }
+  const data = (await response.json()) as ApiResponse<Item[]>
+  return data.data
+}
+
+export const getEndingSoon = async (): Promise<Item[]> => {
+  const response = await fetch(`${apiUrl}/home/ending-soon`)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as ErrorResponse
+    throw new Error(errorBody.message || "Failed to fetch Ending Soon")
+  }
+  const data = (await response.json()) as ApiResponse<Item[]>
+  return data.data
+}
+
+export const getPopularForHire = async (): Promise<Item[]> => {
+  const response = await fetch(`${apiUrl}/home/popular-for-hire`)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as ErrorResponse
+    throw new Error(errorBody.message || "Failed to fetch Popular for Hire")
+  }
+  const data = (await response.json()) as ApiResponse<Item[]>
+  return data.data
+}
