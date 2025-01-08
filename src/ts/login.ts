@@ -3,7 +3,7 @@
 import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
 import { LoginPayload } from "./service.ts"
-import { getAccessToken, login } from "./utils/auth.ts"
+import { login } from "./utils/auth.ts"
 
 const registerButton = document.getElementById(
   "registreer-button",
@@ -14,9 +14,13 @@ if (registerButton) {
   })
 }
 
-if (getAccessToken().accessToken) {
+console.log("test")
+
+if (localStorage.getItem("accessToken")) {
   window.location.href = "../"
 }
+
+console.log("test")
 
 const loginForm = document.querySelector("#login-form") as HTMLFormElement
 const apiUrl = String(import.meta.env.VITE_API_BASE_URL)
