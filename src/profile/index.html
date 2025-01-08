@@ -2,17 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Document</title>
-
-    <link rel="stylesheet" href="../styles/style.scss" />
+    <title>User Profile</title>
     <link rel="stylesheet" href="../styles/profile.scss" />
-    <script type="module" src="../ts/main.ts"></script>
+    <link rel="stylesheet" href="../styles/style.scss" />
+
     <script type="module" src="../ts/profile.ts"></script>
+    <script type="module" src="../ts/main.ts"></script>
   </head>
   <body>
     <header>
@@ -27,17 +24,16 @@
 
         <ul class="nav-overlay" id="nav">
           <li><a href="../">Home</a></li>
-          <li><a href="../login/">Login</a></li>
+          <li><a href="./login/">Login</a></li>
           <li id="admin-item" class="hidden">
-            <a href="../admin/">Admin</a>
+            <a href="./admin/">Admin</a>
           </li>
         </ul>
-
         <ul class="nav-right">
           <li>
-            <a href="">
-              <img src="../img/notification.png" alt="Notifications" />
-            </a>
+            <a href=""
+              ><img src="../img/notification.png" alt="Notifications"
+            /></a>
           </li>
           <li>
             <div class="profile-dropdown">
@@ -47,38 +43,39 @@
                 id="profile-icon"
               />
               <ul id="dropdown-menu" class="hidden">
-                <li id="login-item"><a href="../login/">Login</a></li>
-                <li id="register-item"><a href="../register/">Register</a></li>
+                <li id="login-item">
+                  <a href="./login/">Login</a>
+                </li>
+                <li id="register-item">
+                  <a href="./register/">Register</a>
+                </li>
                 <li id="my-account-item" class="hidden">
-                  <a href="./">Account</a>
+                  <a href="./profile/">Account</a>
                 </li>
                 <li id="logout-item" class="hidden">
-                  <a href="../logout/">Log Out</a>
+                  <a href="./logout/">Logout</a>
                 </li>
               </ul>
             </div>
           </li>
           <li>
-            <a href="../add-item/">
-              <img src="../img/add-item.png" alt="Add Item" />
-            </a>
+            <a href="./add-item/"
+              ><img src="../img/add-item.png" alt="Add Item"
+            /></a>
           </li>
         </ul>
-        <a href="../" class="logo">
-          <img src="../img/icon.png" alt="Site Logo" />
-        </a>
+        <a href="../" class="logo"><img src="../img/icon.png" alt="Logo" /></a>
       </nav>
     </header>
-    <main id="profile">
-      <div id="loading">Loading...</div>
-      <section class="hidden">
-        <h2 id="username">Username</h2>
-        <img id="profile-picture" src="" alt="Profile Picture" />
-      </section>
-      <section id="my-items" class="hidden">
-        <h3>My Items</h3>
-        <ul></ul>
+
+    <main id="main">
+      <section id="user-items">
+        <h2>Your Items</h2>
+        <div class="items-container" id="user-items-container"></div>
+        <p id="no-items-message" class="hidden">No items added.</p>
       </section>
     </main>
+
+    <footer></footer>
   </body>
 </html>

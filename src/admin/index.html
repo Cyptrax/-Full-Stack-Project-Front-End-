@@ -4,12 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Admin Panel</title>
-
-    <link rel="stylesheet" href="../styles/style.scss" />
+    <title>Admin Dashboard</title>
     <link rel="stylesheet" href="../styles/admin.scss" />
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <script type="module" src="../ts/profile.ts"></script>
     <script type="module" src="../ts/main.ts"></script>
-    <script type="module" src="../ts/admin.ts"></script>
   </head>
   <body>
     <header>
@@ -24,17 +23,16 @@
 
         <ul class="nav-overlay" id="nav">
           <li><a href="../">Home</a></li>
-          <li><a href="../login/">Login</a></li>
-          <li id="admin-item" class="hidden">
-            <a href="../admin/">Admin</a>
+          <li><a href="./profile/">Profile</a></li>
+          <li id="admin-item">
+            <a href="./admin/">Admin</a>
           </li>
         </ul>
-
         <ul class="nav-right">
           <li>
-            <a href="">
-              <img src="../img/notification.png" alt="Notifications" />
-            </a>
+            <a href=""
+              ><img src="../img/notification.png" alt="Notifications"
+            /></a>
           </li>
           <li>
             <div class="profile-dropdown">
@@ -44,64 +42,40 @@
                 id="profile-icon"
               />
               <ul id="dropdown-menu" class="hidden">
-                <li id="login-item"><a href="../login/">Login</a></li>
-                <li id="register-item"><a href="../register/">Register</a></li>
+                <li id="login-item">
+                  <a href="./login/">Login</a>
+                </li>
+                <li id="register-item">
+                  <a href="./register/">Register</a>
+                </li>
                 <li id="my-account-item" class="hidden">
-                  <a href="../profile/">Account</a>
+                  <a href="./profile/">Account</a>
                 </li>
                 <li id="logout-item" class="hidden">
-                  <a href="../logout/">Log Out</a>
+                  <a href="./logout/">Logout</a>
                 </li>
               </ul>
             </div>
           </li>
           <li>
-            <a href="../add-item/">
-              <img src="../img/add-item.png" alt="Add Item" />
-            </a>
+            <a href="./add-item/"
+              ><img src="../img/add-item.png" alt="Add Item"
+            /></a>
           </li>
         </ul>
-        <a href="../" class="logo">
-          <img src="../img/icon.png" alt="Site Logo" />
-        </a>
+        <a href="../" class="logo"><img src="../img/icon.png" alt="Logo" /></a>
       </nav>
     </header>
 
-    <main id="admin">
-      <h2>Admin Panel</h2>
-      <section id="users">
-        <h3>Users</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>User ID</th>
-              <th>Username</th>
-              <th>Email</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="users-table-body">
-            <!-- Users will be populated here -->
-          </tbody>
-        </table>
+    <main id="main">
+      <section id="admin-users">
+        <h2>All Users</h2>
+        <div class="users-container" id="users-container"></div>
       </section>
 
-      <section id="items">
-        <h3>Items</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Item ID</th>
-              <th>Name</th>
-              <th>Description</th>
-              <th>Price</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="items-table-body">
-            <!-- Items will be populated here -->
-          </tbody>
-        </table>
+      <section id="admin-items">
+        <h2>All Items</h2>
+        <div class="items-container" id="items-container"></div>
       </section>
     </main>
 
