@@ -37,7 +37,7 @@ export default defineConfig({
       stylelint: {
         // this is the same linting command as you use in package.json
         // without --fix of course!
-        lintCommand: "stylelint src/**/*.{css,scss}",
+        lintCommand: "stylelint **/*.{css,scss}",
       },
     }),
   ],
