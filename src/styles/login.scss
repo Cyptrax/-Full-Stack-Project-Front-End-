@@ -57,7 +57,7 @@ input:focus {
   border-color: transparent;
 }
 
-form div label span {
+.field-error {
   padding-left: 0.4rem;
   color: red;
 }
@@ -119,4 +119,9 @@ section > div p::after {
   width: 6.1em;
   margin: 0 1rem;
   border-bottom: 2px solid var(--gray);
+}
+
+fieldset div {
+  display: flex;
+  flex-direction: row
 }
