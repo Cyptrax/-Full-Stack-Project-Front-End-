@@ -7,6 +7,7 @@ const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 // // Save the received access token to local storage.
 export const setAccessToken = (data: JWTResponse): void => {
   localStorage.setItem("accessToken", data.accessToken)
+  console.log(getAccessToken())
 }
 //
 // // Retrieve the access token from local storage.
@@ -15,7 +16,7 @@ export const getAccessToken = (): JWTResponse => {
   if (!accessToken) {
     throw new Error("Access token not found")
   }
-  return JSON.parse(accessToken) as JWTResponse
+  return { accessToken } as JWTResponse
 }
 
 // Handle the user login process.
@@ -24,8 +25,8 @@ export const login = (formData: LoginPayload): Promise<void> => {
   return postLogin(formData)
     .then((e) => {
       // console.log(json)
-      console.log("Succesvol ingelogd")
       setAccessToken({ accessToken: e })
+      console.log("Succesvol ingelogd")
       // Reset form and redirect
     })
     .catch((error) => {

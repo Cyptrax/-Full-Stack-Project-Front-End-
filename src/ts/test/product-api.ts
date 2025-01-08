@@ -1,5 +1,5 @@
 // Filename: product-api.ts
-import { RegisterPayload, RegisterResponse } from "../service.ts"
+import { RegisterResponse, RentalPayload } from "../service.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -17,10 +17,8 @@ export const getProtected = async (): Promise<Product[]> => {
   return data.products
 }
 
-export const PostItemTest = async (
-  payload: RegisterPayload,
-): Promise<string> => {
-  const response = await myFetch(`${apiUrl}/register/`, {
+export const PostItemTest = async (payload: RentalPayload): Promise<string> => {
+  const response = await myFetch(`${apiUrl}/addrental/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {
