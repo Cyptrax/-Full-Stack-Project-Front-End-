@@ -39,7 +39,7 @@ export interface DecodedToken {
   exp: number
   sub: number
   username: string
-  roles: Role
+  roles: Role[] // Changed from Role to Role[]
 }
 
 export interface JWTResponse {

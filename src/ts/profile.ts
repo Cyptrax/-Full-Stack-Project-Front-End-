@@ -1,9 +1,7 @@
-// src/ts/profile.ts
-
 import { verifyAccessToken } from "./utils/auth.ts"
 import { Item, ApiResponse, ErrorResponse } from "./types"
 import { myFetch } from "./utils/my-fetch.ts"
-import { isError } from "./type-guards.ts"
+import { isError } from "./utils/type-guards.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -93,7 +91,7 @@ const loadUserItems = async () => {
 
     const userId = decoded.sub // Assuming 'sub' contains the user ID
 
-    const response = await myFetch(`${apiUrl}/api/users/${userId}`, {
+    const response = await myFetch(`${apiUrl}/users/${userId}`, {
       method: "GET",
     })
 

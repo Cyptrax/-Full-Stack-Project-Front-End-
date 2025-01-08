@@ -3,7 +3,7 @@
 import { hasRole } from "./utils/auth.ts"
 import { Item, User, ApiResponse, ErrorResponse } from "./types"
 import { myFetch } from "./utils/my-fetch.ts"
-import { isError } from "./type-guards.ts"
+import { isError } from "./utils/type-guards.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -136,7 +136,7 @@ const renderItems = (items: Item[]): void => {
 // Function to fetch all users
 const loadAllUsers = async () => {
   try {
-    const response = await myFetch(`${apiUrl}/api/admin/users`, {
+    const response = await myFetch(`${apiUrl}/admin/users`, {
       method: "GET",
     })
 
@@ -162,7 +162,7 @@ const loadAllUsers = async () => {
 // Function to fetch all items
 const loadAllItems = async () => {
   try {
-    const response = await myFetch(`${apiUrl}/api/admin/items`, {
+    const response = await myFetch(`${apiUrl}/admin/items`, {
       method: "GET",
     })
 
@@ -188,7 +188,7 @@ const loadAllItems = async () => {
 // Function to delete a user
 const deleteUser = async (userId: number) => {
   try {
-    const response = await myFetch(`${apiUrl}/api/admin/users/${userId}`, {
+    const response = await myFetch(`${apiUrl}/admin/users/${userId}`, {
       method: "DELETE",
     })
 
@@ -212,7 +212,7 @@ const deleteUser = async (userId: number) => {
 // Function to delete an item
 const deleteItem = async (itemId: number) => {
   try {
-    const response = await myFetch(`${apiUrl}/api/admin/items/${itemId}`, {
+    const response = await myFetch(`${apiUrl}/admin/items/${itemId}`, {
       method: "DELETE",
     })
 
@@ -236,7 +236,7 @@ const deleteItem = async (itemId: number) => {
 // Initialize admin page
 const initAdmin = async () => {
   try {
-    // Check if user is admin
+    // Check if user is admin using hasRole
     if (!hasRole("beheerder")) {
       alert("Access denied. Admins only.")
       window.location.href = "../"
