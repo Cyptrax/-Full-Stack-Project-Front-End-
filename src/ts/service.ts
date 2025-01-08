@@ -70,7 +70,7 @@ export interface AuctionPayload {
 export const postLogin = async function (
   payload: LoginPayload,
 ): Promise<string> {
-  const response = await fetch(`http://localhost:8080/api/login/`, {
+  const response = await fetch(`${apiUrl}/login/`, {
     method: "POST",
     body: JSON.stringify(payload),
     headers: {

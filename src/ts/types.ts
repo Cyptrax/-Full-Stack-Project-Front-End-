@@ -24,3 +24,7 @@ export interface JWTResponse {
 export interface Product {
   test: string
 }
+
+export interface RefreshTokenPayload {
+  refreshToken: string
+}
