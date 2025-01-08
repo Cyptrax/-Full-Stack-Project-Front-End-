@@ -1,5 +1,3 @@
-// src/ts/types.ts
-
 export interface ApiResponse<T> {
   message: string
   data: T

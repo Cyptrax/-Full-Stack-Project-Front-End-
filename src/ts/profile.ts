@@ -1,18 +1,31 @@
+// profile.ts
+
+import { myFetch } from "./utils/my-fetch.ts"
+import { verifyAccessToken } from "./utils/auth.ts"
+
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 interface ProfileData {
   username: string
   profile_picture: string
-  items: string[]
+  items: Item[]
 }
 
-function getCurrentUserId(): string | null {
-  return sessionStorage.getItem("userId")
+interface Item {
+  item_id: number
+  name: string
+  description: string | null
+  price: number | null
+  photo: string | null
+  item_type: "auction" | "sale" | "rental"
+  end_date?: string
 }
 
 async function fetchProfile(userId: string): Promise<ProfileData | null> {
   try {
-    const response = await fetch(`${apiUrl}/${userId}`)
+    const response = await myFetch(`${apiUrl}/users/${userId}`, {
+      method: "GET",
+    })
     if (!response.ok) {
       throw new Error("Failed to fetch profile data.")
     }
@@ -25,10 +38,11 @@ async function fetchProfile(userId: string): Promise<ProfileData | null> {
 }
 
 async function renderProfile(): Promise<void> {
-  const userId = getCurrentUserId()
+  const decodedToken = verifyAccessToken()
+  const userId = decodedToken?.sub.toString()
 
   if (!userId) {
-    console.warn("User not logged in or userId missing in sessionStorage.")
+    console.warn("User not logged in or userId missing in token.")
     alert("You must be logged in to access the profile page.")
     window.location.href = "../login/"
     return
@@ -45,11 +59,16 @@ async function renderProfile(): Promise<void> {
     const profilePic = document.getElementById(
       "profile-picture",
     ) as HTMLImageElement
-    profilePic.src = profileData.profile_picture || "default-avatar-url.jpg"
+    profilePic.src = profileData.profile_picture || "../img/default-avatar.png"
+
     const itemsList = document.querySelector("#my-items ul")!
-    itemsList.innerHTML = profileData.items
-      .map((item) => `<li>${item}</li>`)
-      .join("")
+    itemsList.innerHTML = "" // Clear existing items
+
+    profileData.items.forEach((item) => {
+      const li = document.createElement("li")
+      li.textContent = item.name
+      itemsList.appendChild(li)
+    })
 
     const loadingElement = document.getElementById("loading")
     if (loadingElement) {
