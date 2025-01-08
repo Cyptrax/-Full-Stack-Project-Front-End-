@@ -1,13 +1,8 @@
-import { FormValidator } from "./formvalidator.ts"
-import { Field, Validator } from "./validator-types.ts"
-import {
-  addAuction,
-  addRental,
-  addSale,
-  AuctionPayload,
-  RentalPayload,
-  SalePayload,
-} from "./service.ts"
+import { FormValidator } from "../formvalidator.ts"
+import { Field, Validator } from "../validator-types.ts"
+import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
+import { addAuction, addRental, addSale } from "./service-add-item.ts"
+
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
@@ -247,7 +242,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
@@ -267,7 +262,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
@@ -289,7 +284,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
