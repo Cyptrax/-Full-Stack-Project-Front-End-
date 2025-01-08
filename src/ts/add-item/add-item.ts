@@ -1,13 +1,8 @@
-import { FormValidator } from "./formvalidator.ts"
-import { Field, Validator } from "./validator-types.ts"
-import {
-  addAuction,
-  addRental,
-  addSale,
-  AuctionPayload,
-  RentalPayload,
-  SalePayload,
-} from "./service.ts"
+import { FormValidator } from "../formvalidator.ts"
+import { Field, Validator } from "../validator-types.ts"
+import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
+import { addAuction, addRental, addSale } from "./service-add-item.ts"
+
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
@@ -25,6 +20,15 @@ if (!localStorage.getItem("accessToken")) {
   window.location.href = "../"
 }
 
+const RemoveAllValidators = () => {
+  formValidator.removeValidatorByName("price-sale")
+  formValidator.removeValidatorByName("start-price")
+  formValidator.removeValidatorByName("end-date")
+  formValidator.removeValidatorByName("price-rental")
+  formValidator.removeValidatorByName("deposit")
+  formValidator.removeValidatorByName("maxRental")
+}
+
 const formValidator = new FormValidator(addform)
 
 sale_div.style.display = "none"
@@ -37,7 +41,7 @@ radioButtons.forEach((radio) => {
       rental_div.style.display = "block"
       sale_div.style.display = "none"
       bid_div.style.display = "none"
-
+      RemoveAllValidators()
       formValidator.addValidator({
         name: "price-rental",
         method: (field: Field) => {
@@ -87,6 +91,7 @@ radioButtons.forEach((radio) => {
       rental_div.style.display = "none"
       sale_div.style.display = "block"
       bid_div.style.display = "none"
+      RemoveAllValidators()
       formValidator.addValidator({
         name: "price-sale",
         method: (field: Field) => {
@@ -106,6 +111,7 @@ radioButtons.forEach((radio) => {
       rental_div.style.display = "none"
       sale_div.style.display = "none"
       bid_div.style.display = "block"
+      RemoveAllValidators()
       formValidator.addValidator({
         name: "start-price",
         method: (field: Field) => {
@@ -182,23 +188,27 @@ formValidator.addValidator({
 formValidator.addValidator({
   name: "foto",
   method: (field: Field) => {
-    if (field instanceof HTMLInputElement && field.type === "file") {
-      return field.files ? field.files.length > 0 : false
+    if (
+      field instanceof HTMLInputElement ||
+      field instanceof HTMLTextAreaElement ||
+      field instanceof HTMLSelectElement
+    ) {
+      return field.value.trim().length > 0
     }
     return false
   },
   message: "Invalid foto",
 })
 
-// formValidator.addValidator({
-//   name: "category",
-//   method: () => {
-//     return Array.from(checkboxes as NodeListOf<HTMLInputElement>).some(
-//       (checkbox) => checkbox.checked,
-//     )
-//   },
-//   message: "Invalid category",
-// })
+formValidator.addValidator({
+  name: "drone",
+  method: () => {
+    return Array.from(document.querySelectorAll('input[name="drone"]')).some(
+      (radio) => (radio as HTMLInputElement).checked,
+    )
+  },
+  message: "Please select an item type",
+})
 
 // formValidator.addValidator({
 //   name: "field",
@@ -221,8 +231,6 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
   const selectedCategories = Array.from(checkboxes)
     .filter((checkbox) => (checkbox as HTMLInputElement).checked)
     .map((checkbox) => (checkbox as HTMLInputElement).id)
-  const fileInput = document.getElementById("foto") as HTMLInputElement
-  const file = fileInput.files ? fileInput.files[0] : null
 
   if (count == 1) {
     const selectedSoort = document.querySelector(
@@ -239,7 +247,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       soort: soortValue,
       maxRental: parseInt(formData.get("maxRental") as string),
       itemcat: selectedCategories, // Temp
-      file: file,
+      foto: formData.get("foto") as string,
     }
     console.log(data)
     addRental(data)
@@ -247,7 +255,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
@@ -260,14 +268,14 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       category: "sale",
       price: parseInt(formData.get("price-sale") as string),
       itemcat: selectedCategories, // Temp
-      file: file,
+      foto: formData.get("foto") as string,
     }
     addSale(data)
       .then((json) => {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
@@ -281,7 +289,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       startPrice: parseInt(formData.get("start-price") as string),
       endDate: formData.get("end-date") as unknown as Date,
       itemcat: selectedCategories, // Temp
-      file: file,
+      foto: formData.get("foto") as string,
     }
 
     addAuction(data)
@@ -289,7 +297,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../index.html"
+        window.location.href = "../../index.html"
       })
       .catch((error) => {
         console.error(error)
