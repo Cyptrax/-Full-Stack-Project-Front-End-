@@ -3,7 +3,7 @@
 import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
 import { LoginPayload } from "./service.ts"
-import { login } from "./utils/auth.ts"
+import { getAccessToken, login } from "./utils/auth.ts"
 
 const registerButton = document.getElementById(
   "registreer-button",
@@ -14,7 +14,7 @@ if (registerButton) {
   })
 }
 
-if (localStorage.getItem("accessToken")) {
+if (getAccessToken().accessToken) {
   window.location.href = "../"
 }
 

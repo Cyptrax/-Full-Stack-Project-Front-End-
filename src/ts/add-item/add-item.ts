@@ -2,6 +2,7 @@ import { FormValidator } from "../formvalidator.ts"
 import { Field, Validator } from "../validator-types.ts"
 import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
 import { addAuction, addRental, addSale } from "./service-add-item.ts"
+import { getAccessToken } from "../utils/auth.ts"
 
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
@@ -16,9 +17,11 @@ if (!addform) {
   throw new Error("Cannot find login form")
 }
 
-if (!localStorage.getItem("accessToken")) {
+if (!getAccessToken().accessToken) {
   window.location.href = "../"
 }
+
+console.log("test")
 
 const RemoveAllValidators = () => {
   formValidator.removeValidatorByName("price-sale")
