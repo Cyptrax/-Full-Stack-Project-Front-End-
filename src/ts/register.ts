@@ -159,7 +159,7 @@ registerForm.addEventListener("submit", function (e: SubmitEvent) {
       console.log(json)
       console.log("Succesvol ingelogd")
       registerForm.reset()
-      window.location.href = "/login.html"
+      window.location.href = "/login/"
     })
     .catch((error) => {
       console.error(error)
