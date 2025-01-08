@@ -8,9 +8,9 @@
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Document</title>
-
-    <link rel="stylesheet" href="../src/styles/style.scss" />
-    <script type="module" src="../src/ts/main.ts"></script>
+    <link rel="stylesheet" href="../styles/homestyle.scss" />
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <script type="module" src="./ts/home.ts"></script>
   </head>
   <body>
     <header>
@@ -31,13 +31,13 @@
         <ul class="nav-right">
           <li>
             <a href=""
-              ><img src="../src/img/notification.png" alt="placeholder-alert"
+              ><img src="../img/notification.png" alt="placeholder-alert"
             /></a>
           </li>
           <li>
             <div class="profile-dropdown">
               <img
-                src="../src/img/profile.png"
+                src="../img/profile.png"
                 alt="Profile Icon"
                 id="profile-icon"
               />
@@ -59,19 +59,33 @@
           </li>
           <li>
             <a href="./add-item/"
-              ><img src="../src/img/add-item.png" alt="placeholder-additem"
+              ><img src="../img/add-item.png" alt="placeholder-additem"
             /></a>
           </li>
         </ul>
         <a href="../" class="logo"
-          ><img src="../src/img/icon.png" alt="placeholder-logo"
+          ><img src="../img/icon.png" alt="placeholder-logo"
         /></a>
       </nav>
     </header>
 
-    <p>test</p>
-    <a href="./login/">login</a>
-    <a href="./register/">register</a>
-    <a href="./profile/">profile</a>
+    <main id="main">
+      <section id="popular-now">
+        <h2>Popular Now</h2>
+        <div class="items-container" id="popular-now-items"></div>
+      </section>
+
+      <section id="ending-soon">
+        <h2>Ending Soon</h2>
+        <div class="items-container" id="ending-soon-items"></div>
+      </section>
+
+      <section id="popular-for-hire">
+        <h2>Popular for Hire</h2>
+        <div class="items-container" id="popular-for-hire-items"></div>
+      </section>
+    </main>
+
+    <footer></footer>
   </body>
 </html>
