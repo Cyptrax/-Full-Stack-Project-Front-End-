@@ -247,7 +247,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       soort: soortValue,
       maxRental: parseInt(formData.get("maxRental") as string),
       itemcat: selectedCategories, // Temp
-      file: formData.get("foto") as string,
+      foto: formData.get("foto") as string,
     }
     console.log(data)
     addRental(data)
@@ -268,7 +268,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       category: "sale",
       price: parseInt(formData.get("price-sale") as string),
       itemcat: selectedCategories, // Temp
-      file: formData.get("foto") as string,
+      foto: formData.get("foto") as string,
     }
     addSale(data)
       .then((json) => {
@@ -289,7 +289,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
       startPrice: parseInt(formData.get("start-price") as string),
       endDate: formData.get("end-date") as unknown as Date,
       itemcat: selectedCategories, // Temp
-      file: formData.get("foto") as string,
+      foto: formData.get("foto") as string,
     }
 
     addAuction(data)
