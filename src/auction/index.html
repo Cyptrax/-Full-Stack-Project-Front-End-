@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Auction</title>
+
+    <link rel="stylesheet" href="../styles/style.scss" />
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <button aria-expanded="false" class="hamburger" id="menu">
+          <span aria-hidden="true" class="icon">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+
+        <ul class="nav-overlay" id="nav">
+          <li><a href="../">Home</a></li>
+          <li><a href="./">Login</a></li>
+          <li><a href="../auction/">Auction</a></li>
+        </ul>
+
+        <ul class="nav-right">
+          <li>
+            <a href="">
+              <img src="../img/notification.png" alt="Notifications" />
+            </a>
+          </li>
+          <li>
+            <div class="profile-dropdown">
+              <img
+                src="../img/profile.png"
+                alt="Profile Icon"
+                id="profile-icon"
+              />
+              <ul id="dropdown-menu" class="hidden">
+                <li id="login-item"><a href="./">Login</a></li>
+                <li id="register-item"><a href="../register/">Register</a></li>
+                <li id="my-account-item" class="hidden">
+                  <a href="../profile/">Account</a>
+                </li>
+                <li id="logout-item" class="hidden">
+                  <a href="../logout/">Log Out</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="../add-item/">
+              <img src="../img/add-item.png" alt="Add Item" />
+            </a>
+          </li>
+        </ul>
+        <a href="../" class="logo">
+          <img src="../img/icon.png" alt="Site Logo" />
+        </a>
+      </nav>
+    </header>
+    <main>
+      <div class="container" id="main">
+        <section>
+          <h1>Return</h1>
+        </section>
+        <section></section>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
