@@ -40,6 +40,14 @@ body {
   display: none;
 }
 
+i {
+  display: block;
+
+  // height: 1rem;
+  color: var(--dark-blue);
+  font-size: 3.2rem;
+}
+
 nav {
   display: flex;
   align-items: center;
