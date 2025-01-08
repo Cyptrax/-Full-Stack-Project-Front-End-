@@ -1,3 +1,5 @@
+import { getAccessToken } from "./utils/auth.ts"
+
 const button = document.querySelector("#menu") as HTMLButtonElement
 
 const navbar = function () {
@@ -17,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const logoutItem = document.getElementById("logout-item")!
 
   // Retrieve userId from sessionStorage
-  const userId = localStorage.getItem("accessToken")
+  const userId = getAccessToken()
 
   // console.log("Checking login state. Retrieved userId:", userId)
 

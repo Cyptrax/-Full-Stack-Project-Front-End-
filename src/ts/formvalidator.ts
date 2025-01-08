@@ -21,7 +21,6 @@ export class FormValidator {
         : item instanceof RadioNodeList
           ? (item as unknown as NodeListOf<HTMLInputElement>)
           : null
-    console.log("Field found:", field)
     if (
       !(field instanceof HTMLInputElement) &&
       !(field instanceof HTMLTextAreaElement) &&
