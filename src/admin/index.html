@@ -7,7 +7,8 @@
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="../styles/admin.scss" />
     <link rel="stylesheet" href="../styles/style.scss" />
-    <script type="module" src="../ts/profile.ts"></script>
+
+    <script type="module" src="../ts/admin.ts"></script>
     <script type="module" src="../ts/main.ts"></script>
   </head>
   <body>
@@ -23,9 +24,9 @@
 
         <ul class="nav-overlay" id="nav">
           <li><a href="../">Home</a></li>
-          <li><a href="./profile/">Profile</a></li>
-          <li id="admin-item">
-            <a href="./admin/">Admin</a>
+          <li><a href="../login/">Login</a></li>
+          <li id="admin-item" class="hidden">
+            <a href="../admin/">Admin</a>
           </li>
         </ul>
         <ul class="nav-right">
@@ -43,22 +44,22 @@
               />
               <ul id="dropdown-menu" class="hidden">
                 <li id="login-item">
-                  <a href="./login/">Login</a>
+                  <a href="../login/">Login</a>
                 </li>
                 <li id="register-item">
-                  <a href="./register/">Register</a>
+                  <a href="../register/">Register</a>
                 </li>
                 <li id="my-account-item" class="hidden">
-                  <a href="./profile/">Account</a>
+                  <a href="../profile/">Account</a>
                 </li>
                 <li id="logout-item" class="hidden">
-                  <a href="./logout/">Logout</a>
+                  <a href="../logout/">Logout</a>
                 </li>
               </ul>
             </div>
           </li>
           <li>
-            <a href="./add-item/"
+            <a href="../add-item/"
               ><img src="../img/add-item.png" alt="Add Item"
             /></a>
           </li>

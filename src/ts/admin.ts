@@ -1,254 +1,216 @@
-// src/ts/admin.ts
+// admin.ts
 
-import { hasRole } from "./utils/auth.ts"
-import { Item, User, ApiResponse, ErrorResponse } from "./types"
+import { getAccessToken, hasRole } from "./utils/auth.ts"
 import { myFetch } from "./utils/my-fetch.ts"
-import { isError } from "./utils/type-guards.ts"
+import { User, Item } from "./types.ts"
 
-const apiUrl = import.meta.env.VITE_API_BASE_URL as string
-
-// Utility function to create user cards
-const createUserCard = (user: User): HTMLElement => {
-  const card = document.createElement("div")
-  card.className = "user-card"
-
-  const info = document.createElement("div")
-  info.className = "user-info"
-
-  const username = document.createElement("h3")
-  username.textContent = user.username
-
-  const email = document.createElement("p")
-  email.textContent = `Email: ${user.email}`
-
-  const role = document.createElement("p")
-  role.textContent = `Role: ${user["account-type"]}`
-
-  info.appendChild(username)
-  info.appendChild(email)
-  info.appendChild(role)
-
-  const deleteButton = document.createElement("button")
-  deleteButton.className = "delete-button"
-  deleteButton.textContent = "Delete"
-  deleteButton.addEventListener("click", () => {
-    if (confirm(`Are you sure you want to delete user "${user.username}"?`)) {
-      void deleteUser(user.user_id)
-    }
-  })
-
-  card.appendChild(info)
-  card.appendChild(deleteButton)
-
-  return card
+// Check if the user has 'beheerder' role
+if (!hasRole("beheerder")) {
+  // Redirect non-admin users to homepage or show an error
+  alert("Access denied. Admins only.")
+  window.location.href = "../index.html"
 }
 
-// Utility function to create item cards
-const createItemCard = (item: Item): HTMLElement => {
-  const card = document.createElement("div")
-  card.className = "item-card"
-
-  const img = document.createElement("img")
-  img.src = item.photo ? item.photo : "../img/placeholder.png"
-  img.alt = item.name
-
-  img.onerror = () => {
-    if (img.src !== window.location.origin + "../img/placeholder.png") {
-      img.src = "/img/placeholder.png"
-    }
-  }
-
-  const details = document.createElement("div")
-  details.className = "item-details"
-
-  const title = document.createElement("h3")
-  title.textContent = item.name
-
-  const description = document.createElement("p")
-  description.textContent = item.description || "No description available."
-
-  const price = document.createElement("p")
-  if (item.item_type === "auction" && item.end_date) {
-    price.className = "end-date"
-    const endDate = new Date(item.end_date)
-    const options: Intl.DateTimeFormatOptions = {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }
-    price.textContent = `Ends on: ${endDate.toLocaleDateString(undefined, options)}`
-  } else if (item.item_type === "rental" && item.price) {
-    price.className = "price"
-    price.textContent = `Price: €${item.price.toFixed(2)}/day`
-  } else if (item.price !== null) {
-    price.className = "price"
-    price.textContent = `Price: €${item.price.toFixed(2)}`
-  }
-
-  details.appendChild(title)
-  details.appendChild(description)
-  details.appendChild(price)
-
-  const deleteButton = document.createElement("button")
-  deleteButton.className = "delete-button"
-  deleteButton.textContent = "Delete"
-  deleteButton.addEventListener("click", () => {
-    if (confirm(`Are you sure you want to delete item "${item.name}"?`)) {
-      void deleteItem(item.item_id)
-    }
-  })
-
-  card.appendChild(img)
-  card.appendChild(details)
-  card.appendChild(deleteButton)
-
-  return card
+// Define response interfaces
+interface UsersResponse {
+  data: User[]
 }
 
-// Function to render all users
+interface ItemsResponse {
+  data: Item[]
+}
+
+// Fetch and display users
+const fetchUsers = async (): Promise<void> => {
+  try {
+    const response = await myFetch("/api/admin/users", {
+      headers: {
+        Authorization: `Bearer ${getAccessToken().accessToken}`,
+      },
+    })
+    if (!response.ok) throw new Error("Failed to fetch users.")
+    const data: UsersResponse = await response.json()
+    renderUsers(data.data)
+  } catch (error) {
+    console.error(error)
+    alert("Error fetching users.")
+  }
+}
+
+// Fetch and display items
+const fetchItems = async (): Promise<void> => {
+  try {
+    const response = await myFetch("/api/admin/items", {
+      headers: {
+        Authorization: `Bearer ${getAccessToken().accessToken}`,
+      },
+    })
+    if (!response.ok) throw new Error("Failed to fetch items.")
+    const data: ItemsResponse = await response.json()
+    renderItems(data.data)
+  } catch (error) {
+    console.error(error)
+    alert("Error fetching items.")
+  }
+}
+
+// Render users in the DOM
 const renderUsers = (users: User[]): void => {
-  const container = document.getElementById("users-container")
-  if (!container) return
-
+  const container = document.getElementById("users-container")!
   container.innerHTML = ""
 
+  // Get current user ID from JWT
+  const currentUserId = getCurrentUserId()
+
   users.forEach((user) => {
-    const card = createUserCard(user)
+    const card = document.createElement("div")
+    card.className = "user-card"
+
+    const username = document.createElement("h3")
+    username.textContent = user.username
+
+    const email = document.createElement("p")
+    email.textContent = `Email: ${user.email}`
+
+    const accountType = document.createElement("p")
+    accountType.textContent = `Account Type: ${user["account-type"]}`
+
+    const deleteButton = document.createElement("button")
+    deleteButton.textContent = "Delete"
+    deleteButton.className = "delete-button"
+
+    // Disable delete button for current user
+    if (user.user_id === currentUserId) {
+      deleteButton.disabled = true
+      deleteButton.title = "You cannot delete yourself."
+    } else {
+      deleteButton.addEventListener("click", () => {
+        // Use void to indicate that the promise is intentionally not awaited
+        void deleteUser(user.user_id)
+      })
+    }
+
+    card.appendChild(username)
+    card.appendChild(email)
+    card.appendChild(accountType)
+    card.appendChild(deleteButton)
+
     container.appendChild(card)
   })
 }
 
-// Function to render all items
+// Render items in the DOM
 const renderItems = (items: Item[]): void => {
-  const container = document.getElementById("items-container")
-  if (!container) return
-
+  const container = document.getElementById("items-container")!
   container.innerHTML = ""
 
   items.forEach((item) => {
-    const card = createItemCard(item)
+    const card = document.createElement("div")
+    card.className = "item-card"
+
+    const name = document.createElement("h3")
+    name.textContent = item.name
+
+    const description = document.createElement("p")
+    description.textContent = item.description || "No description."
+
+    const price = document.createElement("p")
+    price.textContent =
+      item.price !== null
+        ? `Price: €${item.price.toFixed(2)}`
+        : "Price not set."
+
+    const deleteButton = document.createElement("button")
+    deleteButton.textContent = "Delete"
+    deleteButton.className = "delete-button"
+    deleteButton.addEventListener("click", () => {
+      void deleteItem(item.item_id)
+    })
+
+    card.appendChild(name)
+    card.appendChild(description)
+    card.appendChild(price)
+    card.appendChild(deleteButton)
+
     container.appendChild(card)
   })
 }
 
-// Function to fetch all users
-const loadAllUsers = async () => {
+// Delete a user
+const deleteUser = async (userId: number): Promise<void> => {
+  if (!confirm("Are you sure you want to delete this user?")) return
+
   try {
-    const response = await myFetch(`${apiUrl}/admin/users`, {
-      method: "GET",
-    })
-
-    if (!response.ok) {
-      const errorBody: ErrorResponse = (await response.json()) as ErrorResponse
-      throw new Error(errorBody.message || "Failed to fetch users")
-    }
-
-    const data: ApiResponse<User[]> = (await response.json()) as ApiResponse<
-      User[]
-    >
-    const users: User[] = data.data
-    renderUsers(users)
-  } catch (error) {
-    console.error("Error loading users:", error)
-    const container = document.getElementById("users-container")
-    if (container) {
-      container.innerHTML = `<p class="error">Failed to load users.</p>`
-    }
-  }
-}
-
-// Function to fetch all items
-const loadAllItems = async () => {
-  try {
-    const response = await myFetch(`${apiUrl}/admin/items`, {
-      method: "GET",
-    })
-
-    if (!response.ok) {
-      const errorBody: ErrorResponse = (await response.json()) as ErrorResponse
-      throw new Error(errorBody.message || "Failed to fetch items")
-    }
-
-    const data: ApiResponse<Item[]> = (await response.json()) as ApiResponse<
-      Item[]
-    >
-    const items: Item[] = data.data
-    renderItems(items)
-  } catch (error) {
-    console.error("Error loading items:", error)
-    const container = document.getElementById("items-container")
-    if (container) {
-      container.innerHTML = `<p class="error">Failed to load items.</p>`
-    }
-  }
-}
-
-// Function to delete a user
-const deleteUser = async (userId: number) => {
-  try {
-    const response = await myFetch(`${apiUrl}/admin/users/${userId}`, {
+    const response = await myFetch(`/api/admin/users/${userId}`, {
       method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${getAccessToken().accessToken}`,
+        "Content-Type": "application/json",
+      },
     })
-
-    if (!response.ok) {
-      const errorBody: ErrorResponse = (await response.json()) as ErrorResponse
-      throw new Error(errorBody.message || "Failed to delete user")
-    }
-
-    // Reload users after deletion
-    await loadAllUsers()
+    if (!response.ok) throw new Error("Failed to delete user.")
+    alert("User deleted successfully.")
+    await fetchUsers()
   } catch (error) {
-    console.error("Error deleting user:", error)
-    if (isError(error)) {
-      alert(`Failed to delete user: ${error.message}`)
-    } else {
-      alert("An unknown error occurred while deleting the user.")
-    }
+    console.error(error)
+    alert("Error deleting user.")
   }
 }
 
-// Function to delete an item
-const deleteItem = async (itemId: number) => {
+// Delete an item
+const deleteItem = async (itemId: number): Promise<void> => {
+  if (!confirm("Are you sure you want to delete this item?")) return
+
   try {
-    const response = await myFetch(`${apiUrl}/admin/items/${itemId}`, {
+    const response = await myFetch(`/api/admin/items/${itemId}`, {
       method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${getAccessToken().accessToken}`,
+        "Content-Type": "application/json",
+      },
     })
-
-    if (!response.ok) {
-      const errorBody: ErrorResponse = (await response.json()) as ErrorResponse
-      throw new Error(errorBody.message || "Failed to delete item")
-    }
-
-    // Reload items after deletion
-    await loadAllItems()
+    if (!response.ok) throw new Error("Failed to delete item.")
+    alert("Item deleted successfully.")
+    await fetchItems()
   } catch (error) {
-    console.error("Error deleting item:", error)
-    if (isError(error)) {
-      alert(`Failed to delete item: ${error.message}`)
-    } else {
-      alert("An unknown error occurred while deleting the item.")
-    }
+    console.error(error)
+    alert("Error deleting item.")
   }
 }
 
-// Initialize admin page
-const initAdmin = async () => {
-  try {
-    // Check if user is admin using hasRole
-    if (!hasRole("beheerder")) {
-      alert("Access denied. Admins only.")
-      window.location.href = "../"
-      return
-    }
+// Get current user ID from JWT
+interface JWTPayload {
+  sub: number
+  roles?: string[]
+  // Add other fields as necessary
+}
 
-    await Promise.all([loadAllUsers(), loadAllItems()])
-  } catch (error) {
-    console.error("Error initializing admin page:", error)
+const getCurrentUserId = (): number => {
+  const token = getAccessToken().accessToken
+  const payloadBase64 = token.split(".")[1]
+  if (!payloadBase64) {
+    throw new Error("Invalid JWT token structure.")
   }
+
+  try {
+    const payloadJson = atob(payloadBase64)
+    const payload: JWTPayload = JSON.parse(payloadJson)
+    if (typeof payload.sub !== "number") {
+      throw new Error("Invalid sub claim in JWT token.")
+    }
+    return payload.sub
+  } catch (error) {
+    console.error("Error parsing JWT token:", error)
+    throw new Error("Failed to parse JWT token.")
+  }
+}
+
+// Initialize the admin dashboard
+const initAdminDashboard = async (): Promise<void> => {
+  await fetchUsers()
+  await fetchItems()
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  void initAdmin()
+  void initAdminDashboard()
 })
