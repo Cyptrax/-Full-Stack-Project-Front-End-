@@ -1,6 +1,11 @@
 import { FormValidator } from "../formvalidator.ts"
-import { AuctionTransaction, getItemCategory } from "./transaction-service.ts"
-import { AuctionPayload, RentalPayload } from "./types.ts"
+import {
+  AuctionTransaction,
+  getItemCategory,
+  RentalTransaction,
+  SaleTransaction,
+} from "./transaction-service.ts"
+import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
 import { Validator } from "../validator-types.ts"
 
 const transactionform = document.querySelector(
@@ -231,8 +236,36 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
       street: formData.get("address") as string,
       nummer: Number(formData.get("nummer")),
     }
+    RentalTransaction(payloadrental)
+      .then((json) => {
+        console.log(json)
+        console.log("Succesvol rental toegevoegd")
+        transactionform.reset()
+        // window.location.href = "../../index.html"
+      })
+      .catch((error) => {
+        console.error(error)
+        formValidator.showSummary(error as Validator[])
+      })
     console.log(payloadrental)
   } else if (cata === "sale") {
     console.log("sale")
+    const payloadsale: SalePayload = {
+      itemId: Number(id),
+      city: formData.get("city") as string,
+      street: formData.get("address") as string,
+      nummer: Number(formData.get("nummer")),
+    }
+    SaleTransaction(payloadsale)
+      .then((json) => {
+        console.log(json)
+        console.log("Succesvol rental toegevoegd")
+        transactionform.reset()
+        // window.location.href = "../../index.html"
+      })
+      .catch((error) => {
+        console.error(error)
+        formValidator.showSummary(error as Validator[])
+      })
   }
 })
