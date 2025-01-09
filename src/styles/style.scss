@@ -25,7 +25,6 @@ footer {
   height: 4rem;
   margin-top: auto;
   background-color: var(--dark-blue);
-
 }
 
 .skiplink {
@@ -118,7 +117,6 @@ nav ul li {
   display: block;
 }
 
-
 .nav-overlay {
   display: flex;
   position: fixed;
@@ -193,7 +191,7 @@ nav ul li {
   .nav-container {
     display: flex;
     justify-content: space-between;
-    max-width: 95%
+    max-width: 95%;
   }
 
   nav {
@@ -222,7 +220,7 @@ nav ul li {
 
   .nav-right span {
     display: inline;
-    padding-left: .4rem;
+    padding-left: 0.4rem;
     color: var(--white);
     font-size: 1.2rem;
   }
@@ -242,7 +240,6 @@ nav ul li {
     margin-left: 5rem;
   }
 }
-
 
 @media (width >= 1024px) {
   .nav-container {

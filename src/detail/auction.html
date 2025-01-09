@@ -1,0 +1,123 @@
+<!-- auction.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Auction Detail</title>
+    <link rel="stylesheet" href="../styles/homestyle.scss" />
+    <link rel="stylesheet" href="../styles/auction.scss" />
+    <script type="module" src="../ts/auction.ts"></script>
+    <script type="module" src="../ts/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <div class="nav-container">
+          <ul class="nav-right">
+            <li>
+              <a href=""
+                ><img src="../img/notification.png" alt="placeholder-alert"
+              /></a>
+            </li>
+            <li>
+              <div class="profile-dropdown">
+                <button class="button-none a-span">
+                  <img
+                    src="../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
+                <ul class="hidden dropdown-menu">
+                  <li id="login-item">
+                    <a href="./login/">Login</a>
+                  </li>
+                  <li id="register-item">
+                    <a href="./register/">Register</a>
+                  </li>
+                  <li id="my-account-item" class="hidden">
+                    <a href="./profile/">Account</a>
+                  </li>
+                  <li id="logout-item" class="hidden">
+                    <a href="./logout/">logout</a>
+                  </li>
+                  <li id="admin-item" class="hidden">
+                    <a href="./admin/">Admin</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="./add-item/" class="a-span"
+                ><img src="../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
+            </li>
+          </ul>
+          <a href="../" class="logo"
+            ><img src="../img/icon.png" alt="placeholder-logo"
+          /></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="auction-detail">
+        <div class="auction-container">
+          <div class="auction-image">
+            <img id="item-image" src="" alt="Item Image" />
+          </div>
+          <div class="auction-info">
+            <h2 id="item-name">Item Name</h2>
+            <p id="item-description">Item Description</p>
+            <p id="current-price">Current Price: €0.00</p>
+            <p id="end-date">Ends on: --</p>
+            <button id="bid-button">Place a Bid</button>
+          </div>
+        </div>
+
+        <section id="bid-history">
+          <h3>Bid History</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Bid Amount (€)</th>
+                <th>Bid Time</th>
+              </tr>
+            </thead>
+            <tbody id="bids-table-body">
+              <!-- Bid entries will be dynamically inserted here -->
+            </tbody>
+          </table>
+        </section>
+
+        <section id="place-bid">
+          <h3>Place Your Bid</h3>
+          <form id="bid-form">
+            <label for="bid-amount">Bid Amount (€):</label>
+            <input
+              type="number"
+              id="bid-amount"
+              name="bid-amount"
+              min="0.01"
+              step="0.01"
+              required
+            />
+            <button type="submit">Proceed to Transaction</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <footer></footer>
+  </body>
+</html>

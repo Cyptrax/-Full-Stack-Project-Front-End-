@@ -93,13 +93,9 @@ fieldset {
 }
 
 legend {
-    font-size: 1.1rem;
-    font-weight: bold;
+  font-size: 1.1rem;
+  font-weight: bold;
 }
-
-
-
-
 
 button:hover {
   background-color: var(--gray);
@@ -143,13 +139,13 @@ fieldset div {
 }
 
 @media (width >= 765px) {
- .container {
-   display: flex;
-   flex-direction: row;
-   justify-content: space-around;
-   width: 95%;
-   margin-inline: auto;
- }
+  .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 95%;
+    margin-inline: auto;
+  }
 
   #add-container {
     width: 90%;
@@ -163,7 +159,6 @@ fieldset div {
     max-width: 50rem;
     margin-top: 7rem;
   }
-
 
   .container section img {
     max-width: 40rem;
@@ -182,7 +177,7 @@ fieldset div {
 }
 
 @media (width >= 1024px) {
-    .container {
-        width: 70%;
-    }
+  .container {
+    width: 70%;
+  }
 }

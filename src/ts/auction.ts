@@ -1,0 +1,183 @@
+// auction.ts
+
+import { myFetch } from "./utils/my-fetch"
+
+// Define interfaces
+export interface AuctionItem {
+  item_id: number
+  name: string
+  description: string | null
+  photo: string | null
+  start_price: number
+  end_date: string
+  highest_bid: number | null
+}
+
+export interface Bid {
+  bid_id: number
+  auction_id: number
+  user_id: number
+  bid_amount: number
+  bid_time: string
+  username: string
+}
+
+// Define a generic interface for API responses
+interface ApiResponse<T> {
+  message: string
+  data: T
+}
+
+// Utility function to get query parameters
+const getQueryParams = (): Record<string, string> => {
+  const params: Record<string, string> = {}
+  const queryString = window.location.search.substring(1)
+  const pairs = queryString.split("&")
+  for (const pair of pairs) {
+    const [key, value] = pair.split("=")
+    if (key && value) {
+      params[decodeURIComponent(key)] = decodeURIComponent(value)
+    }
+  }
+  return params
+}
+
+// Function to fetch auction details
+const fetchAuctionDetails = async (id: number): Promise<AuctionItem> => {
+  const response = await myFetch(`/api/auction/${id}`)
+  if (!response.ok) {
+    throw new Error("Failed to fetch auction details.")
+  }
+  // Parse the response as ApiResponse<AuctionItem>
+  const data: ApiResponse<AuctionItem> = await response.json()
+  return data.data
+}
+
+// Function to fetch bid history
+const fetchBidHistory = async (auctionId: number): Promise<Bid[]> => {
+  const response = await myFetch(`/api/auction/${auctionId}/bids`)
+  if (!response.ok) {
+    throw new Error("Failed to fetch bid history.")
+  }
+  // Parse the response as ApiResponse<Bid[]>
+  const data: ApiResponse<Bid[]> = await response.json()
+  return data.data
+}
+
+// Function to render auction details
+const renderAuctionDetails = (item: AuctionItem): void => {
+  const itemImage = document.getElementById("item-image") as HTMLImageElement
+  const itemName = document.getElementById("item-name") as HTMLHeadingElement
+  const itemDescription = document.getElementById(
+    "item-description",
+  ) as HTMLParagraphElement
+  const currentPrice = document.getElementById(
+    "current-price",
+  ) as HTMLParagraphElement
+  const endDate = document.getElementById("end-date") as HTMLParagraphElement
+
+  itemImage.src = item.photo || "../img/placeholder.png"
+  itemImage.alt = item.name
+  itemName.textContent = item.name
+  itemDescription.textContent = item.description || "No description available."
+
+  // Determine current highest bid
+  const highestBid = item.highest_bid
+    ? `€${item.highest_bid.toFixed(2)}`
+    : `€${item.start_price.toFixed(2)}`
+  currentPrice.textContent = `Current Price: ${highestBid}`
+
+  const endDateObj = new Date(item.end_date)
+  const options: Intl.DateTimeFormatOptions = {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }
+  endDate.textContent = `Ends on: ${endDateObj.toLocaleDateString(undefined, options)}`
+}
+
+// Function to render bid history
+const renderBidHistory = (bids: Bid[]): void => {
+  const bidsTableBody = document.getElementById(
+    "bids-table-body",
+  ) as HTMLTableSectionElement
+  bidsTableBody.innerHTML = ""
+
+  bids.forEach((bid) => {
+    const row = document.createElement("tr")
+
+    const usernameCell = document.createElement("td")
+    usernameCell.textContent = bid.username
+
+    const amountCell = document.createElement("td")
+    amountCell.textContent = `€${bid.bid_amount.toFixed(2)}`
+
+    const timeCell = document.createElement("td")
+    const bidTime = new Date(bid.bid_time)
+    timeCell.textContent = bidTime.toLocaleString()
+
+    row.appendChild(usernameCell)
+    row.appendChild(amountCell)
+    row.appendChild(timeCell)
+
+    bidsTableBody.appendChild(row)
+  })
+}
+
+// Function to handle bid form submission
+const handleBidForm = (auctionId: number, currentHighestBid: number): void => {
+  const bidForm = document.getElementById("bid-form") as HTMLFormElement
+  const bidAmountInput = document.getElementById(
+    "bid-amount",
+  ) as HTMLInputElement
+
+  // Removed 'async' keyword since there's no 'await' inside the function
+  bidForm.addEventListener("submit", (e: Event) => {
+    e.preventDefault()
+
+    const bidAmount = parseFloat(bidAmountInput.value)
+    if (isNaN(bidAmount) || bidAmount <= currentHighestBid) {
+      alert(
+        `Your bid must be higher than the current highest bid (€${currentHighestBid.toFixed(2)}).`,
+      )
+      return
+    }
+
+    // Redirect to transaction page with necessary data
+    window.location.href = `./transaction.html?item_id=${auctionId}&bid_amount=${bidAmount}`
+  })
+}
+
+// Initialize auction detail page
+const initAuctionPage = async () => {
+  const params = getQueryParams()
+  const auctionId = parseInt(params["id"], 10)
+
+  if (isNaN(auctionId)) {
+    alert("Invalid auction ID.")
+    window.location.href = "../"
+    return
+  }
+
+  try {
+    const auctionItem = await fetchAuctionDetails(auctionId)
+    renderAuctionDetails(auctionItem)
+
+    const bidHistory = await fetchBidHistory(auctionId)
+    renderBidHistory(bidHistory)
+
+    const currentHighestBid = auctionItem.highest_bid || auctionItem.start_price
+    handleBidForm(auctionId, currentHighestBid)
+  } catch (error) {
+    console.error(error)
+    alert("An error occurred while loading the auction details.")
+    window.location.href = "../"
+  }
+}
+
+// Run the initializer when the DOM is fully loaded
+document.addEventListener("DOMContentLoaded", () => {
+  void initAuctionPage()
+})
