@@ -61,3 +61,15 @@ export const addAuction = async (payload: AuctionPayload): Promise<string> => {
   console.log("Raw login response:", jsonResponse)
   return jsonResponse.data
 }
+
+export const getCategories = async (): Promise<string[]> => {
+  const response = await myFetch(`${apiUrl}/categories/`)
+  if (!response.ok) {
+    const errorBody = (await response.json()) as Response
+    throw new Error(errorBody.message)
+  }
+
+  const jsonResponse = (await response.json()) as Response
+  console.log("Raw login response:", jsonResponse)
+  return Array.isArray(jsonResponse.data) ? (jsonResponse.data as string[]) : []
+}
