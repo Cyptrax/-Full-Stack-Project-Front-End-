@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Search Results</title>
+    <link rel="stylesheet" href="../styles/search.scss" />
+    <link rel="stylesheet" href="../styles/style.scss" />
+
+    <script type="module" src="../ts/search.ts"></script>
+    <script type="module" src="../ts/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <div class="nav-container">
+          <!-- Existing Navigation Items -->
+          <ul class="nav-right">
+            <li>
+              <a href=""
+                ><img src="../img/notification.png" alt="placeholder-alert"
+              /></a>
+            </li>
+            <li>
+              <div class="profile-dropdown">
+                <button class="button-none a-span">
+                  <img
+                    src="../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
+                <ul class="hidden dropdown-menu">
+                  <li id="login-item">
+                    <a href="../login/">Login</a>
+                  </li>
+                  <li id="register-item">
+                    <a href="../register/">Register</a>
+                  </li>
+                  <li id="my-account-item" class="hidden">
+                    <a href="../profile/">Account</a>
+                  </li>
+                  <li id="logout-item" class="hidden">
+                    <a href="../logout/">Logout</a>
+                  </li>
+                  <li id="admin-item" class="hidden">
+                    <a href="../admin/">Admin</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="../add-item/" class="a-span"
+                ><img src="../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
+            </li>
+          </ul>
+          <a href="../" class="logo"
+            ><img src="../img/icon.png" alt="placeholder-logo"
+          /></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search items..." />
+        <select id="category-select">
+          <option value="">All Categories</option>
+          <!-- Dynamically populate categories -->
+        </select>
+        <button id="search-button" aria-label="Search">
+          <img src="../img/magnifier.png" alt="Search" />
+        </button>
+      </div>
+
+      <section id="search-results">
+        <h2>Search Results</h2>
+        <div class="items-container" id="search-results-container"></div>
+        <p id="no-results-message" class="hidden">No items found.</p>
+      </section>
+    </main>
+
+    <footer></footer>
+  </body>
+</html>
