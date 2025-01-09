@@ -23,7 +23,8 @@ body {
 
 .container section h1 {
   margin-inline: 1rem;
-  font-size: 2rem;
+  font-size: 2.3rem;
+  text-align: center;
 }
 
 form {
@@ -66,9 +67,10 @@ input:focus {
   display: flex;
   justify-content: center;
   margin-top: 1rem;
+  padding: 0.5rem;
 }
 
-button {
+.button-form {
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 0.3rem;
@@ -79,11 +81,25 @@ button {
   text-decoration: none;
 }
 
-section > div button {
-  width: 80%;
+fieldset {
+  margin-top: 1rem;
+}
+
+#registreer-button {
+  width: 100%;
+  margin-inline: 2rem;
   background-color: var(--gray);
   color: var(--black);
 }
+
+legend {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+
+
+
 
 button:hover {
   background-color: var(--gray);
@@ -124,4 +140,49 @@ section > div p::after {
 fieldset div {
   display: flex;
   flex-direction: row
+}
+
+@media (width >= 765px) {
+ .container {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-around;
+   width: 95%;
+   margin-inline: auto;
+ }
+
+  #add-container {
+    width: 90%;
+    margin-bottom: 3rem;
+  }
+
+  .container section {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    max-width: 50rem;
+    margin-top: 7rem;
+  }
+
+
+  .container section img {
+    max-width: 40rem;
+  }
+
+  .form-section {
+    display: flex;
+    flex-direction: column;
+    max-width: 30rem;
+  }
+
+  .container section h1 {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+}
+
+@media (width >= 1024px) {
+    .container {
+        width: 70%;
+    }
 }
