@@ -1,7 +1,12 @@
 import { FormValidator } from "../formvalidator.ts"
 import { Field, Validator } from "../validator-types.ts"
 import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
-import { addAuction, addRental, addSale } from "./service-add-item.ts"
+import {
+  addAuction,
+  addRental,
+  addSale,
+  getCategories,
+} from "./service-add-item.ts"
 
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
@@ -9,6 +14,25 @@ const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
 const checkboxes = document.querySelectorAll('input[name="category"]')
 let count = 0
+const cat = document.querySelector("#cat")
+console.log(cat)
+
+await getCategories().then((categories) => {
+  console.log(categories)
+  let htmlContent = '<legend id="category">Item category:</legend>'
+  categories.forEach((category) => {
+    console.log(category)
+    htmlContent += `
+      <div>
+        <input type="checkbox" id="${(category as unknown as { name: string }).name}" name="category" />
+        <label for="${(category as unknown as { name: string }).name}">${(category as unknown as { name: string }).name}</label>
+      </div>
+    `
+  })
+  if (cat) {
+    cat.innerHTML = htmlContent
+  }
+})
 
 const addform = document.querySelector("#add-form") as HTMLFormElement
 
