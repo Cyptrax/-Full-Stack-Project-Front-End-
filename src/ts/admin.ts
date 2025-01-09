@@ -4,14 +4,13 @@ import { getAccessToken, hasRole } from "./utils/auth.ts"
 import { myFetch } from "./utils/my-fetch.ts"
 import { User, Item } from "./types.ts"
 
-// Check if the user has 'beheerder' role
+const apiUrl = import.meta.env.VITE_API_BASE_URL as string
+
 if (!hasRole("beheerder")) {
-  // Redirect non-admin users to homepage or show an error
   alert("Access denied. Admins only.")
   window.location.href = "../index.html"
 }
 
-// Define response interfaces
 interface UsersResponse {
   data: User[]
 }
@@ -20,16 +19,15 @@ interface ItemsResponse {
   data: Item[]
 }
 
-// Fetch and display users
 const fetchUsers = async (): Promise<void> => {
   try {
-    const response = await myFetch("/api/admin/users", {
+    const response = await myFetch(`${apiUrl}/admin/users`, {
       headers: {
         Authorization: `Bearer ${getAccessToken().accessToken}`,
       },
     })
     if (!response.ok) throw new Error("Failed to fetch users.")
-    const data: UsersResponse = await response.json()
+    const data = (await response.json()) as UsersResponse
     renderUsers(data.data)
   } catch (error) {
     console.error(error)
@@ -37,16 +35,15 @@ const fetchUsers = async (): Promise<void> => {
   }
 }
 
-// Fetch and display items
 const fetchItems = async (): Promise<void> => {
   try {
-    const response = await myFetch("/api/admin/items", {
+    const response = await myFetch(`${apiUrl}/admin/items`, {
       headers: {
         Authorization: `Bearer ${getAccessToken().accessToken}`,
       },
     })
     if (!response.ok) throw new Error("Failed to fetch items.")
-    const data: ItemsResponse = await response.json()
+    const data = (await response.json()) as ItemsResponse
     renderItems(data.data)
   } catch (error) {
     console.error(error)
@@ -54,12 +51,10 @@ const fetchItems = async (): Promise<void> => {
   }
 }
 
-// Render users in the DOM
 const renderUsers = (users: User[]): void => {
   const container = document.getElementById("users-container")!
   container.innerHTML = ""
 
-  // Get current user ID from JWT
   const currentUserId = getCurrentUserId()
 
   users.forEach((user) => {
@@ -79,13 +74,11 @@ const renderUsers = (users: User[]): void => {
     deleteButton.textContent = "Delete"
     deleteButton.className = "delete-button"
 
-    // Disable delete button for current user
     if (user.user_id === currentUserId) {
       deleteButton.disabled = true
       deleteButton.title = "You cannot delete yourself."
     } else {
       deleteButton.addEventListener("click", () => {
-        // Use void to indicate that the promise is intentionally not awaited
         void deleteUser(user.user_id)
       })
     }
@@ -99,7 +92,6 @@ const renderUsers = (users: User[]): void => {
   })
 }
 
-// Render items in the DOM
 const renderItems = (items: Item[]): void => {
   const container = document.getElementById("items-container")!
   container.innerHTML = ""
@@ -136,12 +128,11 @@ const renderItems = (items: Item[]): void => {
   })
 }
 
-// Delete a user
 const deleteUser = async (userId: number): Promise<void> => {
   if (!confirm("Are you sure you want to delete this user?")) return
 
   try {
-    const response = await myFetch(`/api/admin/users/${userId}`, {
+    const response = await myFetch(`${apiUrl}/admin/users/${userId}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${getAccessToken().accessToken}`,
@@ -162,7 +153,7 @@ const deleteItem = async (itemId: number): Promise<void> => {
   if (!confirm("Are you sure you want to delete this item?")) return
 
   try {
-    const response = await myFetch(`/api/admin/items/${itemId}`, {
+    const response = await myFetch(`${apiUrl}/admin/items/${itemId}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${getAccessToken().accessToken}`,
@@ -178,11 +169,9 @@ const deleteItem = async (itemId: number): Promise<void> => {
   }
 }
 
-// Get current user ID from JWT
 interface JWTPayload {
   sub: number
   roles?: string[]
-  // Add other fields as necessary
 }
 
 const getCurrentUserId = (): number => {
@@ -205,7 +194,6 @@ const getCurrentUserId = (): number => {
   }
 }
 
-// Initialize the admin dashboard
 const initAdminDashboard = async (): Promise<void> => {
   await fetchUsers()
   await fetchItems()
