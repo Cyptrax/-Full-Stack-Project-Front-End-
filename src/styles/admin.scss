@@ -1,94 +1,69 @@
-// admin.scss
+.users-container,
+.items-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
 
-@import "./style"; // Import global styles
+.user-card,
+.item-card {
+  margin: 8px;
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
 
-#admin-users,
-#admin-items {
+  h3 {
+    margin-top: 0;
+    color: #2c3e50;
+  }
+
+  p {
+    color: #34495e;
+  }
+
+  .delete-button {
+    padding: 8px 16px;
+    transition: background-color 0.3s ease;
+    border: none;
+    border-radius: 4px;
+    background-color: #e74c3c;
+    color: white;
+    cursor: pointer;
+
+    &:disabled {
+      background-color: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #c0392b;
+    }
+  }
+}
+
+/* Additional styling for better user experience */
+header {
+  padding: 1rem;
+  border-bottom: 1px solid #bdc3c7;
+  background-color: #ecf0f1;
+}
+
+nav .logo img {
+  height: 40px;
+}
+
+main {
   padding: 2rem;
-
-  h2 {
-    margin-bottom: 1rem;
-    color: var(--dark-blue);
-  }
-
-  .users-container,
-  .items-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .user-card,
-  .item-card {
-    position: relative;
-    flex: 1 1 calc(33.333% - 1rem);
-    overflow: hidden;
-    border: 1px solid var(--gray);
-    border-radius: 8px;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
-
-    .user-info,
-    .item-details {
-      padding: 1rem;
-    }
-
-    h3 {
-      margin: 0 0 0.5rem;
-      color: var(--black);
-      font-size: 1.2rem;
-    }
-
-    p {
-      margin: 0.3rem 0;
-      color: var(--gray);
-    }
-
-    .price,
-    .end-date {
-      color: var(--blue);
-      font-weight: bold;
-    }
-
-    .delete-button {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      padding: 0.5rem 1rem;
-      border: none;
-      border-radius: 4px;
-      background-color: red;
-      color: #fff;
-      font-size: 0.9rem;
-      cursor: pointer;
-
-      &:hover {
-        background-color: darkred;
-      }
-    }
-
-    &:hover {
-      box-shadow: 0 4px 8px rgb(0 0 0 / 15%);
-    }
-  }
-
-  .error {
-    margin-top: 2rem;
-    color: red;
-    text-align: center;
-  }
 }
 
-@media (width <= 1024px) {
-  .user-card,
-  .item-card {
-    flex: 1 1 calc(50% - 1rem);
-  }
+section {
+  margin-bottom: 2rem;
 }
 
-@media (width <= 600px) {
-  .user-card,
-  .item-card {
-    flex: 1 1 100%;
-  }
+footer {
+  padding: 1rem;
+  border-top: 1px solid #bdc3c7;
+  background-color: #ecf0f1;
+  text-align: center;
 }
