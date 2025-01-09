@@ -1,0 +1,15 @@
+.home {
+  display: flex;
+  justify-content: center;
+  width: 7rem;
+  padding: 0.9rem;
+  border-radius: 3rem;
+  background-color: var(--dark-blue);
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  display: flex;
+  margin-inline: 2rem;
+}

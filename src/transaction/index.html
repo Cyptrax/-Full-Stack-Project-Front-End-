@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Document</title>
+  <link rel="stylesheet" href="../styles/login.scss" />
+  <link rel="stylesheet" href="../styles/style.scss" />
+  <script type="module" src="../ts/home.ts"></script>
+  <script type="module" src="../ts/main.ts"></script>
+  <script type="module" src="../ts/transaction/transaction.ts"></script>
+</head>
+<body>
+<header>
+  <a href="#main" class="skiplink">Skip to main content</a>
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-right">
+        <li>
+          <a href="../"
+          ><img src="../img/notification.png" alt="placeholder-alert"
+          /></a>
+        </li>
+        <li>
+          <div class="profile-dropdown">
+            <button class="button-none a-span"><img
+              src="../img/profile.png"
+              alt="Profile Icon"
+              id="profile-icon"
+            /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span></button>
+            <ul class="hidden dropdown-menu">
+              <li id="login-item">
+                <a href="../login/">Login</a>
+              </li>
+              <li id="register-item">
+                <a href="../register/">Register</a>
+              </li>
+              <li id="my-account-item" class="hidden">
+                <a href="../profile/">Account</a>
+              </li>
+              <li id="logout-item" class="hidden">
+                <a href="../logout/">logout</a>
+              </li>
+              <li id="admin-item" class="hidden"> <a href="../admin/">Admin</a> </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href="../add-item/" class="a-span"
+          ><img src="../img/add-item.png" alt="placeholder-additem"
+          /> <span>Plaats item</span></a>
+        </li>
+      </ul>
+      <a href="../" class="logo"
+      ><img src="../img/icon.png" alt="placeholder-logo"
+      /></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container" id="main">
+    <section id="add-container">
+      <h1>Buy item</h1>
+      <form action="#" method="post" id="transaction-form">
+        <div
+          class="errorSummary hidden"
+          role="group"
+          aria-labelledby="errorSummary-heading"
+          tabindex="-1"
+          id="errorsummarytext"
+        >
+          <h2 id="errorSummary-heading">Er is een probleem</h2>
+          <ul class="ulSummary"></ul>
+        </div>
+
+        <div>
+          <div class="prijs">
+            <label for="prijs">Prijs</label>
+            <input type="text" id="prijs" name="prijs">
+          </div>
+          <div class="tijd">
+            <label for="tijd">Tijd</label>
+            <input type="text" id="tijd" name="tijd">
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city">
+          </div>
+          <div>
+            <label for="address">Adress</label>
+            <input type="text" id="address" name="address">
+          </div>
+          <div>
+            <label for="nummer">Nummer</label>
+            <input type="number" id="nummer" name="nummer">
+          </div>
+        </div>
+
+        <div>
+          <h2>iteminfo:</h2>
+          <img src="../img/placeholder.png " alt="item foto">
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur assumenda aut deleniti dignissimos eos id iusto modi mollitia nobis pariatur porro praesentium, quia quibusdam reiciendis saepe sit suscipit voluptas voluptatem.</p>
+        </div>
+
+        <fieldset id="payment">
+          <legend id="category">Item category:</legend>
+          <div>
+            <input type="radio" id="card" name="drone" value="card" />
+            <label for="card">Credit card</label>
+          </div>
+          <div>
+            <input type="radio" id="paypal" name="drone" value="paypal"/>
+            <label for="paypal">Paypal</label>
+          </div>
+        </fieldset>
+
+        <div id="credit_card_div">
+          <div>
+            <label for="cardnumber">Card number</label>
+            <input type="text" id="cardnumber" name="cardnumber">
+          </div>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
+          </div>
+          <div>
+            <label for="date">Date</label>
+            <input type="text" id="date" name="date">
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input type="number" id="cvv" name="cvv">
+          </div>
+        </div>
+
+        <div id="paypal_div">
+          <p>COMING SOON</p>
+        </div>
+
+
+
+        <div class="button-div">
+          <button type="submit" class="button-form">add item</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer></footer>
+</body>
+</html>
