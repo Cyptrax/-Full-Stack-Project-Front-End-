@@ -175,6 +175,12 @@ nav ul li {
   padding: 1rem;
 }
 
+footer {
+  width: 100%;
+  height: 2.5rem;
+  background-color: var(--dark-blue);
+}
+
 @media (width <= 768px) {
   @keyframes slide-in-left {
     0% {
