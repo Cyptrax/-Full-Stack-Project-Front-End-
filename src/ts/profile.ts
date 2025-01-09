@@ -21,9 +21,9 @@ interface Item {
   end_date?: string
 }
 
-async function fetchProfile(userId: string): Promise<ProfileData | null> {
+async function fetchProfile(): Promise<ProfileData | null> {
   try {
-    const response = await myFetch(`${apiUrl}/users/${userId}`, {
+    const response = await myFetch(`${apiUrl}/users/`, {
       method: "GET",
     })
     if (!response.ok) {
@@ -49,7 +49,7 @@ async function renderProfile(): Promise<void> {
   }
 
   try {
-    const profileData = await fetchProfile(userId)
+    const profileData = await fetchProfile()
     if (!profileData) {
       alert("Error loading profile. Please try again later.")
       return
