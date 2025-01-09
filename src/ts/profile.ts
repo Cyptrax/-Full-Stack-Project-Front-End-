@@ -3,8 +3,14 @@ import { myFetch } from "./utils/my-fetch.ts"
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 interface ProfileData {
-  username: string
-  profile_picture: string
+  user: {
+    username: string
+    first_name: string | null
+    last_name: string | null
+    profile_picture: string | null
+    email: string
+    city: string | null
+  }
   items: Item[]
 }
 
@@ -27,11 +33,15 @@ async function fetchProfile(): Promise<ProfileData | null> {
       throw new Error("Failed to fetch profile data.")
     }
 
-    const json = (await response.json()) as { message: string; data: Item[] }
-    const profileData: ProfileData = {
-      username: "placeholder", // Adjust if API provides this
-      profile_picture: "placeholder", // Adjust if API provides this
-      items: json.data.map((item) => ({
+    const json = (await response.json()) as {
+      message: string
+      user: ProfileData["user"]
+      items: Item[]
+    }
+
+    return {
+      user: json.user,
+      items: json.items.map((item) => ({
         item_id: item.item_id,
         name: item.name,
         description: item.description,
@@ -41,8 +51,6 @@ async function fetchProfile(): Promise<ProfileData | null> {
         end_date: item.end_date,
       })),
     }
-
-    return profileData
   } catch (error) {
     console.error("Error fetching profile data:", error)
     return null
@@ -56,6 +64,32 @@ async function renderProfile(): Promise<void> {
     return
   }
 
+  // Add user profile section to HTML
+  const profileSection = document.createElement("section")
+  profileSection.id = "user-profile"
+  profileSection.innerHTML = `
+    <div class="profile-header">
+      <img 
+        src="${profileData.user.profile_picture || "../img/placeholder.png"}" 
+        alt="Profile picture" 
+        class="profile-picture"
+      />
+      <div class="profile-info">
+        <h1>${profileData.user.username}</h1>
+        <p>${profileData.user.first_name ? `${profileData.user.first_name} ${profileData.user.last_name || ""}` : ""}</p>
+        <p>${profileData.user.city || ""}</p>
+      </div>
+    </div>
+  `
+
+  // Insert profile section before items section
+  const mainElement = document.getElementById("main")
+  const itemsSection = document.getElementById("user-items")
+  if (mainElement && itemsSection) {
+    mainElement.insertBefore(profileSection, itemsSection)
+  }
+
+  // Render items (existing code)
   const itemsContainer = document.getElementById("user-items-container")
   if (!itemsContainer) {
     console.error("Container for items not found.")
