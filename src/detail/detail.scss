@@ -13,18 +13,25 @@ details p {
 }
 
 // product image + name and price
-.product .space-around {
+.product .space-between {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
 }
 
-.product .space-around button i {
-  color: #f00;
+.product .space-between button {
+  border: none;
+  background-color: transparent;
 }
 
-.product .space-around div {
+.product .space-between button i {
+  color: #a00;
+}
+
+.product .space-between div {
   display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .product img {
