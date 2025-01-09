@@ -138,7 +138,7 @@ const populateCategoryDropdown = async (): Promise<void> => {
       throw new Error("Failed to fetch categories.")
     }
 
-    const data: CategoriesResponse = await response.json()
+    const data = (await response.json()) as CategoriesResponse
     const categorySelect = document.getElementById(
       "category-select",
     ) as HTMLSelectElement

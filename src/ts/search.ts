@@ -115,7 +115,7 @@ const performSearch = async (
       throw new Error("Failed to fetch search results.")
     }
 
-    const data: SearchResponse = await response.json()
+    const data = (await response.json()) as SearchResponse
     const items: Item[] = data.items
     renderSearchResults(items)
   } catch (error) {
@@ -140,7 +140,7 @@ const populateCategoryDropdown = async (): Promise<void> => {
       throw new Error("Failed to fetch categories.")
     }
 
-    const data: CategoriesResponse = await response.json()
+    const data = (await response.json()) as CategoriesResponse
     const categories: string[] = data.categories
     const categorySelect = document.getElementById(
       "category-select",

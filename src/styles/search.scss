@@ -62,18 +62,14 @@
     }
 
     .auction-link {
-      display: block;
-      padding: 0.75rem;
-      background-color: var(--blue);
-      color: var(--white);
-      font-weight: bold;
-      text-align: center;
-      text-decoration: none;
-
-      &:hover {
-        background-color: color.adjust(#3498db, $lightness: -10%);
-      }
-    }
+        display: block;
+        padding: 0.75rem;
+        background-color: var(--blue);
+        color: var(--white);
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+      }      
   }
 
   #no-results-message {
