@@ -186,10 +186,22 @@ const handleSearch = (): void => {
 // Initialize search page
 const initSearchPage = async () => {
   const { search, category } = getQueryParams()
+
   const searchButton = document.getElementById("search-button")
   const searchInput = document.getElementById(
     "search-input",
   ) as HTMLInputElement
+  const categorySelect = document.getElementById(
+    "category-select",
+  ) as HTMLSelectElement
+
+  if (searchInput) {
+    searchInput.value = search
+  }
+  if (categorySelect) {
+    categorySelect.value = category
+  }
+
   await performSearch(search, category)
   await populateCategoryDropdown()
 
