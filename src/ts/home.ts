@@ -1,7 +1,7 @@
-// home.ts
-
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
 import { Item, CategoriesResponse } from "./types"
+
+const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 // Utility function to create item cards
 const createItemCard = (item: Item): HTMLElement => {
@@ -127,13 +127,7 @@ const renderError = (message: string, containerId: string): void => {
 
 const populateCategoryDropdown = async (): Promise<void> => {
   try {
-    const response = await fetch("/api/categories", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-
+    const response = await fetch(`${apiUrl}/categories/`)
     if (!response.ok) {
       throw new Error("Failed to fetch categories.")
     }

@@ -62,14 +62,14 @@
     }
 
     .auction-link {
-        display: block;
-        padding: 0.75rem;
-        background-color: var(--blue);
-        color: var(--white);
-        font-weight: bold;
-        text-align: center;
-        text-decoration: none;
-      }      
+      display: block;
+      padding: 0.75rem;
+      background-color: var(--blue);
+      color: var(--white);
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+    }
   }
 
   #no-results-message {
@@ -77,5 +77,70 @@
     color: red;
     font-weight: bold;
     text-align: center;
+  }
+}
+
+/* search.scss */
+
+/* Existing styles... */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+
+  input#search-input {
+    width: 300px;
+    padding: 0.5rem 1rem;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    border: 1px solid var(--gray);
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 1rem;
+
+    &:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 5px rgb(0 101 255 / 50%);
+    }
+  }
+
+  select#category-select {
+    padding: 0.5rem;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    border: 1px solid var(--gray);
+    border-right: none;
+    border-left: none;
+    outline: none;
+    background-color: var(--white);
+    font-size: 1rem;
+
+    &:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 5px rgb(0 101 255 / 50%);
+    }
+  }
+
+  button#search-button {
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s;
+    border: 1px solid var(--gray);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--blue);
+    cursor: pointer;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background-color: blue;
+    }
   }
 }
