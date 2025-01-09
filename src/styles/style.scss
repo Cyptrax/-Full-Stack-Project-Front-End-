@@ -16,6 +16,7 @@ body {
   --gray: #cacaca;
   --black: #000;
   --dark-blue: #203862;
+  --orange: #ff6f00;
 }
 
 .skiplink {
@@ -42,9 +43,7 @@ body {
 
 i {
   display: block;
-
-  // height: 1rem;
-  color: var(--dark-blue);
+  color: var(--black);
   font-size: 3.2rem;
 }
 
@@ -170,6 +169,10 @@ nav ul li {
   color: var(--white);
   font-size: 1.5rem;
   text-decoration: none;
+}
+
+.container {
+  padding: 1rem;
 }
 
 @media (width <= 768px) {
