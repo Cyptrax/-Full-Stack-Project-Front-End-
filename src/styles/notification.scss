@@ -1,0 +1,51 @@
+.container-notifications {
+  display: flex;
+  justify-content: center;
+}
+
+h1 {
+  margin-block: 3rem;
+  text-align: center;
+}
+
+.notification {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem;
+    padding-inline: 1rem;
+    border-radius: 5px;
+    background-color: var(--blue);
+    color: var(--white);
+  max-width: 80%;
+}
+
+.notification-item {
+  position: relative;
+  padding-right: 2rem;
+  padding-block: 1rem;
+}
+
+
+.notification button {
+    padding: .3rem;
+    padding-inline: .6rem;
+    border-radius: 5rem ;
+    background-color: var(--red);
+    color: var(--white);
+    cursor: pointer;
+}
+
+
+.overlay-link {
+  display: inline-block;
+  position: absolute;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  overflow: hidden;
+  text-indent: 100%;
+  white-space: nowrap;
+}
