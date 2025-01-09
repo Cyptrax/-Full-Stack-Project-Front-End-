@@ -1,3 +1,8 @@
+// main.ts
+
+import { hasRole, logout } from "./utils/auth"
+
+// Select the menu button
 import { getAccessToken } from "./utils/auth.ts"
 
 // const button = document.querySelector("#menu") as HTMLButtonElement
@@ -12,6 +17,7 @@ import { getAccessToken } from "./utils/auth.ts"
 //
 // button?.addEventListener("click", navbar)
 
+// Initialize navigation based on JWT token
 document.addEventListener("DOMContentLoaded", () => {
   const loginItem = document.getElementById("login-item")!
   const registerItem = document.getElementById("register-item")!
@@ -56,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     account?.classList.remove("hidden")
     login?.classList.add("hidden")
   } else {
-    // console.log("No userId found. Showing login/register options.")
+    // User is not logged in
     loginItem.classList.remove("hidden")
     registerItem.classList.remove("hidden")
     myAccountItem.classList.add("hidden")
@@ -64,4 +70,11 @@ document.addEventListener("DOMContentLoaded", () => {
     login?.classList.remove("hidden")
     account?.classList.add("hidden")
   }
+
+  // Attach logout functionality
+  const logoutLink = logoutItem.querySelector("a")
+  logoutLink?.addEventListener("click", (e) => {
+    e.preventDefault()
+    logout()
+  })
 })
