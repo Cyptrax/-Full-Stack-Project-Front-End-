@@ -55,7 +55,7 @@ const renderUsers = (users: User[]): void => {
   const container = document.getElementById("users-container")!
   container.innerHTML = ""
 
-  const currentUserId = getCurrentUserId()
+  // const currentUserId = getCurrentUserId()
 
   users.forEach((user) => {
     const card = document.createElement("div")
@@ -74,14 +74,14 @@ const renderUsers = (users: User[]): void => {
     deleteButton.textContent = "Delete"
     deleteButton.className = "delete-button"
 
-    if (user.user_id === currentUserId) {
-      deleteButton.disabled = true
-      deleteButton.title = "You cannot delete yourself."
-    } else {
-      deleteButton.addEventListener("click", () => {
-        void deleteUser(user.user_id)
-      })
-    }
+    // if (user.user_id === currentUserId) {
+    //   deleteButton.disabled = true
+    //   deleteButton.title = "You cannot delete yourself."
+    // } else {
+    // }
+    deleteButton.addEventListener("click", () => {
+      void deleteUser(user.user_id)
+    })
 
     card.appendChild(username)
     card.appendChild(email)
@@ -169,30 +169,30 @@ const deleteItem = async (itemId: number): Promise<void> => {
   }
 }
 
-interface JWTPayload {
-  sub: number
-  roles?: string[]
-}
+// interface JWTPayload {
+//   sub: number
+//   roles?: string[]
+// }
 
-const getCurrentUserId = (): number => {
-  const token = getAccessToken().accessToken
-  const payloadBase64 = token.split(".")[1]
-  if (!payloadBase64) {
-    throw new Error("Invalid JWT token structure.")
-  }
-
-  try {
-    const payloadJson = atob(payloadBase64)
-    const payload: JWTPayload = JSON.parse(payloadJson)
-    if (typeof payload.sub !== "number") {
-      throw new Error("Invalid sub claim in JWT token.")
-    }
-    return payload.sub
-  } catch (error) {
-    console.error("Error parsing JWT token:", error)
-    throw new Error("Failed to parse JWT token.")
-  }
-}
+// const getCurrentUserId = (): number => {
+//   const token = getAccessToken().accessToken
+//   const payloadBase64 = token.split(".")[1]
+//   if (!payloadBase64) {
+//     throw new Error("Invalid JWT token structure.")
+//   }
+//
+//   try {
+//     const payloadJson = atob(payloadBase64)
+//     const payload: JWTPayload = JSON.parse(payloadJson)
+//     if (typeof payload.sub !== "number") {
+//       throw new Error("Invalid sub claim in JWT token.")
+//     }
+//     return payload.sub
+//   } catch (error) {
+//     console.error("Error parsing JWT token:", error)
+//     throw new Error("Failed to parse JWT token.")
+//   }
+// }
 
 const initAdminDashboard = async (): Promise<void> => {
   await fetchUsers()
