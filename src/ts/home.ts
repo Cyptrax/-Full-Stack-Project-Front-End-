@@ -60,7 +60,7 @@ const createItemCard = (item: Item): HTMLElement => {
   // Add link for auction items
   if (item.item_type === "auction") {
     const link = document.createElement("a")
-    link.href = `../detail/auction.html?id=${item.item_id}`
+    link.href = `../detail/auction/?id=${item.item_id}`
     link.className = "auction-link"
     link.textContent = "View Auction"
     card.appendChild(link)

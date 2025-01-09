@@ -1,4 +1,5 @@
 /* auction.scss */
+@use "sass:color";
 
 #auction-detail {
   padding: 2rem;
@@ -42,7 +43,7 @@
         cursor: pointer;
 
         &:hover {
-          background-color: color.adjust(var(--blue), $lightness: -10%);
+          background-color: color.adjust(#3498db, $lightness: -10%);
         }
       }
     }
@@ -103,11 +104,26 @@
         cursor: pointer;
 
         &:hover {
-          background-color: color.adjust(var(--green), $lightness: -10%);
+          background-color: color.adjust(green, $lightness: -10%);
         }
       }
     }
   }
+}
+
+.error-message {
+  display: none; /* Initially hidden */
+  margin-left: 10px;
+  color: red;
+  font-size: 0.9em;
+}
+
+.error-message.hidden {
+  display: none;
+}
+
+.error-message.visible {
+  display: inline;
 }
 
 /* Responsive Styles */
