@@ -1,7 +1,4 @@
-// profile.ts
-
 import { myFetch } from "./utils/my-fetch.ts"
-import { verifyAccessToken } from "./utils/auth.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -29,8 +26,23 @@ async function fetchProfile(): Promise<ProfileData | null> {
     if (!response.ok) {
       throw new Error("Failed to fetch profile data.")
     }
-    const data = (await response.json()) as ProfileData
-    return data
+
+    const json = (await response.json()) as { message: string; data: Item[] }
+    const profileData: ProfileData = {
+      username: "placeholder", // Adjust if API provides this
+      profile_picture: "placeholder", // Adjust if API provides this
+      items: json.data.map((item) => ({
+        item_id: item.item_id,
+        name: item.name,
+        description: item.description,
+        price: item.price || null,
+        photo: item.photo,
+        item_type: item.item_type,
+        end_date: item.end_date,
+      })),
+    }
+
+    return profileData
   } catch (error) {
     console.error("Error fetching profile data:", error)
     return null
@@ -38,47 +50,36 @@ async function fetchProfile(): Promise<ProfileData | null> {
 }
 
 async function renderProfile(): Promise<void> {
-  const decodedToken = verifyAccessToken()
-  const userId = decodedToken?.sub.toString()
-
-  if (!userId) {
-    console.warn("User not logged in or userId missing in token.")
-    alert("You must be logged in to access the profile page.")
-    window.location.href = "../login/"
+  const profileData = await fetchProfile()
+  if (!profileData) {
+    alert("Error loading profile. Please try again later.")
     return
   }
 
-  try {
-    const profileData = await fetchProfile()
-    if (!profileData) {
-      alert("Error loading profile. Please try again later.")
-      return
-    }
+  const itemsContainer = document.getElementById("user-items-container")
+  if (!itemsContainer) {
+    console.error("Container for items not found.")
+    return
+  }
 
-    document.getElementById("username")!.textContent = profileData.username
-    const profilePic = document.getElementById(
-      "profile-picture",
-    ) as HTMLImageElement
-    profilePic.src = profileData.profile_picture || "../img/default-avatar.png"
-
-    const itemsList = document.querySelector("#my-items ul")!
-    itemsList.innerHTML = "" // Clear existing items
-
+  if (profileData.items.length === 0) {
+    document.getElementById("no-items-message")!.classList.remove("hidden")
+  } else {
     profileData.items.forEach((item) => {
-      const li = document.createElement("li")
-      li.textContent = item.name
-      itemsList.appendChild(li)
+      const itemElement = document.createElement("div")
+      itemElement.className = "item"
+
+      itemElement.innerHTML = `
+          <h3>${item.name}</h3>
+          <p>${item.description || "No description available."}</p>
+          <p>${item.price !== null ? `Price: $${Number(item.price).toFixed(2)}` : "Price not set."}</p>
+          <img src="${item.photo || "../img/default-item.png"}" alt="${item.name}" />
+          <p>Type: ${item.item_type}</p>
+          ${item.end_date ? `<p>Ends on: ${new Date(item.end_date).toLocaleDateString()}</p>` : ""}
+      `
+
+      itemsContainer.appendChild(itemElement)
     })
-
-    const loadingElement = document.getElementById("loading")
-    if (loadingElement) {
-      loadingElement.style.display = "none"
-    }
-
-    const sections = document.querySelectorAll("main#profile section.hidden")
-    sections.forEach((section) => section.classList.remove("hidden"))
-  } catch (error) {
-    console.error("Error fetching profile data:", error)
   }
 }
 
