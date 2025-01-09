@@ -165,7 +165,7 @@ const handleSearch = (): void => {
 
     const searchParams = new URLSearchParams({
       search: searchTerm,
-      categories: selectedCategory,
+      category: selectedCategory,
     })
 
     window.location.href = `/search/?${searchParams.toString()}`

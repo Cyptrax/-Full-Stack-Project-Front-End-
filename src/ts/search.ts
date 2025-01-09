@@ -8,7 +8,7 @@ const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 const getQueryParams = (): { search: string; category: string } => {
   const params = new URLSearchParams(window.location.search)
   const search = params.get("search") || ""
-  const category = params.get("categories") || ""
+  const category = params.get("category") || ""
   return { search, category }
 }
 
@@ -102,7 +102,7 @@ const performSearch = async (
 ): Promise<void> => {
   try {
     const response = await fetch(
-      `${apiUrl}/search?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`,
+      `${apiUrl}/search/?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`,
       {
         method: "GET",
         headers: {
@@ -121,21 +121,18 @@ const performSearch = async (
   } catch (error) {
     console.error("Error performing search:", error)
     const container = document.getElementById("search-results-container")
-    if (container) {
+    const noResults = document.getElementById("no-results-message")
+    if (container && noResults) {
       container.innerHTML = `<p class="error">Failed to load search results.</p>`
+      noResults.classList.add("hidden")
     }
   }
 }
 
+// Function to populate category dropdown
 const populateCategoryDropdown = async (): Promise<void> => {
   try {
-    const response = await fetch("/api/categories", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-
+    const response = await fetch(`${apiUrl}/categories/`)
     if (!response.ok) {
       throw new Error("Failed to fetch categories.")
     }
@@ -153,6 +150,11 @@ const populateCategoryDropdown = async (): Promise<void> => {
         option.textContent = category
         categorySelect.appendChild(option)
       })
+
+      const { category: selectedCategory } = getQueryParams()
+      if (selectedCategory) {
+        categorySelect.value = selectedCategory
+      }
     }
   } catch (error) {
     console.error("Error populating categories:", error)
@@ -174,7 +176,7 @@ const handleSearch = (): void => {
 
     const searchParams = new URLSearchParams({
       search: searchTerm,
-      categories: selectedCategory,
+      category: selectedCategory, // Changed to 'category'
     })
 
     window.location.href = `/search/?${searchParams.toString()}`
