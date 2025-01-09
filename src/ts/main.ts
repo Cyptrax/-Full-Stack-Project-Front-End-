@@ -77,4 +77,12 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault()
     logout()
   })
+
+  const adminItem = document.getElementById("admin-item")!
+  if (hasRole("beheerder")) {
+    adminItem.classList.remove("hidden")
+  } else {
+    adminItem.classList.add("hidden")
+  }
+  adminItem.classList.add("hidden")
 })
