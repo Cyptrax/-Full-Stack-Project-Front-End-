@@ -1,11 +1,11 @@
 .home {
-  background-color: var(--dark-blue);
-  color: white;
-  padding: 0.9rem;
-  width: 7rem;
   display: flex;
   justify-content: center;
+  width: 7rem;
+  padding: 0.9rem;
   border-radius: 3rem;
+  background-color: var(--dark-blue);
+  color: white;
   text-decoration: none;
 }
 
