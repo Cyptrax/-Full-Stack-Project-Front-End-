@@ -87,10 +87,8 @@ export const postLogin = async function (
   }
 
   const jsonResponse = (await response.json()) as LoginResponse
-  // console.log("Raw login response:", jsonResponse)
-  // localStorage.setItem("accessToken", JSON.stringify(jsonResponse.data))
-  // setAccessToken({ accessToken: jsonResponse.data })
-  return JSON.stringify(jsonResponse.accessToken)
+  // Correct: Return the access token without additional quotes
+  return jsonResponse.accessToken
 }
 
 export const postRegister = function (

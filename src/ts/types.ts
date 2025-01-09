@@ -1,3 +1,5 @@
+// src/ts/types.ts
+
 export interface ApiResponse<T> {
   message: string
   data: T
@@ -22,6 +24,14 @@ export interface Item {
   rental_count?: number
 }
 
+export interface User {
+  user_id: number
+  username: string
+  email: string
+  "account-type": "beheerder" | "user"
+  // Add other fields as necessary
+}
+
 export type Role = "user" | "beheerder"
 
 export interface DecodedToken {
@@ -29,7 +39,7 @@ export interface DecodedToken {
   exp: number
   sub: number
   username: string
-  roles: Role
+  roles: Role[] // Changed from Role to Role[]
 }
 
 export interface JWTResponse {
