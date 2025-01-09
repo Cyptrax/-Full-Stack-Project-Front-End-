@@ -12,61 +12,51 @@
     <script type="module" src="../ts/main.ts"></script>
   </head>
   <body>
-    <header>
-      <a href="#main" class="skiplink">Skip to main content</a>
-      <nav>
-        <button aria-expanded="false" class="hamburger" id="menu">
-          <span aria-hidden="true" class="icon">
-            <span></span><span></span><span></span>
-          </span>
-          <span>Menu</span>
-        </button>
-
-        <ul class="nav-overlay" id="nav">
-          <li><a href="../">Home</a></li>
-          <li><a href="../login/">Login</a></li>
-          <li id="admin-item" class="hidden">
-            <a href="../admin/">Admin</a>
-          </li>
-        </ul>
-        <ul class="nav-right">
-          <li>
-            <a href=""
-              ><img src="../img/notification.png" alt="Notifications"
-            /></a>
-          </li>
-          <li>
-            <div class="profile-dropdown">
-              <img
-                src="../img/profile.png"
-                alt="Profile Icon"
-                id="profile-icon"
-              />
-              <ul id="dropdown-menu" class="hidden">
-                <li id="login-item">
-                  <a href="../login/">Login</a>
-                </li>
-                <li id="register-item">
-                  <a href="../register/">Register</a>
-                </li>
-                <li id="my-account-item" class="hidden">
-                  <a href="../profile/">Account</a>
-                </li>
-                <li id="logout-item" class="hidden">
-                  <a href="../logout/">Logout</a>
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <a href="../add-item/"
-              ><img src="../img/add-item.png" alt="Add Item"
-            /></a>
-          </li>
-        </ul>
-        <a href="../" class="logo"><img src="../img/icon.png" alt="Logo" /></a>
-      </nav>
-    </header>
+  <header>
+  <a href="#main" class="skiplink">Skip to main content</a>
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-right">
+        <li>
+          <a href=""
+          ><img src="../img/notification.png" alt="placeholder-alert"
+          /></a>
+        </li>
+        <li>
+          <div class="profile-dropdown">
+            <button class="button-none a-span"><img
+              src="../img/profile.png"
+              alt="Profile Icon"
+              id="profile-icon"
+            /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span></button>
+            <ul class="hidden dropdown-menu">
+              <li id="login-item">
+                <a href="../login/">Login</a>
+              </li>
+              <li id="register-item">
+                <a href="./">Register</a>
+              </li>
+              <li id="my-account-item" class="hidden">
+                <a href="../profile/">Account</a>
+              </li>
+              <li id="logout-item" class="hidden">
+                <a href="../logout/">logout</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href="../add-item/" class="a-span"
+          ><img src="../img/add-item.png" alt="placeholder-additem"
+          /> <span>Plaats item</span></a>
+        </li>
+      </ul>
+      <a href="../" class="logo"
+      ><img src="../img/icon.png" alt="placeholder-logo"
+      /></a>
+    </div>
+  </nav>
+  </header>
 
     <main id="main">
       <section id="user-items">

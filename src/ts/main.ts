@@ -84,5 +84,5 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     adminItem.classList.add("hidden")
   }
-  adminItem.classList.add("hidden")
+  // adminItem.classList.add("hidden")
 })
