@@ -48,8 +48,7 @@ const fetchAuctionDetails = async (id: number): Promise<AuctionItem> => {
   if (!response.ok) {
     throw new Error("Failed to fetch auction details.")
   }
-  // Parse the response as ApiResponse<AuctionItem>
-  const data: ApiResponse<AuctionItem> = await response.json()
+  const data = (await response.json()) as ApiResponse<AuctionItem>
   return data.data
 }
 
@@ -59,8 +58,7 @@ const fetchBidHistory = async (auctionId: number): Promise<Bid[]> => {
   if (!response.ok) {
     throw new Error("Failed to fetch bid history.")
   }
-  // Parse the response as ApiResponse<Bid[]>
-  const data: ApiResponse<Bid[]> = await response.json()
+  const data = (await response.json()) as ApiResponse<Bid[]>
   return data.data
 }
 
