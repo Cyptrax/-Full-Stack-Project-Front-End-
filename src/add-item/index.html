@@ -18,62 +18,53 @@
 <header>
   <a href="#main" class="skiplink">Skip to main content</a>
   <nav>
-    <button aria-expanded="false" class="hamburger" id="menu">
-          <span aria-hidden="true" class="icon">
-            <span></span><span></span><span></span>
-          </span>
-      <span>Menu</span>
-    </button>
-
-    <ul class="nav-overlay" id="nav">
-      <li><a href="../">Home</a></li>
-      <li><a href="./login/">login</a></li>
-      <!--      Nav ga ik laten doen zodat het overal gelijk is. Nu ga ik maken dat alles werkt daarna ga ik het mooi maken-->
-    </ul>
-    <ul class="nav-right">
-      <li>
-        <a href=""
-        ><img src="../img/notification.png" alt="placeholder-alert"
-        /></a>
-      </li>
-      <li>
-        <div class="profile-dropdown">
-          <img
-            src="../img/profile.png"
-            alt="Profile Icon"
-            id="profile-icon"
-          />
-          <ul id="dropdown-menu" class="hidden">
-            <li id="login-item">
-              <a href="../login/">Login</a>
-            </li>
-            <li id="register-item">
-              <a href="../register/">Register</a>
-            </li>
-            <li id="my-account-item" class="hidden">
-              <a href="../profile/">Account</a>
-            </li>
-            <li id="logout-item" class="hidden">
-              <a href="../logout/">logout</a>
-            </li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <a href="../add-item/"
-        ><img src="../img/add-item.png" alt="placeholder-additem"
-        /></a>
-      </li>
-    </ul>
-    <a href="../" class="logo"
-    ><img src="../img/icon.png" alt="placeholder-logo"
-    /></a>
+    <div class="nav-container">
+      <ul class="nav-right">
+        <li>
+          <a href=""
+          ><img src="../img/notification.png" alt="placeholder-alert"
+          /></a>
+        </li>
+        <li>
+          <div class="profile-dropdown">
+            <button class="button-none a-span"><img
+              src="../img/profile.png"
+              alt="Profile Icon"
+              id="profile-icon"
+            /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span>
+            </button>
+            <ul class="hidden dropdown-menu">
+              <li id="login-item">
+                <a href="../login/">Login</a>
+              </li>
+              <li id="register-item">
+                <a href="../register/">Register</a>
+              </li>
+              <li id="my-account-item" class="hidden">
+                <a href="../profile/">Account</a>
+              </li>
+              <li id="logout-item" class="hidden">
+                <a href="../logout/">logout</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href="../add-item/" class="a-span"
+          ><img src="../img/add-item.png" alt="placeholder-additem"
+          /> <span>Plaats item</span></a>
+        </li>
+      </ul>
+      <a href="../" class="logo"
+      ><img src="../img/icon.png" alt="placeholder-logo"
+      /></a>
+    </div>
   </nav>
 </header>
 
 <main>
   <div class="container" id="main">
-    <section>
+    <section id="add-container">
       <h1>Add item</h1>
       <form action="#" method="post" id="add-form">
         <div
@@ -124,7 +115,7 @@
         <fieldset id="field">
           <legend>Item soort</legend>
           <div>
-            <input type="radio" id="rental" name="drone" value="rental"/>
+            <input type="radio" id="rental" name="drone" value="rental" />
             <label for="rental">Rental</label>
           </div>
           <div>
@@ -156,7 +147,7 @@
           <fieldset id="soort">
             <legend>soort periode</legend>
             <div>
-              <input type="radio" id="day" name="rental" value="day"/>
+              <input type="radio" id="day" name="rental" value="day" />
               <label for="day">Day</label>
             </div>
             <div>
@@ -191,9 +182,8 @@
         </div>
 
 
-
         <div class="button-div">
-          <button type="submit">add item</button>
+          <button type="submit" class="button-form">add item</button>
         </div>
       </form>
     </section>
