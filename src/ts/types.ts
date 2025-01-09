@@ -53,3 +53,11 @@ export interface Product {
 export interface RefreshTokenPayload {
   refreshToken: string
 }
+
+export interface CategoriesResponse {
+  categories: string[]
+}
+
+export interface SearchResponse {
+  items: Item[]
+}

@@ -1,8 +1,7 @@
 // home.ts
 
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
-
-import { Item } from "./types"
+import { Item, CategoriesResponse } from "./types"
 
 // Utility function to create item cards
 const createItemCard = (item: Item): HTMLElement => {
@@ -126,12 +125,83 @@ const renderError = (message: string, containerId: string): void => {
   container.innerHTML = `<p class="error">${message}</p>`
 }
 
+const populateCategoryDropdown = async (): Promise<void> => {
+  try {
+    const response = await fetch("/api/categories", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch categories.")
+    }
+
+    const data: CategoriesResponse = await response.json()
+    const categorySelect = document.getElementById(
+      "category-select",
+    ) as HTMLSelectElement
+
+    if (categorySelect) {
+      data.categories.forEach((category) => {
+        const option = document.createElement("option")
+        option.value = category
+        option.textContent = category
+        categorySelect.appendChild(option)
+      })
+    }
+  } catch (error) {
+    console.error("Error populating categories:", error)
+  }
+}
+
+// Function to handle search
+const handleSearch = (): void => {
+  const searchInput = document.getElementById(
+    "search-input",
+  ) as HTMLInputElement
+  const categorySelect = document.getElementById(
+    "category-select",
+  ) as HTMLSelectElement
+
+  if (searchInput && categorySelect) {
+    const searchTerm = searchInput.value.trim()
+    const selectedCategory = categorySelect.value
+
+    const searchParams = new URLSearchParams({
+      search: searchTerm,
+      categories: selectedCategory,
+    })
+
+    window.location.href = `/search/?${searchParams.toString()}`
+  }
+}
+
 // Initialize homepage
 const initHomepage = async () => {
   try {
     await loadPopularNow()
     await loadEndingSoon()
     await loadPopularForHire()
+    await populateCategoryDropdown()
+
+    // Add event listeners for search
+    const searchButton = document.getElementById("search-button")
+    const searchInput = document.getElementById(
+      "search-input",
+    ) as HTMLInputElement
+
+    if (searchButton && searchInput) {
+      searchButton.addEventListener("click", handleSearch)
+
+      // Allow pressing Enter to trigger search
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          handleSearch()
+        }
+      })
+    }
   } catch (error) {
     console.error("Error initializing homepage:", error)
   }

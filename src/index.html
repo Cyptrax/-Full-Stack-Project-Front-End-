@@ -21,16 +21,20 @@
           <ul class="nav-right">
             <li>
               <a href=""
-              ><img src="../img/notification.png" alt="placeholder-alert"
+                ><img src="../img/notification.png" alt="placeholder-alert"
               /></a>
             </li>
             <li>
               <div class="profile-dropdown">
-                <button class="button-none a-span"><img
-                  src="../img/profile.png"
-                  alt="Profile Icon"
-                  id="profile-icon"
-                /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span></button>
+                <button class="button-none a-span">
+                  <img
+                    src="../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
                 <ul class="hidden dropdown-menu">
                   <li id="login-item">
                     <a href="./login/">Login</a>
@@ -44,24 +48,41 @@
                   <li id="logout-item" class="hidden">
                     <a href="./logout/">logout</a>
                   </li>
-                  <li id="admin-item" class="hidden"> <a href="./admin/">Admin</a> </li>
+                  <li id="admin-item" class="hidden">
+                    <a href="./admin/">Admin</a>
+                  </li>
                 </ul>
               </div>
             </li>
             <li>
               <a href="./add-item/" class="a-span"
-              ><img src="../img/add-item.png" alt="placeholder-additem"
-              /> <span>Plaats item</span></a>
+                ><img src="../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
             </li>
           </ul>
           <a href="../" class="logo"
-          ><img src="../img/icon.png" alt="placeholder-logo"
+            ><img src="../img/icon.png" alt="placeholder-logo"
           /></a>
         </div>
       </nav>
     </header>
 
     <main id="main">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search items..." />
+        <select id="category-select">
+          <option value="">All Categories</option>
+          <!-- Dynamically populate categories -->
+        </select>
+        <button id="search-button" aria-label="Search">
+          <img src="../img/magnifier.png" alt="Search" />
+        </button>
+        <button id="category-edit-button" aria-label="Edit Categories">
+          <img src="../img/pen-icon.png" alt="Edit Categories" />
+        </button>
+      </div>
+
       <section id="popular-now">
         <h2>Popular Now</h2>
         <div class="items-container" id="popular-now-items"></div>
