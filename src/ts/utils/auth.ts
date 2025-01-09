@@ -41,14 +41,19 @@ export const logout = (): void => {
 }
 
 export const verifyAccessToken = (): null | DecodedToken => {
-  const { accessToken } = getAccessToken()
-  return accessToken ? jwtDecode<DecodedToken>(accessToken) : null
+  try {
+    const { accessToken } = getAccessToken()
+    return accessToken ? jwtDecode<DecodedToken>(accessToken) : null
+  } catch (error) {
+    console.error("Error decoding token:", error)
+    return null
+  }
 }
 
 // Check if the user has a specific role based on the decoded token.
 export const hasRole = (role: Role): boolean => {
   const decodedToken = verifyAccessToken()
-  return decodedToken ? decodedToken.roles === role : false
+  return decodedToken ? decodedToken.roles.includes(role) : false
 }
 
 export const refreshAccessToken = async (): Promise<void> => {

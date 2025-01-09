@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../styles/admin.scss" />
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <script type="module" src="../ts/profile.ts"></script>
+    <script type="module" src="../ts/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <button aria-expanded="false" class="hamburger" id="menu">
+          <span aria-hidden="true" class="icon">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+
+        <ul class="nav-overlay" id="nav">
+          <li><a href="../">Home</a></li>
+          <li><a href="./profile/">Profile</a></li>
+          <li id="admin-item">
+            <a href="./admin/">Admin</a>
+          </li>
+        </ul>
+        <ul class="nav-right">
+          <li>
+            <a href=""
+              ><img src="../img/notification.png" alt="Notifications"
+            /></a>
+          </li>
+          <li>
+            <div class="profile-dropdown">
+              <img
+                src="../img/profile.png"
+                alt="Profile Icon"
+                id="profile-icon"
+              />
+              <ul id="dropdown-menu" class="hidden">
+                <li id="login-item">
+                  <a href="./login/">Login</a>
+                </li>
+                <li id="register-item">
+                  <a href="./register/">Register</a>
+                </li>
+                <li id="my-account-item" class="hidden">
+                  <a href="./profile/">Account</a>
+                </li>
+                <li id="logout-item" class="hidden">
+                  <a href="./logout/">Logout</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="./add-item/"
+              ><img src="../img/add-item.png" alt="Add Item"
+            /></a>
+          </li>
+        </ul>
+        <a href="../" class="logo"><img src="../img/icon.png" alt="Logo" /></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="admin-users">
+        <h2>All Users</h2>
+        <div class="users-container" id="users-container"></div>
+      </section>
+
+      <section id="admin-items">
+        <h2>All Items</h2>
+        <div class="items-container" id="items-container"></div>
+      </section>
+    </main>
+
+    <footer></footer>
+  </body>
+</html>
