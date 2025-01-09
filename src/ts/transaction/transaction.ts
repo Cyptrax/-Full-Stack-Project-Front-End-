@@ -17,19 +17,10 @@ const credit_card_div = document.getElementById(
 const paypal_div = document.getElementById("paypal_div") as HTMLDivElement
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const id = new URLSearchParams(location.search).get("id")
-
-let cata = ""
-await (id
-  ? getItemCategory(Number(id)).then((e: unknown) => {
-      if (typeof e === "object" && e !== null && "item_type" in e) {
-        cata = (e as { item_type: string }).item_type
-      } else {
-        console.error("Unexpected type for 'e':", e)
-      }
-    })
-  : null)
-
-console.log(cata)
+const bodparam = new URLSearchParams(location.search).get("bid_amount")
+const hireparam = new URLSearchParams(location.search).get("hire_amount")
+const prijs = document.querySelector(".prijs") as HTMLInputElement
+const tijd = document.querySelector(".tijd") as HTMLInputElement
 
 if (!transactionform) {
   throw new Error("Cannot find transaction form")
@@ -49,23 +40,60 @@ const RemoveAllValidators = () => {
   formValidator.removeValidatorByName("name")
   formValidator.removeValidatorByName("date")
   formValidator.removeValidatorByName("cvv")
-  console.log(cata)
 }
 
-formValidator.addValidator({
-  name: "prijs",
-  method: (field) => {
-    if (
-      field instanceof HTMLInputElement ||
-      field instanceof HTMLTextAreaElement ||
-      field instanceof HTMLSelectElement
-    ) {
-      return field.value.trim().length > 0
-    }
-    return false
-  },
-  message: "Invalid amount",
-})
+let cata = ""
+await (id
+  ? getItemCategory(Number(id)).then((e: unknown) => {
+      if (typeof e === "object" && e !== null && "item_type" in e) {
+        cata = (e as { item_type: string }).item_type
+        if (cata == "sale") {
+          console.log("sale")
+          prijs?.classList.add("hidden")
+          tijd?.classList.add("hidden")
+        } else if (cata == "rental") {
+          const tijd = document.querySelector("#tijd") as HTMLInputElement
+          tijd.value = hireparam as string
+          console.log("rental")
+          prijs?.classList.add("hidden")
+          formValidator.addValidator({
+            name: "tijd",
+            method: (field) => {
+              if (
+                field instanceof HTMLInputElement ||
+                field instanceof HTMLTextAreaElement ||
+                field instanceof HTMLSelectElement
+              ) {
+                return field.value.trim().length > 0
+              }
+              return false
+            },
+            message: "Invalid tijd",
+          })
+        } else if (cata == "auction") {
+          console.log("auction")
+          const bodfield = document.querySelector("#prijs") as HTMLInputElement
+          bodfield.value = bodparam as string
+          formValidator.addValidator({
+            name: "prijs",
+            method: (field) => {
+              if (
+                field instanceof HTMLInputElement ||
+                field instanceof HTMLTextAreaElement ||
+                field instanceof HTMLSelectElement
+              ) {
+                return field.value.trim().length > 0
+              }
+              return false
+            },
+            message: "Invalid prijs",
+          })
+        }
+      } else {
+        console.error("Unexpected type for 'e':", e)
+      }
+    })
+  : null)
 
 formValidator.addValidator({
   name: "city",
@@ -79,7 +107,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid amount",
+  message: "Invalid stad",
 })
 
 formValidator.addValidator({
@@ -94,7 +122,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid amount",
+  message: "Invalid adress",
 })
 
 formValidator.addValidator({
@@ -109,7 +137,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid amount",
+  message: "Invalid huisnummer",
 })
 
 formValidator.addValidator({
@@ -221,7 +249,7 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         transactionform.reset()
-        // window.location.href = "../../index.html"
+        window.location.href = "../../transaction/thank-you/"
       })
       .catch((error) => {
         console.error(error)
@@ -231,7 +259,7 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
     console.log("rental")
     const payloadrental: RentalPayload = {
       itemId: Number(id),
-      months: Number(formData.get("prijs")),
+      months: Number(formData.get("tijd")),
       city: formData.get("city") as string,
       street: formData.get("address") as string,
       nummer: Number(formData.get("nummer")),
@@ -241,7 +269,7 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         transactionform.reset()
-        // window.location.href = "../../index.html"
+        window.location.href = "../../transaction/thank-you/"
       })
       .catch((error) => {
         console.error(error)
@@ -259,13 +287,15 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
     SaleTransaction(payloadsale)
       .then((json) => {
         console.log(json)
-        console.log("Succesvol rental toegevoegd")
+        console.log("Succesvol sale toegevoegd")
         transactionform.reset()
-        // window.location.href = "../../index.html"
+        window.location.href = "../../transaction/thank-you/"
       })
       .catch((error) => {
         console.error(error)
         formValidator.showSummary(error as Validator[])
       })
+  } else {
+    console.error("Invalid item type")
   }
 })
