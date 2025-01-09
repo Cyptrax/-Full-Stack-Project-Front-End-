@@ -1,16 +1,32 @@
-// import { detailTemplate } from "./templates/detail-sell-template"
+import { detailTemplate } from "./templates/detail-sell-template"
+import { Item } from "./types"
 
-// const info = document.querySelector<HTMLElement>(".product")
-// const renderDetailProducts = () => {
-//   getProduct(+id)
-//     .then((data: Item) => {
-//       if (!data) {
-//         document.querySelector<HTMLElement>(".product").style.display = "none"
-//       }
-//       info.innerHTML = detailTemplate(data)
-//     })
-//     .catch((e) => {
-//       console.log(e)
-//     })
-// }
-// renderDetailProducts()
+const id = window.location.pathname.split("/").pop()
+const info = document.querySelector<HTMLElement>(".product")
+
+async function getProduct(id: number): Promise<Item> {
+  const response = await fetch(`http://localhost:8000/products/${id}`)
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`)
+  }
+  return response.json() as Promise<Item>
+}
+
+const renderDetailProducts = () => {
+  getProduct(+id!)
+    .then((data: Item) => {
+      if (!data) {
+        const productElement = document.querySelector<HTMLElement>(".product")
+        if (productElement) {
+          productElement.style.display = "none"
+        }
+      }
+      if (info) {
+        info.innerHTML = detailTemplate(data)
+      }
+    })
+    .catch((e) => {
+      console.log(e)
+    })
+}
+renderDetailProducts()
