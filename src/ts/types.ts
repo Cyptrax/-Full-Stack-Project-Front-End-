@@ -54,8 +54,14 @@ export interface RefreshTokenPayload {
   refreshToken: string
 }
 
+export interface Category {
+  category_id: number
+  name: string
+}
+
 export interface CategoriesResponse {
-  categories: string[]
+  message: string
+  data: Category[]
 }
 
 export interface SearchResponse {

@@ -1,5 +1,5 @@
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
-import { Item, CategoriesResponse } from "./types"
+import { Item, CategoriesResponse, Category } from "./types"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -138,10 +138,10 @@ const populateCategoryDropdown = async (): Promise<void> => {
     ) as HTMLSelectElement
 
     if (categorySelect) {
-      data.categories.forEach((category) => {
+      data.data.forEach((category: Category) => {
         const option = document.createElement("option")
-        option.value = category
-        option.textContent = category
+        option.value = category.name
+        option.textContent = category.name
         categorySelect.appendChild(option)
       })
     }

@@ -1,6 +1,4 @@
-// search.ts
-
-import { Item, SearchResponse, CategoriesResponse } from "./types"
+import { Item, SearchResponse, CategoriesResponse, Category } from "./types"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -63,7 +61,6 @@ const createItemCard = (item: Item): HTMLElement => {
   card.appendChild(img)
   card.appendChild(details)
 
-  // Add link for auction items
   if (item.item_type === "auction") {
     const link = document.createElement("a")
     link.href = `../detail/auction/?id=${item.item_id}`
@@ -82,7 +79,7 @@ const renderSearchResults = (items: Item[]): void => {
 
   if (!container || !noResults) return
 
-  container.innerHTML = "" // Clear existing content
+  container.innerHTML = ""
 
   if (items.length === 0) {
     noResults.classList.remove("hidden")
@@ -138,16 +135,15 @@ const populateCategoryDropdown = async (): Promise<void> => {
     }
 
     const data = (await response.json()) as CategoriesResponse
-    const categories: string[] = data.categories
     const categorySelect = document.getElementById(
       "category-select",
     ) as HTMLSelectElement
 
     if (categorySelect) {
-      categories.forEach((category) => {
+      data.data.forEach((category: Category) => {
         const option = document.createElement("option")
-        option.value = category
-        option.textContent = category
+        option.value = category.name
+        option.textContent = category.name
         categorySelect.appendChild(option)
       })
 
@@ -176,7 +172,7 @@ const handleSearch = (): void => {
 
     const searchParams = new URLSearchParams({
       search: searchTerm,
-      category: selectedCategory, // Changed to 'category'
+      category: selectedCategory,
     })
 
     window.location.href = `/search/?${searchParams.toString()}`
