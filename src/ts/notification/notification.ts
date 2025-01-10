@@ -5,6 +5,9 @@ GetNotification()
   .then((data) => {
     console.log(data)
     let htmlContent = ""
+    if (data.length === 0) {
+      htmlContent = "<h2>No notifications</h2>"
+    }
     data.forEach((notification) => {
       htmlContent += `
       <div class="notification">
