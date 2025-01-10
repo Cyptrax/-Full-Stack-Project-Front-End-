@@ -10,9 +10,9 @@ GetNotification()
       <div class="notification">
         <div class="notification-item">
           <a href="../../detail/${(notification as unknown as { item_type: string }).item_type}/?id=${(notification as unknown as { item_id: string }).item_id}" class="overlay-link">overlaylink</a>
-          <p>${(notification as unknown as { message: string }).message} ${(notification as unknown as { itemname: string }).itemname}</p>
+          <p>${(notification as unknown as { message: string }).message}: ${(notification as unknown as { itemname: string }).itemname}</p>
         </div>
-        <button class="button-none" id="close-notification">X</button>
+        <a href="./delete/?id=${(notification as unknown as { notification_id: string }).notification_id}" class="button-none" id="close-notification">X</a>
       </div>
     `
     })
