@@ -12,7 +12,6 @@ const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
-const checkboxes = document.querySelectorAll('input[name="category"]')
 let count = 0
 const cat = document.querySelector("#cat")
 console.log(cat)
@@ -255,6 +254,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
     return
   }
 
+  const checkboxes = document.querySelectorAll('input[name="category"]')
   const formData = new FormData(addform)
   const selectedCategories = Array.from(checkboxes)
     .filter((checkbox) => (checkbox as HTMLInputElement).checked)
@@ -283,7 +283,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)
@@ -303,7 +303,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)
@@ -325,7 +325,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)
