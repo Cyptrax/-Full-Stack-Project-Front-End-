@@ -1,4 +1,4 @@
-import { detailTemplate } from "./templates/detail-sell-template"
+import { detailTemplate } from "./templates/detail-sales-template"
 import { Item } from "./types"
 
 const id = window.location.pathname.split("/").pop()
