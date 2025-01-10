@@ -8,5 +8,5 @@ await DeteleNotification(Number(id))
   })
   .catch((error) => {
     console.error(error)
-    // window.location.href = "../"
+    window.location.href = "../"
   })
