@@ -1,6 +1,11 @@
 import { GetNotification } from "./service-notification.ts"
 
 const notif = document.querySelector("#notification")
+
+if (!localStorage.getItem("accessToken")) {
+  window.location.href = "../"
+}
+
 GetNotification()
   .then((data) => {
     console.log(data)
