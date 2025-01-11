@@ -1,7 +1,3 @@
-// homestyle.scss
-
-// Base styles for the homepage sections
-
 main {
   padding: 1rem;
 
@@ -18,133 +14,34 @@ main {
 
     .items-container {
       display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .item-card {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform 0.2s ease-in-out;
-      border: 1px solid var(--gray);
-      border-radius: 8px;
-      background-color: var(--white);
-      box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
-
-      &:hover,
-      &:focus {
-        transform: translateY(-5px);
-        box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
-      }
-
-      img {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        background-color: var(
-          --gray
-        ); // Ensures a background color if image is transparent
-      }
-
-      .item-details {
-        padding: 0.75rem;
-
-        h3 {
-          margin: 0 0 0.5rem;
-          color: var(--black);
-          font-size: 1.2rem;
-        }
-
-        p {
-          margin: 0 0 0.5rem;
-          color: var(--gray);
-          font-size: 0.9rem;
-        }
-
-        .price,
-        .end-date {
-          color: var(--blue);
-          font-size: 1rem;
-          font-weight: bold;
-        }
-      }
-    }
-
-    .heart-icon {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 24px;
-      height: 24px;
-      transition: transform 0.2s;
-      cursor: pointer;
-
-      &:hover {
-        transform: scale(1.2);
-      }
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
     }
   }
-}
 
-// Responsive Styles for Larger Screens
+  // Responsive Styles for Larger Screens
 
-@media (width >= 480px) {
-  main {
-    padding: 1.5rem;
+  @media (width >= 480px) {
+    main {
+      padding: 1.5rem;
 
-    section {
-      h2 {
-        font-size: 1.75rem;
-      }
-
-      .item-card {
-        img {
-          height: 180px;
-        }
-
-        .item-details {
-          h3 {
-            font-size: 1.3rem;
-          }
-
-          .price,
-          .end-date {
-            font-size: 1.1rem;
-          }
+      section {
+        h2 {
+          font-size: 1.75rem;
         }
       }
     }
   }
-}
 
-@media (width >= 768px) {
-  main {
-    padding: 2rem;
+  @media (width >= 768px) {
+    main {
+      padding: 2rem;
 
-    section {
-      .items-container {
-        flex-flow: row wrap;
-        gap: 1.5rem;
-      }
-
-      .item-card {
-        flex: 1 1 calc(50% - 1.5rem);
-        max-width: calc(50% - 1.5rem);
-
-        img {
-          height: 200px;
-        }
-
-        .item-details {
-          h3 {
-            font-size: 1.4rem;
-          }
-
-          .price,
-          .end-date {
-            font-size: 1.2rem;
-          }
+      section {
+        .items-container {
+          flex-flow: row wrap;
+          gap: 1.5rem;
         }
       }
     }
@@ -159,31 +56,9 @@ main {
       .items-container {
         gap: 2rem;
       }
-
-      .item-card {
-        flex: 1 1 calc(33.333% - 2rem);
-        max-width: calc(33.333% - 2rem);
-
-        img {
-          height: 220px;
-        }
-
-        .item-details {
-          h3 {
-            font-size: 1.5rem;
-          }
-
-          .price,
-          .end-date {
-            font-size: 1.3rem;
-          }
-        }
-      }
     }
   }
 }
-
-// Additional Styles for Enhanced User Experience
 
 .error {
   margin-top: 1rem;
@@ -191,8 +66,6 @@ main {
   font-weight: bold;
   text-align: center;
 }
-
-// Utility Classes
 
 .text-center {
   text-align: center;
