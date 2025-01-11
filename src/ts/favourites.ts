@@ -1,9 +1,12 @@
-// src/ts/favourites.ts
+// Filename: favourites.ts
 
 import { Item, FavoritesResponse, ErrorResponse } from "./types"
 import { myFetch } from "./utils/my-fetch"
-
-const userFavorites: Set<number> = new Set()
+import {
+  userFavorites,
+  addFavoriteToSet,
+  removeFavoriteFromSet,
+} from "./utils/favorites-state"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -46,6 +49,9 @@ export const addFavorite = async (itemId: number): Promise<void> => {
       const errorData = (await response.json()) as ErrorResponse
       throw new Error(errorData.message || "Failed to add favorite.")
     }
+
+    // Update the shared favorites set
+    addFavoriteToSet(itemId)
   } catch (error) {
     console.error("Error adding favorite:", error)
     throw error
@@ -68,6 +74,9 @@ export const removeFavorite = async (itemId: number): Promise<void> => {
       const errorData = (await response.json()) as ErrorResponse
       throw new Error(errorData.message || "Failed to remove favorite.")
     }
+
+    // Update the shared favorites set
+    removeFavoriteFromSet(itemId)
   } catch (error) {
     console.error("Error removing favorite:", error)
     throw error
@@ -96,13 +105,11 @@ export const handleHeartClick = async (event: Event): Promise<void> => {
     if (userFavorites.has(itemId)) {
       // **Remove from Favorites**
       await removeFavorite(itemId)
-      userFavorites.delete(itemId)
       heartIcon.src = "../img/heart_empty.png"
       heartIcon.alt = "Favorite"
     } else {
       // **Add to Favorites**
       await addFavorite(itemId)
-      userFavorites.add(itemId)
       heartIcon.src = "../img/heart_full.png"
       heartIcon.alt = "Unfavorite"
     }

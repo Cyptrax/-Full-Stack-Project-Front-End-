@@ -1,12 +1,9 @@
-// home.ts
-
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
 import { Item, CategoriesResponse, Category } from "./types"
 import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
+import { userFavorites } from "./utils/favorites-state"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
-
-const userFavorites: Set<number> = new Set()
 
 // Utility function to create item cards
 const createItemCard = (item: Item): HTMLElement => {
@@ -25,7 +22,6 @@ const createItemCard = (item: Item): HTMLElement => {
   heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
   heartIcon.dataset.itemId = item.item_id.toString()
 
-  // Add click event listener to heart icon
   heartIcon.addEventListener("click", (event) => {
     handleHeartClick(event).catch((error) => {
       console.error("Error handling heart click:", error)
@@ -100,7 +96,7 @@ const renderItems = (items: Item[], containerId: string): void => {
   const container = document.getElementById(containerId)
   if (!container) return
 
-  container.innerHTML = "" // Clear existing content
+  container.innerHTML = ""
 
   items.forEach((item) => {
     const card = createItemCard(item)
@@ -202,19 +198,17 @@ const handleSearch = (): void => {
 // Initialize homepage
 const initHomepage = async (): Promise<void> => {
   try {
-    await loadPopularNow()
-    await loadEndingSoon()
-    await loadPopularForHire()
-    await populateCategoryDropdown()
-
-    // Check if user is logged in and fetch favorites
     const token = localStorage.getItem("accessToken")
     if (token) {
       const favorites = await fetchUserFavorites()
       favorites.forEach((itemId) => userFavorites.add(itemId))
     }
 
-    // Add event listeners for search
+    await loadPopularNow()
+    await loadEndingSoon()
+    await loadPopularForHire()
+    await populateCategoryDropdown()
+
     const searchButton = document.getElementById("search-button")
     const searchInput = document.getElementById(
       "search-input",
@@ -223,7 +217,6 @@ const initHomepage = async (): Promise<void> => {
     if (searchButton && searchInput) {
       searchButton.addEventListener("click", handleSearch)
 
-      // Allow pressing Enter to trigger search
       searchInput.addEventListener("keypress", (e) => {
         if (e.key === "Enter") {
           handleSearch()
@@ -235,7 +228,6 @@ const initHomepage = async (): Promise<void> => {
   }
 }
 
-// Run the initializer when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   void initHomepage()
 })
