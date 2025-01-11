@@ -1,8 +1,3 @@
-// import { getAccessToken } from "./utils/auth.ts"
-// import { JWTResponse } from "./types.ts"
-
-// import { myFetch } from "./utils/my-fetch.ts"
-
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 export interface LoginResponse {

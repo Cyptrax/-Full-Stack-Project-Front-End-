@@ -67,3 +67,8 @@ export interface CategoriesResponse {
 export interface SearchResponse {
   items: Item[]
 }
+
+export interface FavoritesResponse {
+  message: string
+  favorites: Item[]
+}

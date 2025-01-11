@@ -1,12 +1,39 @@
+// home.ts
+
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
 import { Item, CategoriesResponse, Category } from "./types"
+import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
+
+const userFavorites: Set<number> = new Set()
 
 // Utility function to create item cards
 const createItemCard = (item: Item): HTMLElement => {
   const card = document.createElement("div")
   card.className = "item-card"
+
+  // Heart Icon Container
+  const heartContainer = document.createElement("div")
+  heartContainer.className = "heart-container"
+
+  const heartIcon = document.createElement("img")
+  heartIcon.className = "heart-icon"
+  heartIcon.src = userFavorites.has(item.item_id)
+    ? "../img/heart_full.png"
+    : "../img/heart_empty.png"
+  heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
+  heartIcon.dataset.itemId = item.item_id.toString()
+
+  // Add click event listener to heart icon
+  heartIcon.addEventListener("click", (event) => {
+    handleHeartClick(event).catch((error) => {
+      console.error("Error handling heart click:", error)
+    })
+  })
+
+  heartContainer.appendChild(heartIcon)
+  card.appendChild(heartContainer)
 
   const img = document.createElement("img")
 
@@ -82,7 +109,7 @@ const renderItems = (items: Item[], containerId: string): void => {
 }
 
 // Fetch and render Popular Now
-const loadPopularNow = async () => {
+const loadPopularNow = async (): Promise<void> => {
   try {
     const popularNowItems = await getPopularNow()
     renderItems(popularNowItems, "popular-now-items")
@@ -93,7 +120,7 @@ const loadPopularNow = async () => {
 }
 
 // Fetch and render Ending Soon
-const loadEndingSoon = async () => {
+const loadEndingSoon = async (): Promise<void> => {
   try {
     const endingSoonItems = await getEndingSoon()
     renderItems(endingSoonItems, "ending-soon-items")
@@ -104,7 +131,7 @@ const loadEndingSoon = async () => {
 }
 
 // Fetch and render Popular for Hire
-const loadPopularForHire = async () => {
+const loadPopularForHire = async (): Promise<void> => {
   try {
     const popularForHireItems = await getPopularForHire()
     renderItems(popularForHireItems, "popular-for-hire-items")
@@ -173,12 +200,19 @@ const handleSearch = (): void => {
 }
 
 // Initialize homepage
-const initHomepage = async () => {
+const initHomepage = async (): Promise<void> => {
   try {
     await loadPopularNow()
     await loadEndingSoon()
     await loadPopularForHire()
     await populateCategoryDropdown()
+
+    // Check if user is logged in and fetch favorites
+    const token = localStorage.getItem("accessToken")
+    if (token) {
+      const favorites = await fetchUserFavorites()
+      favorites.forEach((itemId) => userFavorites.add(itemId))
+    }
 
     // Add event listeners for search
     const searchButton = document.getElementById("search-button")
