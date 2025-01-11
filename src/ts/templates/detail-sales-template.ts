@@ -1,6 +1,6 @@
 import { Item } from "../types"
 
-export const detailTemplate = (item: Item): string => {
+export const detailTemplateSales = (item: Item): string => {
   return `<div class="space-between">
             <div>
               <a href="../"><i class="fa-solid fa-angle-left"></i></a>

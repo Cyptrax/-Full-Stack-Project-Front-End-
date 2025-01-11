@@ -1,4 +1,5 @@
-import { detailTemplate } from "./templates/detail-sales-template"
+import { detailTemplateRentals } from "./templates/detail-rentals-template"
+import { detailTemplateSales } from "./templates/detail-sales-template"
 import { Item } from "./types"
 
 const id = window.location.pathname.split("/").pop()
@@ -22,7 +23,11 @@ const renderDetailProducts = () => {
         }
       }
       if (info) {
-        info.innerHTML = detailTemplate(data)
+        if (data.item_type === "sale") {
+          info.innerHTML = detailTemplateSales(data)
+        } else if (data.item_type === "rental") {
+          info.innerHTML = detailTemplateRentals(data)
+        }
       }
     })
     .catch((e) => {
