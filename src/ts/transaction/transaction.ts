@@ -72,6 +72,7 @@ await (id
           })
         } else if (cata == "auction") {
           console.log("auction")
+          tijd?.classList.add("hidden")
           const bodfield = document.querySelector("#prijs") as HTMLInputElement
           bodfield.value = bodparam as string
           formValidator.addValidator({

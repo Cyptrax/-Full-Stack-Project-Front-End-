@@ -14,7 +14,10 @@ const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
 let count = 0
 const cat = document.querySelector("#cat")
-console.log(cat)
+
+if (!localStorage.getItem("accessToken")) {
+  window.location.href = "../"
+}
 
 await getCategories().then((categories) => {
   console.log(categories)
@@ -38,14 +41,6 @@ const addform = document.querySelector("#add-form") as HTMLFormElement
 if (!addform) {
   throw new Error("Cannot find login form")
 }
-
-console.log("test")
-
-if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../"
-}
-
-console.log("test")
 
 const RemoveAllValidators = () => {
   formValidator.removeValidatorByName("price-sale")
