@@ -1,4 +1,6 @@
 import { Item, SearchResponse, CategoriesResponse, Category } from "./types"
+import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
+import { userFavorites } from "./utils/favorites-state.ts"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -14,6 +16,27 @@ const getQueryParams = (): { search: string; category: string } => {
 const createItemCard = (item: Item): HTMLElement => {
   const card = document.createElement("div")
   card.className = "item-card"
+
+  // Heart Icon Container
+  const heartContainer = document.createElement("div")
+  heartContainer.className = "heart-container"
+
+  const heartIcon = document.createElement("img")
+  heartIcon.className = "heart-icon"
+  heartIcon.src = userFavorites.has(item.item_id)
+    ? "../img/heart_full.png"
+    : "../img/heart_empty.png"
+  heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
+  heartIcon.dataset.itemId = item.item_id.toString()
+
+  heartIcon.addEventListener("click", (event) => {
+    handleHeartClick(event).catch((error) => {
+      console.error("Error handling heart click:", error)
+    })
+  })
+
+  heartContainer.appendChild(heartIcon)
+  card.appendChild(heartContainer)
 
   const img = document.createElement("img")
   img.src = item.photo ? item.photo : "../img/placeholder.png"
@@ -181,34 +204,44 @@ const handleSearch = (): void => {
 
 // Initialize search page
 const initSearchPage = async () => {
-  const { search, category } = getQueryParams()
+  try {
+    const token = localStorage.getItem("accessToken")
+    if (token) {
+      const favorites = await fetchUserFavorites()
+      favorites.forEach((itemId) => userFavorites.add(itemId))
+    }
 
-  const searchButton = document.getElementById("search-button")
-  const searchInput = document.getElementById(
-    "search-input",
-  ) as HTMLInputElement
-  const categorySelect = document.getElementById(
-    "category-select",
-  ) as HTMLSelectElement
+    const { search, category } = getQueryParams()
 
-  if (searchInput) {
-    searchInput.value = search
-  }
-  if (categorySelect) {
-    categorySelect.value = category
-  }
+    const searchButton = document.getElementById("search-button")
+    const searchInput = document.getElementById(
+      "search-input",
+    ) as HTMLInputElement
+    const categorySelect = document.getElementById(
+      "category-select",
+    ) as HTMLSelectElement
 
-  await performSearch(search, category)
-  await populateCategoryDropdown()
+    if (searchInput) {
+      searchInput.value = search
+    }
+    if (categorySelect) {
+      categorySelect.value = category
+    }
 
-  if (searchButton && searchInput) {
-    searchButton.addEventListener("click", handleSearch)
+    await performSearch(search, category)
+    await populateCategoryDropdown()
 
-    searchInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        handleSearch()
-      }
-    })
+    if (searchButton && searchInput) {
+      searchButton.addEventListener("click", handleSearch)
+
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          handleSearch()
+        }
+      })
+    }
+  } catch (error) {
+    console.error("Error initializing search page:", error)
   }
 }
 
