@@ -1,4 +1,4 @@
-// Filename: favourites.ts
+// favourites.ts
 
 import { Item, FavoritesResponse, ErrorResponse } from "./types"
 import { myFetch } from "./utils/my-fetch"

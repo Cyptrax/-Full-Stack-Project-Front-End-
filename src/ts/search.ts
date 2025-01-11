@@ -1,3 +1,5 @@
+// search.ts
+
 import { Item, SearchResponse, CategoriesResponse, Category } from "./types"
 import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
 import { userFavorites } from "./utils/favorites-state.ts"
@@ -207,8 +209,8 @@ const initSearchPage = async () => {
   try {
     const token = localStorage.getItem("accessToken")
     if (token) {
-      const favorites = await fetchUserFavorites()
-      favorites.forEach((itemId) => userFavorites.add(itemId))
+      const favoriteIds = await fetchUserFavorites()
+      favoriteIds.forEach((itemId) => userFavorites.add(itemId))
     }
 
     const { search, category } = getQueryParams()

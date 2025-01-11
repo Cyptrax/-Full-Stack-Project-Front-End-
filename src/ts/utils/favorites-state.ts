@@ -1,3 +1,5 @@
+// favourites-state.ts
+
 export const userFavorites: Set<number> = new Set()
 
 export const addFavoriteToSet = (itemId: number): void => {

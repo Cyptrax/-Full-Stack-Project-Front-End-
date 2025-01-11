@@ -148,6 +148,7 @@ const renderError = (message: string, containerId: string): void => {
   container.innerHTML = `<p class="error">${message}</p>`
 }
 
+// Function to populate category dropdown
 const populateCategoryDropdown = async (): Promise<void> => {
   try {
     const response = await fetch(`${apiUrl}/categories/`)
@@ -200,8 +201,8 @@ const initHomepage = async (): Promise<void> => {
   try {
     const token = localStorage.getItem("accessToken")
     if (token) {
-      const favorites = await fetchUserFavorites()
-      favorites.forEach((itemId) => userFavorites.add(itemId))
+      const favoriteIds = await fetchUserFavorites()
+      favoriteIds.forEach((itemId) => userFavorites.add(itemId))
     }
 
     await loadPopularNow()
