@@ -157,6 +157,7 @@ nav ul li {
       transform: translateX(-1000px);
       opacity: 0;
     }
+  }
 
 .profile-dropdown {
   position: relative;
@@ -203,6 +204,7 @@ nav ul li {
   // &:focus #dropdown-menu {
   //  display: block;
   // }
+}
 }
 
 @media (width >= 765px) {
