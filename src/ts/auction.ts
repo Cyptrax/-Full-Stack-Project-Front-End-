@@ -188,7 +188,7 @@ const initAuctionPage = async () => {
 
   if (isNaN(auctionId)) {
     alert("Invalid auction ID.")
-    window.location.href = "../"
+    window.location.href = "../../"
     return
   }
 
@@ -203,7 +203,7 @@ const initAuctionPage = async () => {
     handleBidForm(auctionItem.item_id, currentHighestBid)
   } catch (error) {
     console.error(error)
-    alert("An error occurred while loading the auction details.")
+    window.location.href = `../../`
   }
 }
 

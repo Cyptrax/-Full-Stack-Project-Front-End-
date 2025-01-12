@@ -245,7 +245,6 @@ async function deleteItem(itemId: number): Promise<void> {
     }
   } catch (error) {
     console.error("Error deleting item:", error)
-    alert((error as Error).message)
   }
 }
 
@@ -282,7 +281,7 @@ async function renderFavorites(): Promise<void> {
 async function renderProfile(): Promise<void> {
   const profileData = await fetchProfile()
   if (!profileData) {
-    alert("Error loading profile. Please try again later.")
+    window.location.href = "../../"
     return
   }
 

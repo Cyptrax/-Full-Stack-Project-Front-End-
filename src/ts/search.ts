@@ -40,6 +40,10 @@ const createItemCard = (item: Item): HTMLElement => {
   heartContainer.appendChild(heartIcon)
   card.appendChild(heartContainer)
 
+  // Image Container with Overlay Link
+  const imgContainer = document.createElement("div")
+  imgContainer.className = "image-container"
+
   const img = document.createElement("img")
   img.src = item.photo ? item.photo : "../img/placeholder.png"
   img.alt = item.name
@@ -50,6 +54,18 @@ const createItemCard = (item: Item): HTMLElement => {
     }
   }
 
+  imgContainer.appendChild(img)
+
+  // Overlay Link
+  const overlayLink = document.createElement("a")
+  overlayLink.className = "image-overlay"
+  overlayLink.href = getDetailPageLink(item)
+  // Optionally, you can add `aria-label` for accessibility
+  overlayLink.setAttribute("aria-label", `View details for ${item.name}`)
+  imgContainer.appendChild(overlayLink)
+
+  card.appendChild(imgContainer)
+
   const details = document.createElement("div")
   details.className = "item-details"
 
@@ -58,6 +74,7 @@ const createItemCard = (item: Item): HTMLElement => {
 
   const description = document.createElement("p")
   description.textContent = item.description || "No description available."
+  description.className = "item-description"
 
   const price = document.createElement("p")
   if (item.item_type === "auction" && item.end_date) {
@@ -83,18 +100,45 @@ const createItemCard = (item: Item): HTMLElement => {
   details.appendChild(description)
   details.appendChild(price)
 
-  card.appendChild(img)
   card.appendChild(details)
 
-  if (item.item_type === "auction") {
-    const link = document.createElement("a")
-    link.href = `../detail/auction/?id=${item.item_id}`
-    link.className = "auction-link"
-    link.textContent = "View Auction"
-    card.appendChild(link)
-  }
+  // Add link button based on item type
+  const link = document.createElement("a")
+  link.className = "item-link-button"
+  link.textContent = getLinkButtonText(item.item_type)
+  link.href = getDetailPageLink(item)
+
+  card.appendChild(link)
 
   return card
+}
+
+// Helper function to determine detail page link based on item type
+const getDetailPageLink = (item: Item): string => {
+  switch (item.item_type) {
+    case "auction":
+      return `http://localhost:5173/detail/auction/?id=${item.item_id}`
+    case "sale":
+      return `http://localhost:5173/detail/sales/?id=${item.item_id}`
+    case "rental":
+      return `http://localhost:5173/detail/rentals/?id=${item.item_id}`
+    default:
+      return "#"
+  }
+}
+
+// Helper function to determine link button text based on item type
+const getLinkButtonText = (itemType: string): string => {
+  switch (itemType) {
+    case "auction":
+      return "View Auction"
+    case "sale":
+      return "View Sale"
+    case "rental":
+      return "View Rental"
+    default:
+      return "View Details"
+  }
 }
 
 // Function to render search results
