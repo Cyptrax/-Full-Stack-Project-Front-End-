@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Created</title>
+  <link rel="stylesheet" href="../../styles/login.scss" />
+  <link rel="stylesheet" href="../../styles/style.scss" />
+  <link rel="stylesheet" href="../../styles/thank-you.scss">
+  <script type="module" src="../../ts/main.ts"></script>
+</head>
+<body>
+<header>
+  <a href="#main" class="skiplink">Skip to main content</a>
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-right">
+        <li>
+          <a href="../"
+          ><img src="../../img/notification.png" alt="placeholder-alert"
+          /></a>
+        </li>
+        <li>
+          <div class="profile-dropdown">
+            <button class="button-none a-span"><img
+              src="../../img/profile.png"
+              alt="Profile Icon"
+              id="profile-icon"
+            /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span></button>
+            <ul class="hidden dropdown-menu">
+              <li id="login-item">
+                <a href="../../login/">Login</a>
+              </li>
+              <li id="register-item">
+                <a href="../../register/">Register</a>
+              </li>
+              <li id="my-account-item" class="hidden">
+                <a href="../../profile/">Account</a>
+              </li>
+              <li id="logout-item" class="hidden">
+                <a href="../../logout/">logout</a>
+              </li>
+              <li id="admin-item" class="hidden"> <a href="../admin/">Admin</a> </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href="../../add-item/" class="a-span"
+          ><img src="../../img/add-item.png" alt="placeholder-additem"
+          /> <span>Plaats item</span></a>
+        </li>
+      </ul>
+      <a href="../" class="logo"
+      ><img src="../../img/icon.png" alt="placeholder-logo"
+      /></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container" id="main">
+    <h1>Item Aangemaakt</h1>
+    <p>Uw item is succesvol aangemaakt</p>
+
+    <a href="../../" class="home">Home</a>
+  </div>
+</main>
+
+<footer></footer>
+</body>
+</html>
