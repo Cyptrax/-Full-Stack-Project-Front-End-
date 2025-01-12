@@ -1,52 +1,56 @@
 import { RentalItem } from "../types"
 
 export const detailTemplateRentals = (item: RentalItem): string => {
-  return `<div class="space-between">
-            <div>
-              <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
+  return ` <section class="product">
+            <div class="product-image">
+              <div class="space-between">
+                <div>
+                  <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
+                </div>
+              </div>
+              <img src="${item.photo}" alt="Image of ${item.name}" />
             </div>
-            <button><i class="fa-regular fa-heart"></i></button>
-          </div>
-          <img src="${item.photo}" alt="Image of ${item.name}" />
-          <h1>${item.name}</h1>
-          <p>€${item.price_per_month} per maand</p>
-          <p>€${item.price_per_week} per week</p>
-          <p>€${item.price_per_day} per dag</p>
-          <p class="borg">€${item.deposit} borg</p>
-          <form id="form-hire" action="#">
-            <label for="totalMonths">Reserveren voor:</label>
-            <input type="text" name="totalMonths" id="totalMonths" />
-            <div class="flex">
-              <div>
-                <label for="dag">Dag(en)</label>
-                <input type="radio" name="tijd" id="dag" value="dag" required />
-              </div>
-              <div>
-                <label for="week">Week(en)</label>
-                <input
-                  type="radio"
-                  name="tijd"
-                  id="week"
-                  value="week"
-                  required
-                />
-              </div>
-              <div>
-                <label for="maand">Maand(en)</label>
-                <input
-                  type="radio"
-                  name="tijd"
-                  id="maand"
-                  value="maand"
-                  required
-                />
-              </div>
+            <div class="product-info">
+              <h1>${item.name}</h1>
+              <p>€${item.price_per_month} per maand</p>
+              <p>€${item.price_per_week} per week</p>
+              <p>€${item.price_per_day} per dag</p>
+              <p class="borg">€${item.deposit} borg</p>
+              <form id="form-hire" action="#">
+                <label for="totalMonths">Reserveren voor:</label>
+                <input type="text" name="totalMonths" id="totalMonths" />
+                <div class="flex">
+                  <div>
+                    <label for="dag">Dag(en)</label>
+                    <input type="radio" name="tijd" id="dag" value="dag" required />
+                  </div>
+                  <div>
+                    <label for="week">Week(en)</label>
+                    <input
+                      type="radio"
+                      name="tijd"
+                      id="week"
+                      value="week"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="maand">Maand(en)</label>
+                    <input
+                      type="radio"
+                      name="tijd"
+                      id="maand"
+                      value="maand"
+                      required
+                    />
+                  </div>
+                </div>
+                <p for="totalMonths" class="total-months"
+                  >Maximaal ${item.max_rental_period} maanden</p
+                >
+                <button class="button" type="submit">Nu huren</button>
+              </form>
             </div>
-            <p for="totalMonths" class="total-months"
-              >Maximaal ${item.max_rental_period} maanden</p
-            >
-            <button class="button" type="submit">Nu huren</button>
-          </form>
         </section>
         <section class="details">
           <details>
@@ -63,5 +67,6 @@ export const detailTemplateRentals = (item: RentalItem): string => {
             </summary>
             <p>${item.item_type}</p>
           </details>
+          </section>
           `
 }

@@ -59,7 +59,9 @@ details p {
   margin-bottom: 1rem;
   padding: 0.5rem;
   border: none;
-  background-color: var(--orange);
+
+  // background-color: var(--orange);
+  background-color: var(--blue);
   color: var(--white);
   font-size: 1rem;
   font-weight: bold;
@@ -111,10 +113,75 @@ form {
 }
 
 form .total-months {
-  color: red;
+  color: var(--blue);
   font-weight: bold;
 }
 
 .borg {
-  color: red !important;
+  color: var(--blue) !important;
+}
+
+@media (width >= 900px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .product p {
+    margin: 0 !important;
+    font-size: 1.2rem;
+  }
+
+  label {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .product {
+    display: flex;
+    gap: 5rem;
+    align-items: center;
+
+    // justify-content: center;
+  }
+
+  .product img {
+    width: auto;
+    max-height: 30vw;
+  }
+
+  .product div.product-image {
+    width: 25vw;
+  }
+
+  .product div.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 25vw;
+    max-height: 35vw;
+  }
+
+  .product div.product-info .flex {
+    margin-top: 0.5rem;
+  }
+
+  .product div.product-info form {
+    margin-top: -1rem;
+  }
+
+  .product .button {
+    margin-top: 0.5rem;
+  }
+
+  .details p {
+    max-width: 80vw;
+    margin-top: 1rem;
+    padding-left: 1rem;
+    font-size: 1.2rem;
+  }
 }
