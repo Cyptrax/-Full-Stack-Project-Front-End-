@@ -19,8 +19,12 @@ const radioButtons = document.querySelectorAll('input[name="drone"]')
 const id = new URLSearchParams(location.search).get("id")
 const bodparam = new URLSearchParams(location.search).get("bid_amount")
 const hireparam = new URLSearchParams(location.search).get("hire_amount")
+// const tijdparam = new URLSearchParams(location.search).get("tijd")
 const prijs = document.querySelector(".prijs") as HTMLInputElement
 const tijd = document.querySelector(".tijd") as HTMLInputElement
+const huurtijdfieldset = document.querySelector(
+  "#huurtijdfieldset",
+) as HTMLFieldSetElement
 
 if (!transactionform) {
   throw new Error("Cannot find transaction form")
@@ -51,11 +55,23 @@ await (id
           console.log("sale")
           prijs?.classList.add("hidden")
           tijd?.classList.add("hidden")
+          huurtijdfieldset?.classList.add("hidden")
         } else if (cata == "rental") {
           const tijd = document.querySelector("#tijd") as HTMLInputElement
           tijd.value = hireparam as string
           console.log("rental")
           prijs?.classList.add("hidden")
+
+          formValidator.addValidator({
+            name: "huurtijd",
+            method: () => {
+              return Array.from(
+                document.querySelectorAll('input[name="huurtijd"]'),
+              ).some((radio) => (radio as HTMLInputElement).checked)
+            },
+            message: "Please select an item type",
+          })
+
           formValidator.addValidator({
             name: "tijd",
             method: (field) => {
@@ -73,6 +89,7 @@ await (id
         } else if (cata == "auction") {
           console.log("auction")
           tijd?.classList.add("hidden")
+          huurtijdfieldset?.classList.add("hidden")
           const bodfield = document.querySelector("#prijs") as HTMLInputElement
           bodfield.value = bodparam as string
           formValidator.addValidator({
@@ -258,13 +275,22 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
       })
   } else if (cata === "rental") {
     console.log("rental")
+
+    const selectedSoort = document.querySelector(
+      'input[name="huurtijd"]:checked',
+    ) as HTMLInputElement
+    const soortValue = selectedSoort.value
+
     const payloadrental: RentalPayload = {
       itemId: Number(id),
       months: Number(formData.get("tijd")),
       city: formData.get("city") as string,
       street: formData.get("address") as string,
       nummer: Number(formData.get("nummer")),
+      tijd: soortValue,
     }
+    // console.log(payloadrental)
+    // return
     RentalTransaction(payloadrental)
       .then((json) => {
         console.log(json)
