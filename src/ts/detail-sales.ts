@@ -8,6 +8,7 @@ const info = document.querySelector<HTMLElement>(".product")
 
 async function getProduct(id: number): Promise<Item> {
   const response = await fetch(`${apiUrl}/products/${id}`)
+  // const response = await fetch(`http://localhost:8080//products/${id}`)
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`)
   }
