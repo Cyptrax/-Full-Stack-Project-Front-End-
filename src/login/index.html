@@ -2,10 +2,7 @@
 <html lang="nl">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>login</title>
 
@@ -16,60 +13,55 @@
     <script type="module" src="../ts/main.ts"></script>
   </head>
   <body>
-    <header>
-      <a href="#main" class="skiplink">Skip to main content</a>
-      <nav>
-        <button aria-expanded="false" class="hamburger" id="menu">
-          <span aria-hidden="true" class="icon">
-            <span></span><span></span><span></span>
-          </span>
-          <span>Menu</span>
-        </button>
-
-        <ul class="nav-overlay" id="nav">
-          <li><a href="../">Home</a></li>
-          <li><a href="./">Login</a></li>
-        </ul>
-
+  <header>
+    <a href="#main" class="skiplink">Skip to main content</a>
+    <nav>
+      <div class="nav-container">
         <ul class="nav-right">
           <li>
-            <a href="">
-              <img src="../img/notification.png" alt="Notifications" />
-            </a>
+            <a href="../notification/"
+            ><img src="../img/notification.png" alt="placeholder-alert"
+            /></a>
           </li>
           <li>
             <div class="profile-dropdown">
-              <img
+              <button class="button-none a-span"><img
                 src="../img/profile.png"
                 alt="Profile Icon"
                 id="profile-icon"
-              />
-              <ul id="dropdown-menu" class="hidden">
-                <li id="login-item"><a href="./">Login</a></li>
-                <li id="register-item"><a href="../register/">Register</a></li>
+              /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span></button>
+              <ul class="hidden dropdown-menu">
+                <li id="login-item">
+                  <a href="../login/">Login</a>
+                </li>
+                <li id="register-item">
+                  <a href="../register/">Register</a>
+                </li>
                 <li id="my-account-item" class="hidden">
                   <a href="../profile/">Account</a>
                 </li>
                 <li id="logout-item" class="hidden">
-                  <a href="../logout/">Log Out</a>
+                  <a href="../logout/">logout</a>
                 </li>
+                <li id="admin-item" class="hidden"> <a href="../admin/">Admin</a> </li>
               </ul>
             </div>
           </li>
           <li>
-            <a href="../add-item/">
-              <img src="../img/add-item.png" alt="Add Item" />
-            </a>
+            <a href="../add-item/" class="a-span"
+            ><img src="../img/add-item.png" alt="placeholder-additem"
+            /> <span>Plaats item</span></a>
           </li>
         </ul>
-        <a href="../" class="logo">
-          <img src="../img/icon.png" alt="Site Logo" />
-        </a>
-      </nav>
-    </header>
-    <main>
+        <a href="../" class="logo"
+        ><img src="../img/icon.png" alt="placeholder-logo"
+        /></a>
+      </div>
+    </nav>
+  </header>
+    <main id="container">
       <div class="container" id="main">
-        <section>
+        <section class="form-section">
           <h1>Log in</h1>
           <form action="#" method="post" id="login-form">
             <div
@@ -92,15 +84,16 @@
               <input type="password" id="password" name="password" />
             </div>
             <div class="button-div">
-              <button type="submit">Login</button>
+              <button type="submit" class="button-form ">Login</button>
             </div>
           </form>
           <div><p>of</p></div>
-          <div class="reg-div">
-            <button type="button" id="registreer-button">Registreer</button>
+          <div class="button-div">
+            <button type="button" id="registreer-button" class="button-form">Registreer</button>
           </div>
         </section>
         <section class="img-section">
+          <h2 class="hidden"> img </h2>
           <img src="../img/login.png" alt="img met vrouw en gsm" />
         </section>
       </div>

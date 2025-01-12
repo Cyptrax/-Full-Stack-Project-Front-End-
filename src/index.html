@@ -10,7 +10,10 @@
     <title>Document</title>
     <link rel="stylesheet" href="../styles/homestyle.scss" />
     <link rel="stylesheet" href="../styles/style.scss" />
+    <link rel="stylesheet" href="../styles/search.scss" />
+    <link rel="stylesheet" href="../styles/itemcards.scss" />
     <script type="module" src="./ts/home.ts"></script>
+    <script type="module" src="./ts/main.ts"></script>
   </head>
   <body>
     <header>
@@ -71,6 +74,17 @@
     </header>
 
     <main id="main">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search items..." />
+        <select id="category-select">
+          <option value="">All Categories</option>
+          <!-- Dynamically populate categories -->
+        </select>
+        <button id="search-button" aria-label="Search">
+          <img src="../img/magnifier.png" alt="Search" />
+        </button>
+      </div>
+
       <section id="popular-now">
         <h2>Popular Now</h2>
         <div class="items-container" id="popular-now-items"></div>

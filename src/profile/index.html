@@ -2,78 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Document</title>
-
-    <link rel="stylesheet" href="../styles/style.scss" />
+    <title>User Profile</title>
     <link rel="stylesheet" href="../styles/profile.scss" />
-    <script type="module" src="../ts/main.ts"></script>
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <link rel="stylesheet" href="../styles/itemcards.scss" />
+
     <script type="module" src="../ts/profile.ts"></script>
+    <script type="module" src="../ts/main.ts"></script>
   </head>
   <body>
     <header>
       <a href="#main" class="skiplink">Skip to main content</a>
       <nav>
-        <button aria-expanded="false" class="hamburger" id="menu">
-          <span aria-hidden="true" class="icon">
-            <span></span><span></span><span></span>
-          </span>
-          <span>Menu</span>
-        </button>
-
-        <ul class="nav-overlay" id="nav">
-          <li><a href="../">Home</a></li>
-          <li><a href="../login/">Login</a></li>
-        </ul>
-
-        <ul class="nav-right">
-          <li>
-            <a href="">
-              <img src="../img/notification.png" alt="Notifications" />
-            </a>
-          </li>
-          <li>
-            <div class="profile-dropdown">
-              <img
-                src="../img/profile.png"
-                alt="Profile Icon"
-                id="profile-icon"
-              />
-              <ul id="dropdown-menu" class="hidden">
-                <li id="login-item"><a href="../login/">Login</a></li>
-                <li id="register-item"><a href="../register/">Register</a></li>
-                <li id="my-account-item" class="hidden">
-                  <a href="./">Account</a>
-                </li>
-                <li id="logout-item" class="hidden"><a href="../logout/">Log Out</a></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <a href="../add-item/">
-              <img src="../img/add-item.png" alt="Add Item" />
-            </a>
-          </li>
-        </ul>
-        <a href="../" class="logo">
-          <img src="../img/icon.png" alt="Site Logo" />
-        </a>
+        <div class="nav-container">
+          <ul class="nav-right">
+            <li>
+              <a href="../notification/"
+                ><img src="../img/notification.png" alt="placeholder-alert"
+              /></a>
+            </li>
+            <li>
+              <div class="profile-dropdown">
+                <button class="button-none a-span">
+                  <img
+                    src="../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
+                <ul class="hidden dropdown-menu">
+                  <li id="login-item">
+                    <a href="../login/">Login</a>
+                  </li>
+                  <li id="register-item">
+                    <a href="../register/">Register</a>
+                  </li>
+                  <li id="my-account-item" class="hidden">
+                    <a href="../profile/">Account</a>
+                  </li>
+                  <li id="logout-item" class="hidden">
+                    <a href="../logout/">logout</a>
+                  </li>
+                  <li id="admin-item" class="hidden">
+                    <a href="../admin/">Admin</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="../add-item/" class="a-span"
+                ><img src="../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
+            </li>
+          </ul>
+          <a href="../" class="logo"
+            ><img src="../img/icon.png" alt="placeholder-logo"
+          /></a>
+        </div>
       </nav>
     </header>
-    <main id="profile">
-      <div id="loading">Loading...</div>
-      <section class="hidden">
-        <h2 id="username">Username</h2>
-        <img id="profile-picture" src="" alt="Profile Picture" />
+
+    <main id="main">
+      <section id="user-profile"></section>
+
+      <div class="profile-tabs">
+        <button class="tab-button active" data-tab="your-items">
+          Your Items
+        </button>
+        <button class="tab-button" data-tab="favorites">Favorites</button>
+      </div>
+
+      <section id="your-items" class="tab-content active">
+        <h2>Your Items</h2>
+        <div class="items-container" id="your-items-container"></div>
+        <p id="no-your-items-message" class="hidden">You have no items.</p>
       </section>
-      <section id="my-items" class="hidden">
-        <h3>My Items</h3>
-        <ul></ul>
+
+      <section id="favorites" class="tab-content hidden">
+        <h2>Your Favorites</h2>
+        <div class="items-container" id="favorites-container"></div>
+        <p id="no-favorites-message" class="hidden">You have no favorites.</p>
       </section>
     </main>
+
+    <footer></footer>
   </body>
 </html>

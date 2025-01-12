@@ -44,6 +44,14 @@ export interface RentalItem {
   rental_count?: number
 }
 
+export interface User {
+  user_id: number
+  username: string
+  email: string
+  "account-type": "beheerder" | "user"
+  // Add other fields as necessary
+}
+
 export type Role = "user" | "beheerder"
 
 export interface DecodedToken {
@@ -51,7 +59,7 @@ export interface DecodedToken {
   exp: number
   sub: number
   username: string
-  roles: Role
+  roles: Role[] // Changed from Role to Role[]
 }
 
 export interface JWTResponse {
@@ -64,4 +72,23 @@ export interface Product {
 
 export interface RefreshTokenPayload {
   refreshToken: string
+}
+
+export interface Category {
+  category_id: number
+  name: string
+}
+
+export interface CategoriesResponse {
+  message: string
+  data: Category[]
+}
+
+export interface SearchResponse {
+  items: Item[]
+}
+
+export interface FavoritesResponse {
+  message: string
+  favorites: Item[]
 }

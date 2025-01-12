@@ -1,23 +1,45 @@
 import { FormValidator } from "../formvalidator.ts"
 import { Field, Validator } from "../validator-types.ts"
 import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
-import { addAuction, addRental, addSale } from "./service-add-item.ts"
+import {
+  addAuction,
+  addRental,
+  addSale,
+  getCategories,
+} from "./service-add-item.ts"
 
 const radioButtons = document.querySelectorAll('input[name="drone"]')
 const rental_div = document.getElementById("rental-div") as HTMLDivElement
 const sale_div = document.getElementById("sale-div") as HTMLDivElement
 const bid_div = document.getElementById("bid-div") as HTMLDivElement
-const checkboxes = document.querySelectorAll('input[name="category"]')
 let count = 0
+const cat = document.querySelector("#cat")
+
+if (!localStorage.getItem("accessToken")) {
+  window.location.href = "../"
+}
+
+await getCategories().then((categories) => {
+  console.log(categories)
+  let htmlContent = '<legend id="category">Item category:</legend>'
+  categories.forEach((category) => {
+    console.log(category)
+    htmlContent += `
+      <div>
+        <input type="checkbox" id="${(category as unknown as { name: string }).name}" name="category" />
+        <label for="${(category as unknown as { name: string }).name}">${(category as unknown as { name: string }).name}</label>
+      </div>
+    `
+  })
+  if (cat) {
+    cat.innerHTML = htmlContent
+  }
+})
 
 const addform = document.querySelector("#add-form") as HTMLFormElement
 
 if (!addform) {
   throw new Error("Cannot find login form")
-}
-
-if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../"
 }
 
 const RemoveAllValidators = () => {
@@ -227,6 +249,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
     return
   }
 
+  const checkboxes = document.querySelectorAll('input[name="category"]')
   const formData = new FormData(addform)
   const selectedCategories = Array.from(checkboxes)
     .filter((checkbox) => (checkbox as HTMLInputElement).checked)
@@ -255,7 +278,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)
@@ -275,7 +298,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)
@@ -297,7 +320,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../index.html"
+        window.location.href = "../../"
       })
       .catch((error) => {
         console.error(error)

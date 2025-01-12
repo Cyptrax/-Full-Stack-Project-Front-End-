@@ -1,8 +1,3 @@
-// import { getAccessToken } from "./utils/auth.ts"
-// import { JWTResponse } from "./types.ts"
-
-// import { myFetch } from "./utils/my-fetch.ts"
-
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 export interface LoginResponse {
@@ -56,10 +51,8 @@ export const postLogin = async function (
   }
 
   const jsonResponse = (await response.json()) as LoginResponse
-  // console.log("Raw login response:", jsonResponse)
-  // localStorage.setItem("accessToken", JSON.stringify(jsonResponse.data))
-  // setAccessToken({ accessToken: jsonResponse.data })
-  return JSON.stringify(jsonResponse.accessToken)
+  // Correct: Return the access token without additional quotes
+  return jsonResponse.accessToken
 }
 
 export const postRegister = function (

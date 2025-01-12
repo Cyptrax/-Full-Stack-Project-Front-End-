@@ -1,13 +1,35 @@
-// home.ts
-
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
+import { Item, CategoriesResponse, Category } from "./types"
+import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
+import { userFavorites } from "./utils/favorites-state"
 
-import { Item } from "./types"
+const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 // Utility function to create item cards
 const createItemCard = (item: Item): HTMLElement => {
   const card = document.createElement("div")
   card.className = "item-card"
+
+  // Heart Icon Container
+  const heartContainer = document.createElement("div")
+  heartContainer.className = "heart-container"
+
+  const heartIcon = document.createElement("img")
+  heartIcon.className = "heart-icon"
+  heartIcon.src = userFavorites.has(item.item_id)
+    ? "../img/heart_full.png"
+    : "../img/heart_empty.png"
+  heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
+  heartIcon.dataset.itemId = item.item_id.toString()
+
+  heartIcon.addEventListener("click", (event) => {
+    handleHeartClick(event).catch((error) => {
+      console.error("Error handling heart click:", error)
+    })
+  })
+
+  heartContainer.appendChild(heartIcon)
+  card.appendChild(heartContainer)
 
   const img = document.createElement("img")
 
@@ -57,6 +79,15 @@ const createItemCard = (item: Item): HTMLElement => {
   card.appendChild(img)
   card.appendChild(details)
 
+  // Add link for auction items
+  if (item.item_type === "auction") {
+    const link = document.createElement("a")
+    link.href = `../detail/auction/?id=${item.item_id}`
+    link.className = "auction-link"
+    link.textContent = "View Auction"
+    card.appendChild(link)
+  }
+
   return card
 }
 
@@ -65,7 +96,7 @@ const renderItems = (items: Item[], containerId: string): void => {
   const container = document.getElementById(containerId)
   if (!container) return
 
-  container.innerHTML = "" // Clear existing content
+  container.innerHTML = ""
 
   items.forEach((item) => {
     const card = createItemCard(item)
@@ -74,7 +105,7 @@ const renderItems = (items: Item[], containerId: string): void => {
 }
 
 // Fetch and render Popular Now
-const loadPopularNow = async () => {
+const loadPopularNow = async (): Promise<void> => {
   try {
     const popularNowItems = await getPopularNow()
     renderItems(popularNowItems, "popular-now-items")
@@ -85,7 +116,7 @@ const loadPopularNow = async () => {
 }
 
 // Fetch and render Ending Soon
-const loadEndingSoon = async () => {
+const loadEndingSoon = async (): Promise<void> => {
   try {
     const endingSoonItems = await getEndingSoon()
     renderItems(endingSoonItems, "ending-soon-items")
@@ -96,7 +127,7 @@ const loadEndingSoon = async () => {
 }
 
 // Fetch and render Popular for Hire
-const loadPopularForHire = async () => {
+const loadPopularForHire = async (): Promise<void> => {
   try {
     const popularForHireItems = await getPopularForHire()
     renderItems(popularForHireItems, "popular-for-hire-items")
@@ -117,18 +148,87 @@ const renderError = (message: string, containerId: string): void => {
   container.innerHTML = `<p class="error">${message}</p>`
 }
 
-// Initialize homepage
-const initHomepage = async () => {
+// Function to populate category dropdown
+const populateCategoryDropdown = async (): Promise<void> => {
   try {
+    const response = await fetch(`${apiUrl}/categories/`)
+    if (!response.ok) {
+      throw new Error("Failed to fetch categories.")
+    }
+
+    const data = (await response.json()) as CategoriesResponse
+    const categorySelect = document.getElementById(
+      "category-select",
+    ) as HTMLSelectElement
+
+    if (categorySelect) {
+      data.data.forEach((category: Category) => {
+        const option = document.createElement("option")
+        option.value = category.name
+        option.textContent = category.name
+        categorySelect.appendChild(option)
+      })
+    }
+  } catch (error) {
+    console.error("Error populating categories:", error)
+  }
+}
+
+// Function to handle search
+const handleSearch = (): void => {
+  const searchInput = document.getElementById(
+    "search-input",
+  ) as HTMLInputElement
+  const categorySelect = document.getElementById(
+    "category-select",
+  ) as HTMLSelectElement
+
+  if (searchInput && categorySelect) {
+    const searchTerm = searchInput.value.trim()
+    const selectedCategory = categorySelect.value
+
+    const searchParams = new URLSearchParams({
+      search: searchTerm,
+      category: selectedCategory,
+    })
+
+    window.location.href = `/search/?${searchParams.toString()}`
+  }
+}
+
+// Initialize homepage
+const initHomepage = async (): Promise<void> => {
+  try {
+    const token = localStorage.getItem("accessToken")
+    if (token) {
+      const favoriteIds = await fetchUserFavorites()
+      favoriteIds.forEach((itemId) => userFavorites.add(itemId))
+    }
+
     await loadPopularNow()
     await loadEndingSoon()
     await loadPopularForHire()
+    await populateCategoryDropdown()
+
+    const searchButton = document.getElementById("search-button")
+    const searchInput = document.getElementById(
+      "search-input",
+    ) as HTMLInputElement
+
+    if (searchButton && searchInput) {
+      searchButton.addEventListener("click", handleSearch)
+
+      searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          handleSearch()
+        }
+      })
+    }
   } catch (error) {
     console.error("Error initializing homepage:", error)
   }
 }
 
-// Run the initializer when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   void initHomepage()
 })

@@ -1,77 +1,177 @@
-// General styling for profile page
-#profile {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 1rem;
-  border: 1px solid var(--gray);
+/* profile.scss */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
   border-radius: 8px;
-  background-color: var(--white);
+  background: #fff;
   box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  gap: 2rem;
 }
 
-// Profile username section
-#profile h2 {
-  margin-bottom: 1rem;
-  color: var(--dark-blue);
-  font-size: 1.8rem;
-  text-align: center;
-}
-
-// Profile picture styling
-#profile img#profile-picture {
-  display: block;
-  width: 150px;
-  height: 150px;
-  margin: 0 auto;
-  border: 2px solid var(--gray);
+.profile-picture {
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   object-fit: cover;
 }
 
-// My items section
-#my-items {
-  margin-top: 2rem;
+.profile-info {
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin: 0.25rem 0;
+    color: #666;
+  }
 }
 
-#my-items h3 {
+.profile-tabs {
+  display: flex;
+  gap: 1rem;
   margin-bottom: 1rem;
-  color: var(--blue);
-  font-size: 1.5rem;
+
+  .tab-button {
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s;
+    border: none;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &.active {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
 }
 
-#my-items ul {
-  margin: 0;
-  padding: 0;
-  list-style-type: none;
-}
-
-#my-items ul li {
-  margin: 0.5rem 0;
-  padding: 0.5rem 1rem;
-  transition: all 0.3s ease-in-out;
-  border: 1px solid var(--gray);
-  border-radius: 4px;
-  background-color: var(--white);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
-}
-
-#my-items ul li:hover {
-  transform: translateY(-2px);
-  background-color: var(--blue);
-  color: var(--white);
-}
-
-#loading {
-  padding: 2rem 0;
-  color: var(--blue);
-  font-size: 1.5rem;
-  text-align: center;
-}
-
-.hidden {
+.tab-content {
   display: none;
+
+  &.active {
+    display: block;
+  }
+
+  .items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  #no-your-items-message,
+  #no-favorites-message {
+    margin-top: 2rem;
+    color: var(--gray);
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .error {
+    margin-top: 2rem;
+    color: red;
+    text-align: center;
+  }
 }
 
-.visible {
-  display: block;
+/* Delete Button Styles */
+.delete-button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.3s;
+  border: none;
+  border-radius: 4px;
+  background-color: #dc3545;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #c82333;
+  }
+}
+
+main {
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (width >= 769px) {
+  main {
+    margin: 2rem auto;
+    padding: 2rem;
+  }
+}
+
+/* Responsive Design */
+
+@media (width <= 768px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .profile-info {
+      max-width: 100%;
+    }
+  }
+
+  .profile-tabs {
+    flex-direction: column;
+    align-items: center;
+
+    .tab-button {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+
+  .tab-content .items-container {
+    justify-content: center;
+  }
+}
+
+@media (width <= 600px) {
+  .profile-header {
+    padding: 1rem;
+    gap: 1rem;
+
+    .profile-picture {
+      width: 100px;
+      height: 100px;
+    }
+
+    .profile-info {
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .tab-button {
+    font-size: 0.9rem;
+  }
+
+  .delete-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .item-card {
+    width: 100%;
+    max-width: 350px;
+  }
 }

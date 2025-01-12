@@ -14,9 +14,13 @@ if (registerButton) {
   })
 }
 
+console.log("test")
+
 if (localStorage.getItem("accessToken")) {
   window.location.href = "../"
 }
+
+console.log("test")
 
 const loginForm = document.querySelector("#login-form") as HTMLFormElement
 const apiUrl = String(import.meta.env.VITE_API_BASE_URL)
