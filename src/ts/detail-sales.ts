@@ -5,7 +5,7 @@ const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 const params = new URLSearchParams(window.location.search)
 const id = Number(params.get("id")) || 1
-const info = document.querySelector<HTMLElement>(".product")
+const info = document.querySelector<HTMLElement>("#main")
 
 async function getProduct(id: number): Promise<ApiResponse<Item>> {
   const response = await fetch(`${apiUrl}/products/${id}`)
@@ -22,7 +22,7 @@ const renderDetailProducts = () => {
     .then((response: ApiResponse<Item>) => {
       const data = response.data
       if (!data) {
-        const productElement = document.querySelector<HTMLElement>(".product")
+        const productElement = document.querySelector<HTMLElement>("#main")
         if (productElement) {
           productElement.style.display = "none"
         }
