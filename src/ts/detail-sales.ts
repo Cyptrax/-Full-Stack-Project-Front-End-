@@ -3,8 +3,8 @@ import { ApiResponse, Item } from "./types"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
-// const id = window.location.pathname.split("/").pop()
-const id = 1
+const params = new URLSearchParams(window.location.search)
+const id = Number(params.get("id")) || 1
 const info = document.querySelector<HTMLElement>(".product")
 
 async function getProduct(id: number): Promise<ApiResponse<Item>> {
