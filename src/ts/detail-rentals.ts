@@ -7,7 +7,7 @@ const id = window.location.pathname.split("/").pop()
 const info = document.querySelector<HTMLElement>(".product")
 
 async function getProduct(id: number): Promise<Item> {
-  const response = await fetch(`${apiUrl}/products/${id}`)
+  const response = await fetch(`${apiUrl}/rentals/${id}`)
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`)
   }

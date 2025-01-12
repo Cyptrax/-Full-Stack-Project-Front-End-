@@ -76,3 +76,24 @@ summary::after {
 details[open] summary::after {
   transform: rotate(270deg);
 }
+
+// form
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 0.7rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+form .total-months {
+  color: red;
+  font-weight: bold;
+}

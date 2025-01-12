@@ -3,7 +3,7 @@ import { Item } from "../types"
 export const detailTemplateSales = (item: Item): string => {
   return `<div class="space-between">
             <div>
-              <a href="../"><i class="fa-solid fa-angle-left"></i></a>
+              <a href="../../"><i class="fa-solid fa-angle-left"></i></a>
               <h1>Return</h1>
             </div>
             <button><i class="fa-regular fa-heart"></i></button>

@@ -19,7 +19,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <script type="module" src="../../ts/detail-rentals.ts"></script>
+    <!-- <script type="module" src="../../ts/detail-rentals.ts"></script> -->
   </head>
   <body>
     <header>
@@ -79,17 +79,49 @@
     <main>
       <div class="container" id="main">
         <section class="product">
-          <!-- <div class="space-between">
+          <div class="space-between">
             <div>
-              <a href="../"><i class="fa-solid fa-angle-left"></i></a>
+              <a href="../../"><i class="fa-solid fa-angle-left"></i></a>
               <h1>Return</h1>
             </div>
             <button><i class="fa-regular fa-heart"></i></button>
           </div>
-          <img src="../img/placeholder.png" alt="Image of Item" />
+          <img src="../../img/placeholder.png" alt="Image of Item" />
           <h1>Placeholder name</h1>
-          <p>€79.99</p>
-          <button class="button">Nu kopen</button>
+          <p>€79.99 per maand</p>
+          <form id="form-hire" action="#">
+            <input type="text" name="totalMonths" id="totalMonths" />
+            <div class="flex">
+              <div>
+                <label for="Dag">Dag(en)</label>
+                <input type="radio" name="tijd" id="dag" value="dag" required />
+              </div>
+              <div>
+                <label for="week">Week(en)</label>
+                <input
+                  type="radio"
+                  name="tijd"
+                  id="week"
+                  value="week"
+                  required
+                />
+              </div>
+              <div>
+                <label for="maand">Maand(en)</label>
+                <input
+                  type="radio"
+                  name="tijd"
+                  id="maand"
+                  value="maand"
+                  required
+                />
+              </div>
+            </div>
+            <label for="totalMonths" class="total-months"
+              >Maximaal 3 maanden</label
+            >
+          </form>
+          <button class="button">Nu huren</button>
         </section>
         <section class="details">
           <details>
@@ -115,7 +147,7 @@
               <div></div>
             </summary>
             <p>Placeholder categorie</p>
-          </details> -->
+          </details>
         </section>
       </div>
     </main>
