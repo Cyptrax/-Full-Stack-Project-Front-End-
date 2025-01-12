@@ -9,6 +9,7 @@ export const getItemCategory = async (payload: number): Promise<string> => {
   const response = await fetch(`${apiUrl}/transactions/item/${payload}`)
   if (!response.ok) {
     const errorBody = (await response.json()) as Response
+    window.location.href = "../"
     throw new Error(errorBody.message)
   }
 
