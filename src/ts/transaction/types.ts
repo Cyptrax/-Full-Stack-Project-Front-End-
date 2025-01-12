@@ -8,6 +8,7 @@ export interface RentalPayload {
   city: string
   street: string
   nummer: number
+  tijd: string
 }
 
 export interface SalePayload {
