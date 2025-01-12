@@ -13,3 +13,11 @@
   display: flex;
   margin-inline: 2rem;
 }
+
+
+@media (width >= 765px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+}
