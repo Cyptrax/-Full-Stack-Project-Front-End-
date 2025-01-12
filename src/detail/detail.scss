@@ -1,3 +1,10 @@
+.h1 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
 details div {
   width: 100%;
   margin-top: 0.2rem;
@@ -46,6 +53,8 @@ details p {
   border: none;
   background-color: var(--orange);
   color: var(--white);
+  font-size: 1rem;
+  font-weight: bold;
 }
 
 .product p {
@@ -96,4 +105,8 @@ form {
 form .total-months {
   color: red;
   font-weight: bold;
+}
+
+.borg {
+  color: red !important;
 }

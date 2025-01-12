@@ -23,6 +23,26 @@ export interface Item {
   end_date?: string
   rental_count?: number
 }
+export interface RentalItem {
+  rental_id: number
+  item_id: number
+  user_id: number
+  name: string
+  description: string | null
+  photo: string | null
+  price: number | null
+  price_per_day: number | null
+  price_per_week: number | null
+  price_per_month: number | null
+  item_type: "auction" | "sale" | "rental"
+  deposit: number | null
+  status: "active" | "completed" | "rented"
+  max_rental_period: number | null
+  created_at: string
+  favorite_count?: number
+  end_date?: string
+  rental_count?: number
+}
 
 export type Role = "user" | "beheerder"
 

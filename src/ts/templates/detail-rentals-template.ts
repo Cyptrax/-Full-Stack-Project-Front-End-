@@ -1,21 +1,24 @@
-import { Item } from "../types"
+import { RentalItem } from "../types"
 
-export const detailTemplateRentals = (item: Item): string => {
+export const detailTemplateRentals = (item: RentalItem): string => {
   return `<div class="space-between">
             <div>
-              <a href="../../"><i class="fa-solid fa-angle-left"></i></a>
-              <h1>Return</h1>
+              <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
             </div>
             <button><i class="fa-regular fa-heart"></i></button>
           </div>
           <img src="${item.photo}" alt="Image of ${item.name}" />
           <h1>${item.name}</h1>
-          <p>${item.price} per maand</p>
+          <p>${item.price_per_month} per maand</p>
+          <p>${item.price_per_week} per week</p>
+          <p>${item.price_per_day} per dag</p>
+          <p class="borg">€${item.deposit} borg</p>
           <form id="form-hire" action="#">
+            <label for="totalMonths">Reserveren voor:</label>
             <input type="text" name="totalMonths" id="totalMonths" />
             <div class="flex">
               <div>
-                <label for="Dag">Dag(en)</label>
+                <label for="dag">Dag(en)</label>
                 <input type="radio" name="tijd" id="dag" value="dag" required />
               </div>
               <div>
@@ -39,11 +42,11 @@ export const detailTemplateRentals = (item: Item): string => {
                 />
               </div>
             </div>
-            <label for="totalMonths" class="total-months"
-              >Maximaal ${item.rental_count} $</label
+            <p for="totalMonths" class="total-months"
+              >Maximaal ${item.max_rental_period} maanden</p
             >
+            <button class="button" type="submit">Nu huren</button>
           </form>
-          <button class="button">Nu huren</button>
         </section>
         <section class="details">
           <details>
