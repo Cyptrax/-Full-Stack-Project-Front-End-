@@ -28,11 +28,19 @@ const renderDetailProducts = () => {
         }
       }
       if (info) {
-        info.innerHTML = detailTemplateSales(data)
+        if (data.item_type === "sale") {
+          info.innerHTML = detailTemplateSales(data)
+        } else {
+          info.innerHTML = `<h1>Het gevraagde product is geen sale-item.</h1>`
+          info.style.color = "red"
+        }
       }
     })
     .catch((e) => {
-      console.log(e)
+      if (info) {
+        info.innerHTML = `<h1>Het gevraagde product werd niet gevonden.</h1>`
+        info.style.color = "red"
+      } else console.log(e)
     })
 }
 renderDetailProducts()

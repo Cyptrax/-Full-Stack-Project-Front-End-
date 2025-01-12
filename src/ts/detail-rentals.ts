@@ -28,14 +28,19 @@ const renderDetailProducts = () => {
         }
       }
       if (info) {
-        info.innerHTML = detailTemplateRentals(data)
+        if (data.item_type === "rental") {
+          info.innerHTML = detailTemplateRentals(data)
+        } else {
+          info.innerHTML = `<h1>Het gevraagde product is geen rental-item.</h1>`
+          info.style.color = "red"
+        }
       }
     })
     .catch((e) => {
-      console.log(e)
-      info!.innerHTML = `<h1>Het gevraagde product werd niet gevonden.</h1>`
-      info!.style.height = "80vh"
-      info!.style.color = "red"
+      if (info) {
+        info.innerHTML = `<h1>Het gevraagde product werd niet gevonden.</h1>`
+        info.style.color = "red"
+      } else console.log(e)
     })
 }
 renderDetailProducts()
