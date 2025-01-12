@@ -4,6 +4,7 @@
 
 .container-notifications {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
 }
 
@@ -31,8 +32,8 @@ h1 {
   padding-block: 1rem;
 }
 
-.button-none {
-  padding: 0.3rem;
+.button-one {
+  // padding: 0.3rem;
   padding-inline: 0.6rem;
   border: 2px white solid;
   border-radius: 5rem;
@@ -42,7 +43,7 @@ h1 {
   cursor: pointer;
 }
 
-.button-none:hover {
+.button-one:hover {
   background-color: var(--white);
   color: var(--red);
 }
