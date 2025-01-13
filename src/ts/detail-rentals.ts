@@ -16,11 +16,14 @@ async function getProduct(id: number): Promise<ApiResponse<RentalItem>> {
   return response.json() as Promise<ApiResponse<RentalItem>>
 }
 
+let item = {} as RentalItem
+
 const renderDetailProducts = () => {
   // getProduct(+id!)
   getProduct(+id)
     .then((response: ApiResponse<RentalItem>) => {
       const data = response.data
+      item = data
       if (!data) {
         const productElement = document.querySelector<HTMLElement>("#main")
         if (productElement) {
@@ -48,10 +51,10 @@ renderDetailProducts()
 //
 // Function to handle form submission
 const handleForm = (itemId: number): void => {
-  const bidForm = document.getElementById("form-hire") as HTMLFormElement
+  const form = document.getElementById("form-hire") as HTMLFormElement
   const error = document.getElementById("error") as HTMLSpanElement
 
-  bidForm.addEventListener("submit", (e: Event) => {
+  form.addEventListener("submit", (e: Event) => {
     e.preventDefault()
 
     const totalMonths = (
@@ -84,6 +87,16 @@ const handleForm = (itemId: number): void => {
 
     if (tijd === "maand" && Number(totalMonths) > 12) {
       error.textContent = "*Maximum periode voor huren per maand is 12 maanden."
+      error.classList.remove("hidden")
+      error.classList.add("visible")
+      return
+    }
+
+    if (
+      Number(totalMonths) > (item.max_rental_period ?? 0) ||
+      Number(totalMonths) < 0
+    ) {
+      error.textContent = `*De maximale huurperiode is ${item.max_rental_period} maanden.`
       error.classList.remove("hidden")
       error.classList.add("visible")
       return
