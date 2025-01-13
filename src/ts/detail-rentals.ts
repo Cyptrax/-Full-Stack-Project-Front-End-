@@ -33,7 +33,7 @@ const renderDetailProducts = () => {
       if (info) {
         if (data.item_type === "rental") {
           info.innerHTML = detailTemplateRentals(data)
-          handleForm(id)
+          handleForm(data.item_id)
         } else {
           info.innerHTML = `<h1>Het gevraagde product is geen rental-item.</h1>`
           info.style.color = "red"
