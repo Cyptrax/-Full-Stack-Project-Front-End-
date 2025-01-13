@@ -104,6 +104,6 @@ const handleForm = (itemId: number): void => {
     }
 
     // Redirect to transaction page with rental data
-    window.location.href = `../../transaction/?id=${itemId}&inputTotal=${inputTotal}&unit=${tijd}`
+    window.location.href = `../../transaction/?id=${itemId}&hire_amount=${inputTotal}&tijd=${tijd}`
   })
 }
