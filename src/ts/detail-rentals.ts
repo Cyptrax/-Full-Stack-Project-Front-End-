@@ -33,6 +33,7 @@ const renderDetailProducts = () => {
       if (info) {
         if (data.item_type === "rental") {
           info.innerHTML = detailTemplateRentals(data)
+          handleForm(id)
         } else {
           info.innerHTML = `<h1>Het gevraagde product is geen rental-item.</h1>`
           info.style.color = "red"
@@ -58,7 +59,7 @@ const handleForm = (itemId: number): void => {
     e.preventDefault()
 
     const inputTotal = (
-      document.getElementById("inputTotal") as HTMLInputElement
+      document.getElementById("totalMonths") as HTMLInputElement
     ).value.trim()
     const tijd = (
       document.querySelector('input[name="tijd"]:checked') as HTMLInputElement
@@ -106,4 +107,3 @@ const handleForm = (itemId: number): void => {
     window.location.href = `../../transaction/?id=${itemId}&inputTotal=${inputTotal}&unit=${tijd}`
   })
 }
-handleForm(id)
