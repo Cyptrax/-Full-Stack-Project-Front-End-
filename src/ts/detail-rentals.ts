@@ -75,6 +75,20 @@ const handleForm = (itemId: number): void => {
       return
     }
 
+    if (tijd === "week" && Number(totalMonths) > 4) {
+      error.textContent = "*Maximum periode voor huren per week is 4 weken."
+      error.classList.remove("hidden")
+      error.classList.add("visible")
+      return
+    }
+
+    if (tijd === "maand" && Number(totalMonths) > 12) {
+      error.textContent = "*Maximum periode voor huren per maand is 12 maanden."
+      error.classList.remove("hidden")
+      error.classList.add("visible")
+      return
+    }
+
     // Redirect to transaction page with rental data
     window.location.href = `../../transaction/?id=${itemId}&totalMonths=${totalMonths}&unit=${tijd}`
   })
