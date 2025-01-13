@@ -57,35 +57,35 @@ const handleForm = (itemId: number): void => {
   form.addEventListener("submit", (e: Event) => {
     e.preventDefault()
 
-    const totalMonths = (
-      document.getElementById("totalMonths") as HTMLInputElement
+    const inputTotal = (
+      document.getElementById("inputTotal") as HTMLInputElement
     ).value.trim()
     const tijd = (
       document.querySelector('input[name="tijd"]:checked') as HTMLInputElement
     ).value
 
-    if (totalMonths === "") {
+    if (inputTotal === "") {
       error.textContent = "*Specifieer hoe lang je het product wilt huren."
       error.classList.remove("hidden")
       error.classList.add("visible")
       return
     }
 
-    if (tijd === "dag" && Number(totalMonths) > 31) {
+    if (tijd === "dag" && Number(inputTotal) > 31) {
       error.textContent = "*Maximum periode voor huren per dag is 31 dagen."
       error.classList.remove("hidden")
       error.classList.add("visible")
       return
     }
 
-    if (tijd === "week" && Number(totalMonths) > 4) {
+    if (tijd === "week" && Number(inputTotal) > 4) {
       error.textContent = "*Maximum periode voor huren per week is 4 weken."
       error.classList.remove("hidden")
       error.classList.add("visible")
       return
     }
 
-    if (tijd === "maand" && Number(totalMonths) > 12) {
+    if (tijd === "maand" && Number(inputTotal) > 12) {
       error.textContent = "*Maximum periode voor huren per maand is 12 maanden."
       error.classList.remove("hidden")
       error.classList.add("visible")
@@ -93,8 +93,8 @@ const handleForm = (itemId: number): void => {
     }
 
     if (
-      Number(totalMonths) > (item.max_rental_period ?? 0) ||
-      Number(totalMonths) < 0
+      Number(inputTotal) > (item.max_rental_period ?? 0) ||
+      Number(inputTotal) < 0
     ) {
       error.textContent = `*De maximale huurperiode is ${item.max_rental_period} maanden.`
       error.classList.remove("hidden")
@@ -103,7 +103,7 @@ const handleForm = (itemId: number): void => {
     }
 
     // Redirect to transaction page with rental data
-    window.location.href = `../../transaction/?id=${itemId}&totalMonths=${totalMonths}&unit=${tijd}`
+    window.location.href = `../../transaction/?id=${itemId}&inputTotal=${inputTotal}&unit=${tijd}`
   })
 }
 handleForm(id)
