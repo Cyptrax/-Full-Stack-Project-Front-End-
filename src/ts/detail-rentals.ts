@@ -44,3 +44,39 @@ const renderDetailProducts = () => {
     })
 }
 renderDetailProducts()
+
+//
+// Function to handle form submission
+// const handleForm = (itemId: number): void => {
+//   const bidForm = document.getElementById("form-hire") as HTMLFormElement
+//   const error = document.getElementById("error") as HTMLSpanElement
+
+//   bidForm.addEventListener("submit", (e: Event) => {
+//     e.preventDefault()
+
+//     const totalMonths = (
+//       document.getElementById("totalMonths") as HTMLInputElement
+//     ).value.trim()
+//     const tijd = (
+//       document.querySelector('input[name="tijd"]:checked') as HTMLInputElement
+//     ).value
+
+//     if (totalMonths === "") {
+//       error.textContent = "*Specifieer hoe lang je het product wilt huren."
+//       error.classList.remove("hidden")
+//       error.classList.add("visible")
+//       return
+//     }
+
+//     if (tijd === "dag" && Number(totalMonths) > 31) {
+//       error.textContent = "*Maximum periode voor huren per dag is 31 dagen."
+//       error.classList.remove("hidden")
+//       error.classList.add("visible")
+//       return
+//     }
+
+//     // Redirect to transaction page with rental data
+//     window.location.href = `../../transaction/?id=${itemId}&totalMonths=${totalMonths}&unit=${tijd}`
+//   })
+// }
+// handleForm(id)

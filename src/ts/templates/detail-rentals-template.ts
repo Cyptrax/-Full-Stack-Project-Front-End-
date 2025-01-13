@@ -50,6 +50,7 @@ export const detailTemplateRentals = (item: RentalItem): string => {
                 <p for="totalMonths" class="total-months"
                   >Maximaal ${item.max_rental_period} maanden</p
                 >
+                  <span id="error" class="error-message hidden"></span>
                 <button class="button" type="submit">Nu huren</button>
               </form>
             </div>
