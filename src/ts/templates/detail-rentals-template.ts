@@ -14,9 +14,9 @@ export const detailTemplateRentals = (item: RentalItem): string => {
             </div>
             <div class="product-info">
               <h1>${item.name}</h1>
-              <p>€${item.price_per_month} per maand</p>
-              <p>€${item.price_per_week} per week</p>
-              <p>€${item.price_per_day} per dag</p>
+               ${item.price_per_month ? `<p>€${item.price_per_month} per maand</p>` : ""}
+               ${item.price_per_week ? ` <p>€${item.price_per_week} per week</p>` : ""}
+               ${item.price_per_day ? ` <p>€${item.price_per_day} per dag</p>` : ""}
               <p class="borg">€${item.deposit} borg</p>
               <form id="form-hire" action="#">
                 <label for="totalMonths">Reserveren voor:</label>
