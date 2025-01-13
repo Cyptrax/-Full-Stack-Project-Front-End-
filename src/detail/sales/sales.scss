@@ -1,13 +1,5 @@
-.product {
-  display: flex;
-  justify-content: center;
-}
-
-.details {
-  display: flex;
-  justify-content: center;
-}
-
-.details div.detail-info {
-  width: 60%;
+@media (width >= 900px) {
+  .product div.product-info {
+    gap: 2rem;
+  }
 }

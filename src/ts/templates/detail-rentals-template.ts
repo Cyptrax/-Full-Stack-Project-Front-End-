@@ -8,7 +8,9 @@ export const detailTemplateRentals = (item: RentalItem): string => {
                   <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
                 </div>
               </div>
+              <div class="image">
               <img src="${item.photo}" alt="Image of ${item.name}" />
+              </div>
             </div>
             <div class="product-info">
               <h1>${item.name}</h1>
@@ -53,6 +55,7 @@ export const detailTemplateRentals = (item: RentalItem): string => {
             </div>
         </section>
         <section class="details">
+        <div class="detail-info">
           <details>
             <summary>
               Beschrijving:
@@ -67,6 +70,7 @@ export const detailTemplateRentals = (item: RentalItem): string => {
             </summary>
             <p>${item.item_type}</p>
           </details>
+          </div>
           </section>
           `
 }

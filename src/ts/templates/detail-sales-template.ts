@@ -10,7 +10,9 @@ export const detailTemplateSales = (item: Item): string => {
               <h1>Return</h1>
             </div>
           </div>
+          <div class="image">
           <img src="${item.photo}" alt="Image of ${item.name}" />
+          </div>
         </div>
         <div class="product-info">
           <h1>${item.name}</h1>
