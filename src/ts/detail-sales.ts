@@ -35,6 +35,14 @@ const renderDetailProducts = () => {
           info.style.color = "red"
         }
       }
+
+      const button = document.querySelector(".button") as HTMLButtonElement
+      button.addEventListener("click", (e: Event) => {
+        e.preventDefault()
+        // Redirect to transaction page with sale data
+        window.location.href = `../../transaction/?id=${id}&type=sale&price=${data.price}`
+        // window.location.href = `../../transaction/?id=${id}`
+      })
     })
     .catch((e) => {
       if (info) {
