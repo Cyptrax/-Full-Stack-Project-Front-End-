@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Detail</title>
+
+    <link rel="stylesheet" href="../../styles/style.scss" />
+    <link rel="stylesheet" href="../detail.scss" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-p8fKj+X+..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script type="module" src="../../ts/main.ts"></script>
+    <script type="module" src="../../ts/detail-rentals.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <div class="nav-container">
+          <ul class="nav-right">
+            <li>
+              <a href="../../notification/"
+                ><img src="../../img/notification.png" alt="placeholder-alert"
+              /></a>
+            </li>
+            <li>
+              <div class="profile-dropdown">
+                <button class="button-none a-span">
+                  <img
+                    src="../../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
+                <ul class="hidden dropdown-menu">
+                  <li id="login-item">
+                    <a href="../../login/">Login</a>
+                  </li>
+                  <li id="register-item">
+                    <a href="../../register/">Register</a>
+                  </li>
+                  <li id="my-account-item" class="hidden">
+                    <a href="../../profile/">Account</a>
+                  </li>
+                  <li id="logout-item" class="hidden">
+                    <a href="../../logout/">logout</a>
+                  </li>
+                  <li id="admin-item" class="hidden">
+                    <a href="../../admin/">Admin</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="../../add-item/" class="a-span"
+                ><img src="../../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
+            </li>
+          </ul>
+          <a href="../../" class="logo"
+            ><img src="../../img/icon.png" alt="placeholder-logo"
+          /></a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="container" id="main">
+        <!-- <section class="product"> -->
+        <!-- <div class="product-image">
+            <div class="space-between">
+              <div>
+                <a href="../../"><i class="fa-solid fa-angle-left"></i></a>
+                <h1>Return</h1>
+              </div>
+              <button><i class="fa-regular fa-heart"></i></button>
+            </div>
+            <img src="../../img/placeholder.png" alt="Image of Item" />
+          </div>
+          <div class="product-info">
+            <h1>Placeholder name</h1>
+            <p>€79.99 per maand</p>
+            <form id="form-hire" action="#">
+              <input type="text" name="totalMonths" id="totalMonths" />
+              <div class="flex">
+                <div>
+                  <label for="Dag">Dag(en)</label>
+                  <input
+                    type="radio"
+                    name="tijd"
+                    id="dag"
+                    value="dag"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="week">Week(en)</label>
+                  <input
+                    type="radio"
+                    name="tijd"
+                    id="week"
+                    value="week"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="maand">Maand(en)</label>
+                  <input
+                    type="radio"
+                    name="tijd"
+                    id="maand"
+                    value="maand"
+                    required
+                  />
+                </div>
+              </div>
+              <label for="totalMonths" class="total-months"
+                >Maximaal 3 maanden</label
+              >
+              <button class="button" type="submit">Nu huren</button>
+            </form>
+          </div>
+        </section>
+        <section class="details">
+          <details>
+            <summary>
+              Beschrijving:
+              <div></div>
+            </summary>
+            <p>Placeholder beschrijving</p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+              scelerisque consectetur arcu, quis varius tortor dignissim sed.
+              Praesent rhoncus, ex vel mollis feugiat, urna tellus imperdiet
+              ante, eu rhoncus odio quam vestibulum justo. Nulla molestie dui a
+              risus lobortis, a volutpat nunc pretium. Proin suscipit mauris
+              eget quam vestibulum, vitae sollicitudin lectus auctor. Cras
+              condimentum urna risus. Nulla iaculis magna at ipsum mattis
+              aliquam ac vel sapien. In et mauris eget eros aliquet pulvinar.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Categorieën:
+              <div></div>
+            </summary>
+            <p>Placeholder categorie</p>
+          </details> -->
+        <!-- </section> -->
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
