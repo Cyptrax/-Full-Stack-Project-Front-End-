@@ -105,12 +105,12 @@ export const handleHeartClick = async (event: Event): Promise<void> => {
     if (userFavorites.has(itemId)) {
       // **Remove from Favorites**
       await removeFavorite(itemId)
-      heartIcon.src = "../img/heart_empty.png"
+      heartIcon.src = "/images/heart_empty.png"
       heartIcon.alt = "Favorite"
     } else {
       // **Add to Favorites**
       await addFavorite(itemId)
-      heartIcon.src = "../img/heart_full.png"
+      heartIcon.src = "/images/heart_full.png"
       heartIcon.alt = "Unfavorite"
     }
   } catch (error) {

@@ -8,11 +8,11 @@ import { userFavorites } from "./favorites-state"
 export const getDetailPageLink = (item: Item): string => {
   switch (item.item_type) {
     case "auction":
-      return `http://localhost:5173/detail/auction/?id=${item.item_id}`
+      return `/detail/auction/?id=${item.item_id}`
     case "sale":
-      return `http://localhost:5173/detail/sales/?id=${item.item_id}`
+      return `/detail/sales/?id=${item.item_id}`
     case "rental":
-      return `http://localhost:5173/detail/rentals/?id=${item.item_id}`
+      return `/detail/rentals/?id=${item.item_id}`
     default:
       return "#"
   }
