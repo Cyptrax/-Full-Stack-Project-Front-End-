@@ -2,8 +2,9 @@
 
 import { myFetch } from "./utils/my-fetch.ts"
 import { Item } from "./types"
-import { handleHeartClick, fetchUserFavorites } from "./favourites.ts"
+import { fetchUserFavorites } from "./favourites.ts"
 import { userFavorites } from "./utils/favorites-state"
+import { createItemCard } from "./utils/itemCard"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -91,118 +92,6 @@ async function fetchFavoriteItems(itemIds: number[]): Promise<Item[]> {
   }
 }
 
-// Create an item card element
-function createItemCard(
-  item: Item,
-  isFavoriteTab: boolean = false,
-): HTMLElement {
-  const card = document.createElement("div")
-  card.className = "item-card"
-
-  // Heart Icon Container
-  const heartContainer = document.createElement("div")
-  heartContainer.className = "heart-container"
-
-  const heartIcon = document.createElement("img")
-  heartIcon.className = "heart-icon"
-  heartIcon.src = userFavorites.has(item.item_id)
-    ? "../img/heart_full.png"
-    : "../img/heart_empty.png"
-  heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
-  heartIcon.dataset.itemId = item.item_id.toString()
-
-  heartIcon.addEventListener("click", (event) => {
-    handleHeartClick(event).catch((error) => {
-      console.error("Error handling heart click:", error)
-    })
-  })
-
-  heartContainer.appendChild(heartIcon)
-  card.appendChild(heartContainer)
-
-  // Item Image
-  const img = document.createElement("img")
-  img.src = item.photo ? item.photo : "../img/placeholder.png"
-  img.alt = item.name
-
-  img.onerror = () => {
-    if (img.src !== window.location.origin + "../img/placeholder.png") {
-      img.src = "/img/placeholder.png"
-    }
-  }
-
-  // Item Details
-  const details = document.createElement("div")
-  details.className = "item-details"
-
-  const title = document.createElement("h3")
-  title.textContent = item.name
-
-  const description = document.createElement("p")
-  description.textContent = item.description || "No description available."
-
-  const price = document.createElement("p")
-  if (item.item_type === "auction" && item.end_date) {
-    price.className = "end-date"
-    const endDate = new Date(item.end_date)
-    const options: Intl.DateTimeFormatOptions = {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }
-    price.textContent = `Ends on: ${endDate.toLocaleDateString(undefined, options)}`
-  } else if (item.item_type === "rental" && item.price) {
-    price.className = "price"
-    price.textContent = `Price: €${item.price.toFixed(2)}/day`
-  } else if (item.price !== null) {
-    price.className = "price"
-    price.textContent = `Price: €${item.price}`
-  }
-
-  details.appendChild(title)
-  details.appendChild(description)
-  details.appendChild(price)
-
-  card.appendChild(img)
-  card.appendChild(details)
-
-  // Action Buttons
-  const actionButtons = document.createElement("div")
-  actionButtons.className = "action-buttons"
-
-  if (item.item_type === "auction") {
-    const auctionLink = document.createElement("a")
-    auctionLink.href = `../detail/auction/?id=${item.item_id}`
-    auctionLink.className = "auction-link"
-    auctionLink.textContent = "View Auction"
-    actionButtons.appendChild(auctionLink)
-  }
-
-  if (isFavoriteTab) {
-    // Optionally, add more actions specific to favorites
-  } else {
-    // "Your Items" Tab: Add Delete Button
-    const deleteButton = document.createElement("button")
-    deleteButton.className = "delete-button"
-    deleteButton.textContent = "Delete"
-    deleteButton.dataset.itemId = item.item_id.toString()
-
-    deleteButton.addEventListener("click", () => {
-      if (confirm(`Are you sure you want to delete "${item.name}"?`)) {
-        void deleteItem(item.item_id)
-      }
-    })
-
-    actionButtons.appendChild(deleteButton)
-  }
-
-  card.appendChild(actionButtons)
-
-  return card
-}
-
 // Function to render "Your Items" tab
 function renderYourItems(items: Item[]): void {
   const container = document.getElementById("your-items-container")
@@ -217,7 +106,12 @@ function renderYourItems(items: Item[]): void {
   } else {
     noItemsMessage.classList.add("hidden")
     items.forEach((item) => {
-      const card = createItemCard(item)
+      const card = createItemCard(item, {
+        includeDeleteButton: true,
+        onDelete: (itemId) => {
+          void deleteItem(itemId)
+        },
+      })
       container.appendChild(card)
     })
   }
@@ -237,7 +131,9 @@ async function deleteItem(itemId: number): Promise<void> {
     })
 
     if (response.ok) {
-      // Refresh the "Your Items" list
+      currentProfileItems = currentProfileItems.filter(
+        (item) => item.item_id !== itemId,
+      )
       renderYourItems(currentProfileItems)
     } else {
       const errorData = (await response.json()) as { message?: string }
@@ -271,7 +167,7 @@ async function renderFavorites(): Promise<void> {
       return
     }
     favoriteItems.forEach((item) => {
-      const card = createItemCard(item, true)
+      const card = createItemCard(item)
       container.appendChild(card)
     })
   }

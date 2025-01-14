@@ -83,23 +83,6 @@
   }
 }
 
-/* Delete Button Styles */
-.delete-button {
-  margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
-  transition: background-color 0.3s;
-  border: none;
-  border-radius: 4px;
-  background-color: #dc3545;
-  color: #fff;
-  font-size: 0.9rem;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #c82333;
-  }
-}
-
 main {
   margin: 0 auto;
   padding: 1rem;
@@ -163,15 +146,5 @@ main {
 
   .tab-button {
     font-size: 0.9rem;
-  }
-
-  .delete-button {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
-  }
-
-  .item-card {
-    width: 100%;
-    max-width: 350px;
   }
 }

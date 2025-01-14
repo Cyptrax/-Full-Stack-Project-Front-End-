@@ -32,8 +32,19 @@ export const getLinkButtonText = (itemType: string): string => {
   }
 }
 
+interface CreateItemCardOptions {
+  includeDeleteButton?: boolean
+  onDelete?: (itemId: number) => void
+}
+
 // Shared createItemCard function
-export const createItemCard = (item: Item): HTMLElement => {
+export const createItemCard = (
+  item: Item,
+  options: CreateItemCardOptions = {},
+): HTMLElement => {
+  // Destructure the options parameter
+  const { includeDeleteButton = false, onDelete } = options
+
   const card = document.createElement("div")
   card.className = "item-card"
 
@@ -107,10 +118,10 @@ export const createItemCard = (item: Item): HTMLElement => {
     price.textContent = `Ends on: ${endDate.toLocaleDateString(undefined, options)}`
   } else if (item.item_type === "rental" && item.price) {
     price.className = "price"
-    price.textContent = `Price: €${item.price.toFixed(2)}/day`
+    price.textContent = `Price: €${item.price}/day`
   } else if (item.price !== null) {
     price.className = "price"
-    price.textContent = `Price: €${item.price.toFixed(2)}`
+    price.textContent = `Price: €${item.price}`
   }
 
   details.appendChild(title)
@@ -126,6 +137,31 @@ export const createItemCard = (item: Item): HTMLElement => {
   link.href = getDetailPageLink(item)
 
   card.appendChild(link)
+
+  // Action Buttons Container
+  const actionButtons = document.createElement("div")
+  actionButtons.className = "action-buttons"
+
+  // If delete button is to be included
+  if (includeDeleteButton && onDelete) {
+    const deleteButton = document.createElement("button")
+    deleteButton.className = "item-delete-button"
+    deleteButton.textContent = "Delete"
+    deleteButton.dataset.itemId = item.item_id.toString()
+
+    // Accessibility: Add aria-label
+    deleteButton.setAttribute("aria-label", `Delete ${item.name}`)
+
+    deleteButton.addEventListener("click", () => {
+      onDelete(item.item_id)
+    })
+
+    actionButtons.appendChild(deleteButton)
+  }
+
+  if (actionButtons.children.length > 0) {
+    card.appendChild(actionButtons)
+  }
 
   return card
 }
