@@ -19,7 +19,6 @@ export default defineConfig({
         profile: "./src/profile/index.html",
         transaction: "./src/transaction/index.html",
         transaction_thankyou: "./src/transaction/thank-you/index.html",
-        auction: "./src/detail/auction/index.html",
         notification: "./src/notification/index.html",
         delete_notification: "./src/notification/delete/index.html",
         search: "./src/search/index.html",
