@@ -6,8 +6,7 @@ export const detailTemplateSales = (item: Item): string => {
             <div class="product-image">
             <div class="space-between">
             <div>
-              <a href="../../"><i class="fa-solid fa-angle-left"></i></a>
-              <h1>Return</h1>
+              <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
             </div>
           </div>
           <div class="image">
