@@ -194,7 +194,7 @@ async function renderProfile(): Promise<void> {
   profileSection.innerHTML = `
     <div class="profile-header">
       <img 
-        src="${profileData.user.profile_picture || "../img/placeholder.png"}" 
+        src="${profileData.user.profile_picture || "/images/placeholder.png"}" 
         alt="Profile picture" 
         class="profile-picture"
       />

@@ -55,8 +55,8 @@ export const createItemCard = (
   const heartIcon = document.createElement("img")
   heartIcon.className = "heart-icon"
   heartIcon.src = userFavorites.has(item.item_id)
-    ? "../img/heart_full.png"
-    : "../img/heart_empty.png"
+    ? "/images/heart_full.png"
+    : "/images/heart_empty.png"
   heartIcon.alt = userFavorites.has(item.item_id) ? "Unfavorite" : "Favorite"
   heartIcon.dataset.itemId = item.item_id.toString()
 
@@ -74,12 +74,12 @@ export const createItemCard = (
   imgContainer.className = "image-container"
 
   const img = document.createElement("img")
-  img.src = item.photo ? item.photo : "../img/placeholder.png"
+  img.src = item.photo ? item.photo : "/images/placeholder.png"
   img.alt = item.name
 
   img.onerror = () => {
-    if (img.src !== window.location.origin + "../img/placeholder.png") {
-      img.src = "/img/placeholder.png"
+    if (img.src !== window.location.origin + "/images/placeholder.png") {
+      img.src = "/images/placeholder.png"
     }
   }
 

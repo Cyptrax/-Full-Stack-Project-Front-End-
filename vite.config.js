@@ -4,6 +4,7 @@ import { defineConfig } from "vite"
 export default defineConfig({
   // 2024 issue: Deprecation Warning: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
   root: "./src",
+  publicDir: "../public",
   envDir: "../",
   build: {
     outDir: "../dist",
