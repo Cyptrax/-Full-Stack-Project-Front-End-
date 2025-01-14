@@ -46,9 +46,10 @@ const RemoveAllValidators = () => {
   formValidator.removeValidatorByName("cvv")
 }
 
-let cata = ""
-await (id
-  ? getItemCategory(Number(id)).then((e: unknown) => {
+let cata: string
+if (id) {
+  getItemCategory(Number(id))
+    .then((e: unknown) => {
       if (typeof e === "object" && e !== null && "item_type" in e) {
         cata = (e as { item_type: string }).item_type
         if (cata == "sale") {
@@ -111,7 +112,10 @@ await (id
         console.error("Unexpected type for 'e':", e)
       }
     })
-  : null)
+    .catch((error) => {
+      console.error(error)
+    })
+}
 
 formValidator.addValidator({
   name: "city",
