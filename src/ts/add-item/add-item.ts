@@ -278,7 +278,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol rental toegevoegd")
         addform.reset()
-        window.location.href = "../../"
+        window.location.href = "./created/"
       })
       .catch((error) => {
         console.error(error)
@@ -298,7 +298,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../"
+        window.location.href = "./created/"
       })
       .catch((error) => {
         console.error(error)
@@ -320,7 +320,7 @@ addform.addEventListener("submit", function (e: SubmitEvent) {
         console.log(json)
         console.log("Succesvol sale toegevoegd")
         addform.reset()
-        window.location.href = "../../"
+        window.location.href = "./created/"
       })
       .catch((error) => {
         console.error(error)
