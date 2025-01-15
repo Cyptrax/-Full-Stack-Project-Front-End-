@@ -69,7 +69,7 @@ export const detailTemplateRentals = (item: RentalItem): string => {
               Categorieën:
               <div></div>
             </summary>
-            <p>${item.item_type}</p>
+            <p>${item.categorie}</p>
           </details>
           </div>
           </section>
