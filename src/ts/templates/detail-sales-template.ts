@@ -1,6 +1,6 @@
-import { Item } from "../types"
+import { SalesItem } from "../types"
 
-export const detailTemplateSales = (item: Item): string => {
+export const detailTemplateSales = (item: SalesItem): string => {
   return `
           <section class="product">
             <div class="product-image">
@@ -33,7 +33,7 @@ export const detailTemplateSales = (item: Item): string => {
               Categorieën:
               <div></div>
             </summary>
-            <p>${item.item_type}</p>
+            <p>${item.categorie}</p>
           </details>
           </div>
         </section>

@@ -1,5 +1,5 @@
 import { detailTemplateSales } from "./templates/detail-sales-template"
-import { ApiResponse, Item } from "./types"
+import { ApiResponse, SalesItem } from "./types"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
@@ -7,19 +7,19 @@ const params = new URLSearchParams(window.location.search)
 const id = Number(params.get("id")) || 1
 const info = document.querySelector<HTMLElement>("#main")
 
-async function getProduct(id: number): Promise<ApiResponse<Item>> {
+async function getProduct(id: number): Promise<ApiResponse<SalesItem>> {
   const response = await fetch(`${apiUrl}/products/${id}`)
   // const response = await fetch(`http://localhost:8080//products/${id}`)
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`)
   }
-  return response.json() as Promise<ApiResponse<Item>>
+  return response.json() as Promise<ApiResponse<SalesItem>>
 }
 
 const renderDetailProducts = () => {
   // getProduct(+id!)
   getProduct(+id)
-    .then((response: ApiResponse<Item>) => {
+    .then((response: ApiResponse<SalesItem>) => {
       const data = response.data
       if (!data) {
         const productElement = document.querySelector<HTMLElement>("#main")

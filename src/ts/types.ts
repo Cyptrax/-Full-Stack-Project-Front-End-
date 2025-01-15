@@ -24,6 +24,21 @@ export interface Item {
   rental_count?: number
 }
 
+export interface SalesItem {
+  item_id: number
+  user_id: number
+  name: string
+  description: string | null
+  price: number | null
+  photo: string | null
+  item_type: "auction" | "sale" | "rental"
+  status: "active" | "completed" | "rented"
+  categorie: string
+  created_at: string
+  favorite_count?: number
+  end_date?: string
+  rental_count?: number
+}
 export interface RentalItem {
   rental_id: number
   item_id: number
@@ -39,6 +54,7 @@ export interface RentalItem {
   deposit: number | null
   status: "active" | "completed" | "rented"
   max_rental_period: number | null
+  categorie: string
   created_at: string
   favorite_count?: number
   end_date?: string
