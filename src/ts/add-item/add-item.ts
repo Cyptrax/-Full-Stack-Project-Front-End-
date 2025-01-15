@@ -19,22 +19,26 @@ if (!localStorage.getItem("accessToken")) {
   window.location.href = "../"
 }
 
-await getCategories().then((categories) => {
-  console.log(categories)
-  let htmlContent = '<legend id="category">Item category:</legend>'
-  categories.forEach((category) => {
-    console.log(category)
-    htmlContent += `
+getCategories()
+  .then((categories) => {
+    console.log(categories)
+    let htmlContent = '<legend id="category">Item category:</legend>'
+    categories.forEach((category) => {
+      console.log(category)
+      htmlContent += `
       <div>
         <input type="checkbox" id="${(category as unknown as { name: string }).name}" name="category" />
         <label for="${(category as unknown as { name: string }).name}">${(category as unknown as { name: string }).name}</label>
       </div>
     `
+    })
+    if (cat) {
+      cat.innerHTML = htmlContent
+    }
   })
-  if (cat) {
-    cat.innerHTML = htmlContent
-  }
-})
+  .catch((error) => {
+    console.error(error)
+  })
 
 const addform = document.querySelector("#add-form") as HTMLFormElement
 
