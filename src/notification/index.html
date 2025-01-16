@@ -1,83 +1,84 @@
 <!doctype html>
 <html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Add item</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Add item</title>
+    <link rel="icon" type="image/png" href="/images/dealz-logo.png" />
+    <link rel="stylesheet" href="../styles/style.scss" />
+    <link rel="stylesheet" href="../styles/notification.scss" />
 
-  <link rel="stylesheet" href="../styles/style.scss">
-  <link rel="stylesheet" href="../styles/notification.scss">
-
-
-  <script type="module" src="../ts/main.ts"></script>
-  <script type="module" src="../ts/notification/notification.ts"></script>
-
-</head>
-<body>
-<header>
-  <a href="#main" class="skiplink">Skip to main content</a>
-  <nav>
-    <div class="nav-container">
-      <ul class="nav-right">
-        <li>
-          <a href="../notification/"
-          ><img src="../img/notification.png" alt="placeholder-alert"
+    <script type="module" src="../ts/main.ts"></script>
+    <script type="module" src="../ts/notification/notification.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#main" class="skiplink">Skip to main content</a>
+      <nav>
+        <div class="nav-container">
+          <ul class="nav-right">
+            <li>
+              <a href="../notification/"
+                ><img src="../img/notification.png" alt="placeholder-alert"
+              /></a>
+            </li>
+            <li>
+              <div class="profile-dropdown">
+                <button class="button-none a-span">
+                  <img
+                    src="../img/profile.png"
+                    alt="Profile Icon"
+                    id="profile-icon"
+                  />
+                  <span id="login" class="login">Login</span>
+                  <span id="account" class="account hidden">Account</span>
+                </button>
+                <ul class="hidden dropdown-menu">
+                  <li id="login-item">
+                    <a href="../login/">Login</a>
+                  </li>
+                  <li id="register-item">
+                    <a href="../register/">Register</a>
+                  </li>
+                  <li id="my-account-item" class="hidden">
+                    <a href="../profile/">Account</a>
+                  </li>
+                  <li id="logout-item" class="hidden">
+                    <a href="../logout/">logout</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="../add-item/" class="a-span"
+                ><img src="../img/add-item.png" alt="placeholder-additem" />
+                <span>Plaats item</span></a
+              >
+            </li>
+          </ul>
+          <a href="../" class="logo"
+            ><img src="../img/icon.png" alt="placeholder-logo"
           /></a>
-        </li>
-        <li>
-          <div class="profile-dropdown">
-            <button class="button-none a-span"><img
-              src="../img/profile.png"
-              alt="Profile Icon"
-              id="profile-icon"
-            /> <span id="login" class="login">Login</span> <span id="account" class="account hidden">Account</span>
-            </button>
-            <ul class="hidden dropdown-menu">
-              <li id="login-item">
-                <a href="../login/">Login</a>
-              </li>
-              <li id="register-item">
-                <a href="../register/">Register</a>
-              </li>
-              <li id="my-account-item" class="hidden">
-                <a href="../profile/">Account</a>
-              </li>
-              <li id="logout-item" class="hidden">
-                <a href="../logout/">logout</a>
-              </li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <a href="../add-item/" class="a-span"
-          ><img src="../img/add-item.png" alt="placeholder-additem"
-          /> <span>Plaats item</span></a>
-        </li>
-      </ul>
-      <a href="../" class="logo"
-      ><img src="../img/icon.png" alt="placeholder-logo"
-      /></a>
-    </div>
-  </nav>
-</header>
+        </div>
+      </nav>
+    </header>
 
-<main>
-  <div class="" id="main">
-    <h1>Notificaties</h1>
-    <section id="notification" class="container-notifications">
-      <h2 class="hidden">Notificaties</h2>
-<!--      <div class="notification">-->
-<!--        <div class="notification-item">-->
-<!--          <a href="#" class="overlay-link">overlaylink</a>-->
-<!--          <p>test-item</p>-->
-<!--        </div>-->
-<!--        <button class="button-one" id="close-notification">X</button>-->
-<!--      </div>-->
-
-    </section>
-  </div>
-</main>
-<footer></footer>
-</body>
+    <main>
+      <div class="" id="main">
+        <h1>Notificaties</h1>
+        <section id="notification" class="container-notifications">
+          <h2 class="hidden">Notificaties</h2>
+          <!--      <div class="notification">-->
+          <!--        <div class="notification-item">-->
+          <!--          <a href="#" class="overlay-link">overlaylink</a>-->
+          <!--          <p>test-item</p>-->
+          <!--        </div>-->
+          <!--        <button class="button-one" id="close-notification">X</button>-->
+          <!--      </div>-->
+        </section>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
 </html>
