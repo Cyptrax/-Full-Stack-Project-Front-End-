@@ -29,6 +29,7 @@ details p {
 
 .product img {
   width: 100%;
+  border-radius: 8px;
 }
 
 .product .button {
@@ -151,6 +152,7 @@ form .total-months {
     gap: 5rem;
     align-items: center;
     justify-content: center;
+    margin-top: 1rem;
   }
 
   .product img {
