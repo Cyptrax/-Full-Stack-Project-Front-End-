@@ -19,7 +19,7 @@ const radioButtons = document.querySelectorAll('input[name="drone"]')
 const id = new URLSearchParams(location.search).get("id")
 const bodparam = new URLSearchParams(location.search).get("bid_amount")
 const hireparam = new URLSearchParams(location.search).get("hire_amount")
-// const tijdparam = new URLSearchParams(location.search).get("tijd")
+const tijdparam = new URLSearchParams(location.search).get("tijd")
 const prijs = document.querySelector(".prijs") as HTMLInputElement
 const tijd = document.querySelector(".tijd") as HTMLInputElement
 const huurtijdfieldset = document.querySelector(
@@ -87,6 +87,25 @@ if (id) {
             },
             message: "Invalid tijd",
           })
+          if (tijdparam == "maand") {
+            console.log(tijdparam)
+            const maandRadio = document.querySelector(
+              'input[name="huurtijd"][value="maand"]',
+            ) as HTMLInputElement
+            maandRadio.checked = true
+          } else if (tijdparam == "week") {
+            console.log(tijdparam)
+            const weekRadio = document.querySelector(
+              'input[name="huurtijd"][value="week"]',
+            ) as HTMLInputElement
+            weekRadio.checked = true
+          } else if (tijdparam == "dag") {
+            console.log(tijdparam)
+            const dagRadio = document.querySelector(
+              'input[name="huurtijd"][value="dag"]',
+            ) as HTMLInputElement
+            dagRadio.checked = true
+          }
         } else if (cata == "auction") {
           console.log("auction")
           tijd?.classList.add("hidden")
