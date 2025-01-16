@@ -8,7 +8,7 @@ const apiUrl = import.meta.env.VITE_API_BASE_URL as string
 
 if (!hasRole("beheerder")) {
   alert("Access denied. Admins only.")
-  window.location.href = "../index.html"
+  window.location.href = "/"
 }
 
 interface UsersResponse {
