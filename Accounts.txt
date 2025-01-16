@@ -1,0 +1,6 @@
+Admin Account:
+admin.account@gmail.com
+Azerty123
+Account:
+user.account@gmail.com
+Azerty123
