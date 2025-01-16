@@ -253,12 +253,13 @@ nav ul li {
   .nav-right {
     margin-right: 5rem;
   }
-    main {
-      display: flex;
-      justify-content: center;
-  
-      .contain-container {
-        width: 65rem;
-      }
+
+  main {
+    display: flex;
+    justify-content: center;
+
+    .contain-container {
+      width: 65rem;
     }
+  }
 }

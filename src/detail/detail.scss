@@ -27,28 +27,6 @@ details p {
   margin: 0.5rem 0;
 }
 
-// product image + name and price
-.product .space-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.product .space-between button {
-  border: none;
-  background-color: transparent;
-}
-
-.product .space-between button i {
-  color: #a00;
-}
-
-.product .space-between div {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 .product img {
   width: 100%;
 }
@@ -202,10 +180,6 @@ form .total-months {
 
   .product .button {
     margin-top: 0.5rem;
-  }
-
-  .product .space-between {
-    margin: 1rem 1rem 1.5rem;
   }
 
   .details {

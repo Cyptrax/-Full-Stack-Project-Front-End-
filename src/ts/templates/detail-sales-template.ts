@@ -4,11 +4,6 @@ export const detailTemplateSales = (item: SalesItem): string => {
   return `
           <section class="product">
             <div class="product-image">
-            <div class="space-between">
-            <div>
-              <a href="../../" class="h1"><i class="fa-solid fa-angle-left"></i> Return</a>
-            </div>
-          </div>
           <div class="image">
           <img src="${item.photo}" alt="Image of ${item.name}" />
           </div>
