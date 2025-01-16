@@ -16,14 +16,11 @@ async function getProduct(id: number): Promise<ApiResponse<RentalItem>> {
   return response.json() as Promise<ApiResponse<RentalItem>>
 }
 
-let item = {} as RentalItem
-
 const renderDetailProducts = () => {
   // getProduct(+id!)
   getProduct(+id)
     .then((response: ApiResponse<RentalItem>) => {
       const data = response.data
-      item = data
       if (!data) {
         const productElement = document.querySelector<HTMLElement>("#main")
         if (productElement) {
@@ -71,38 +68,6 @@ const handleForm = (itemId: number): void => {
       error.classList.add("visible")
       return
     }
-
-    if (tijd === "dag" && Number(inputTotal) > 31) {
-      error.textContent = "*Maximum periode voor huren per dag is 31 dagen."
-      error.classList.remove("hidden")
-      error.classList.add("visible")
-      return
-    }
-
-    if (tijd === "week" && Number(inputTotal) > 4) {
-      error.textContent = "*Maximum periode voor huren per week is 4 weken."
-      error.classList.remove("hidden")
-      error.classList.add("visible")
-      return
-    }
-
-    if (tijd === "maand" && Number(inputTotal) > 12) {
-      error.textContent = "*Maximum periode voor huren per maand is 12 maanden."
-      error.classList.remove("hidden")
-      error.classList.add("visible")
-      return
-    }
-
-    if (
-      Number(inputTotal) > (item.max_rental_period ?? 0) ||
-      Number(inputTotal) < 0
-    ) {
-      error.textContent = `*De maximale huurperiode is ${item.max_rental_period} maanden.`
-      error.classList.remove("hidden")
-      error.classList.add("visible")
-      return
-    }
-
     // Redirect to transaction page with rental data
     window.location.href = `../../transaction/?id=${itemId}&hire_amount=${inputTotal}&tijd=${tijd}`
   })
