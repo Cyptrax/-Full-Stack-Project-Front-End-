@@ -53,13 +53,15 @@ details p {
 
 details {
   margin: 1rem 0;
-  cursor: pointer;
+  
+  // cursor: pointer;
 }
 
 summary {
   position: relative;
   transition: transform 0.3s ease;
   list-style: none;
+  cursor: pointer;
 }
 
 summary::after {
