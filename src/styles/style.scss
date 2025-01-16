@@ -247,11 +247,15 @@ nav ul li {
 
 @media (width >= 1024px) {
   .nav-container {
-    width: 70%;
+    width: 65rem;
   }
 
   .nav-right {
-    margin-right: 5rem;
+    margin-right: 0;
+  }
+
+  .logo {
+    margin-left: 0;
   }
 
   main {
