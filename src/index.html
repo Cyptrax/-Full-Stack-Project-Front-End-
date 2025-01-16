@@ -68,33 +68,35 @@
     </header>
 
     <main id="main">
-      <h1 class="hidden">Dealz</h1>
-      <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Search items..." />
-        <label for="category-select">Categorieën:</label>
-        <select id="category-select">
-          <option value="">All Categories</option>
-          <!-- Dynamically populate categories -->
-        </select>
-        <button id="search-button" aria-label="Search">
-          <img src="./img/magnifier.png" alt="Search" />
-        </button>
+      <div class="contain-container">
+        <h1 class="hidden">Dealz</h1>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search items..." />
+          <label for="category-select">Categorieën:</label>
+          <select id="category-select">
+            <option value="">All Categories</option>
+            <!-- Dynamically populate categories -->
+          </select>
+          <button id="search-button" aria-label="Search">
+            <img src="./img/magnifier.png" alt="Search" />
+          </button>
+        </div>
+
+        <section id="popular-now">
+          <h2>Popular Now</h2>
+          <div class="items-container" id="popular-now-items"></div>
+        </section>
+
+        <section id="ending-soon">
+          <h2>Ending Soon</h2>
+          <div class="items-container" id="ending-soon-items"></div>
+        </section>
+
+        <section id="popular-for-hire">
+          <h2>Popular for Hire</h2>
+          <div class="items-container" id="popular-for-hire-items"></div>
+        </section>
       </div>
-
-      <section id="popular-now">
-        <h2>Popular Now</h2>
-        <div class="items-container" id="popular-now-items"></div>
-      </section>
-
-      <section id="ending-soon">
-        <h2>Ending Soon</h2>
-        <div class="items-container" id="ending-soon-items"></div>
-      </section>
-
-      <section id="popular-for-hire">
-        <h2>Popular for Hire</h2>
-        <div class="items-container" id="popular-for-hire-items"></div>
-      </section>
     </main>
 
     <footer></footer>

@@ -176,7 +176,7 @@
   }
 
   @media (width >= 768px) {
-    width: 300px;
+    
 
     .image-container {
       height: 200px;
@@ -195,11 +195,7 @@
   }
 
   @media (width >= 1024px) {
-    width: 340px;
-
-    .image-container {
-      height: 220px;
-    }
+    width: 300px;
 
     .item-details {
       h3 {

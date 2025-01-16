@@ -1,5 +1,4 @@
 main {
-  padding: 1rem;
 
   section {
     margin-bottom: 2rem;
@@ -48,18 +47,6 @@ main {
   }
 }
 
-@media (width >= 1024px) {
-  main {
-    padding: 3rem;
-
-    section {
-      .items-container {
-        gap: 2rem;
-      }
-    }
-  }
-}
-
 .error {
   margin-top: 1rem;
   color: red;
@@ -71,26 +58,4 @@ main {
   text-align: center;
 }
 
-.mt-1 {
-  margin-top: 1rem;
-}
 
-.mt-2 {
-  margin-top: 2rem;
-}
-
-.mb-1 {
-  margin-bottom: 1rem;
-}
-
-.mb-2 {
-  margin-bottom: 2rem;
-}
-
-.p-1 {
-  padding: 1rem;
-}
-
-.p-2 {
-  padding: 2rem;
-}

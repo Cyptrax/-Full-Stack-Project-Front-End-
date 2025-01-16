@@ -69,23 +69,25 @@
     </header>
 
     <main id="main">
-      <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Search items..." />
-        <label for="category-select">Categorieën:</label>
-        <select id="category-select">
-          <option value="">All Categories</option>
-          <!-- Dynamically populate categories -->
-        </select>
-        <button id="search-button" aria-label="Search">
-          <img src="../img/magnifier.png" alt="Search" />
-        </button>
-      </div>
+      <div class="contain-container">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search items..." />
+          <label for="category-select">Categorieën:</label>
+          <select id="category-select">
+            <option value="">All Categories</option>
+            <!-- Dynamically populate categories -->
+          </select>
+          <button id="search-button" aria-label="Search">
+            <img src="../img/magnifier.png" alt="Search" />
+          </button>
+        </div>
 
-      <section id="search-results">
-        <h2>Search Results</h2>
-        <div class="items-container" id="search-results-container"></div>
-        <p id="no-results-message" class="hidden">No items found.</p>
-      </section>
+        <section id="search-results">
+          <h2>Search Results</h2>
+          <div class="items-container" id="search-results-container"></div>
+          <p id="no-results-message" class="hidden">No items found.</p>
+        </section>
+      </div>
     </main>
 
     <footer></footer>

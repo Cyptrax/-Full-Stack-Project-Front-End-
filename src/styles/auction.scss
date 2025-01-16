@@ -2,7 +2,7 @@
 @use "sass:color";
 
 #auction-detail {
-  padding: 2rem;
+  padding: 2rem 1rem;
 
   .auction-container {
     display: flex;
@@ -21,6 +21,7 @@
 
     .auction-info {
       h2 {
+        margin-top: 0;
         margin-bottom: 0.5rem;
         color: var(--dark-blue);
         font-size: 2rem;
