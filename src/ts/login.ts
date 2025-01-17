@@ -36,7 +36,6 @@ const displayRedirectMessage = (): void => {
   }
 }
 
-// Display the redirect message on page load if redirected
 document.addEventListener("DOMContentLoaded", () => {
   displayRedirectMessage()
 })
