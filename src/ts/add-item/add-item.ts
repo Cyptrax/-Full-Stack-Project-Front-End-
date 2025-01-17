@@ -16,7 +16,7 @@ let count = 0
 const cat = document.querySelector("#cat")
 
 if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../"
+  window.location.href = "../../login/"
 }
 
 getCategories()

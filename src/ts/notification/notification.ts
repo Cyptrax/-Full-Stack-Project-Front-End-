@@ -4,7 +4,7 @@ import { DeteleNotification } from "./service-notification.ts"
 const notif = document.querySelector("#notification")
 
 if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../"
+  window.location.href = "../../login/"
 }
 
 GetNotification()
