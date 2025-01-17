@@ -1,5 +1,3 @@
-// login.ts
-
 import { FormValidator } from "./formvalidator.ts"
 import { Field } from "./validator-types.ts"
 import { LoginPayload } from "./service.ts"
@@ -17,7 +15,11 @@ const registerButton = document.getElementById(
 
 if (registerButton) {
   registerButton.addEventListener("click", function () {
-    window.location.href = "../register/"
+    const redirectParam = getQueryParam("redirect")
+    const redirectUrl = redirectParam
+      ? `?redirect=${encodeURIComponent(redirectParam)}`
+      : ""
+    window.location.href = `../register/${redirectUrl}`
   })
 }
 
@@ -92,7 +94,6 @@ formValidator.addValidator({
 
 loginForm.addEventListener("submit", function (e: SubmitEvent) {
   e.preventDefault()
-  // const formData2 = new FormData(this)
   const formData = new FormData(this)
   const data: LoginPayload = {
     email: formData.get("email") as string,
@@ -129,12 +130,6 @@ loginForm.addEventListener("submit", function (e: SubmitEvent) {
     })
     .catch((error) => {
       // Handle login errors
-      // Assuming `error` is a string message
-      // If `error` is an array of validators, adjust accordingly
-      // Example:
-      // formValidator.showSummary(error as Validator[])
-
-      // For simplicity, let's display the error message in a summary element
       const errorSummary = document.getElementById(
         "error-summary",
       ) as HTMLElement
@@ -144,6 +139,4 @@ loginForm.addEventListener("submit", function (e: SubmitEvent) {
         errorSummary.classList.remove("hidden")
       }
     })
-
-  // Existing commented-out code remains unchanged
 })

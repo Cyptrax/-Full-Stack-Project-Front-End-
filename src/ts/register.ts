@@ -1,6 +1,13 @@
 import { FormValidator } from "./formvalidator.ts"
 import { Field, Validator } from "./validator-types.ts"
-import { postRegister } from "./service.ts"
+import { postRegister, LoginPayload } from "./service.ts"
+import { login } from "./utils/auth.ts" // Import the login function
+
+// Utility function to get query parameters
+const getQueryParam = (param: string): string | null => {
+  const urlParams = new URLSearchParams(window.location.search)
+  return urlParams.get(param)
+}
 
 const registerForm = document.getElementById("register-form") as HTMLFormElement
 
@@ -152,14 +159,43 @@ registerForm.addEventListener("submit", function (e: SubmitEvent) {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
   }
-  // console.log(data)
 
   postRegister(data)
     .then((json) => {
       console.log(json)
-      console.log("Succesvol ingelogd")
+      console.log("Succesvol geregistreerd")
+
+      // Automatically log in the user after registration
+      const loginData: LoginPayload = {
+        email: data.email,
+        password: data.password,
+      }
+
+      return login(loginData)
+    })
+    .then(() => {
+      // After successful login, determine where to redirect
+      const redirectParam = getQueryParam("redirect")
+      const redirectUrl = redirectParam
+        ? decodeURIComponent(redirectParam)
+        : null
+
+      if (redirectUrl) {
+        // Validate the redirect URL to prevent open redirects
+        // Ensure it starts with '/' and doesn't contain protocol (e.g., 'http://')
+        const isValidRedirect =
+          redirectUrl.startsWith("/") && !redirectUrl.startsWith("//")
+
+        if (isValidRedirect) {
+          window.location.href = redirectUrl
+        } else {
+          window.location.href = "../" // Fallback to homepage if validation fails
+        }
+      } else {
+        window.location.href = "../"
+      }
+
       registerForm.reset()
-      window.location.href = "/login/"
     })
     .catch((error) => {
       console.error(error)
