@@ -96,8 +96,13 @@ export const handleHeartClick = async (event: Event): Promise<void> => {
   // **Check if User is Logged In**
   const token = localStorage.getItem("accessToken")
   if (!token) {
-    // **Redirect to Login Page**
-    window.location.href = "/login/"
+    // **Store the Intended Favorite Action in Session Storage**
+    sessionStorage.setItem("pending_favorite_id", itemId.toString())
+
+    // **Redirect to Login Page with Redirect Parameter**
+    const currentPath =
+      window.location.pathname + window.location.search + window.location.hash
+    window.location.href = `/login/?redirect=${encodeURIComponent(currentPath)}`
     return
   }
 
@@ -107,11 +112,13 @@ export const handleHeartClick = async (event: Event): Promise<void> => {
       await removeFavorite(itemId)
       heartIcon.src = "/images/heart_empty.png"
       heartIcon.alt = "Favorite"
+      removeFavoriteFromSet(itemId)
     } else {
       // **Add to Favorites**
       await addFavorite(itemId)
       heartIcon.src = "/images/heart_full.png"
       heartIcon.alt = "Unfavorite"
+      addFavoriteToSet(itemId)
     }
   } catch (error) {
     alert((error as Error).message)

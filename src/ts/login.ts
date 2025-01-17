@@ -1,5 +1,5 @@
 import { FormValidator } from "./formvalidator.ts"
-import { Field } from "./validator-types.ts"
+import { Field, Validator } from "./validator-types.ts"
 import { LoginPayload } from "./service.ts"
 import { login } from "./utils/auth.ts"
 
@@ -129,14 +129,7 @@ loginForm.addEventListener("submit", function (e: SubmitEvent) {
       loginForm.reset()
     })
     .catch((error) => {
-      // Handle login errors
-      const errorSummary = document.getElementById(
-        "error-summary",
-      ) as HTMLElement
-      if (errorSummary) {
-        errorSummary.textContent =
-          error instanceof Error ? error.message : String(error)
-        errorSummary.classList.remove("hidden")
-      }
+      // console.error(error)
+      formValidator.showSummary(error as Validator[])
     })
 })

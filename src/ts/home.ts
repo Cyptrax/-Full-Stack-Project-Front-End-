@@ -1,7 +1,7 @@
 import { getPopularNow, getEndingSoon, getPopularForHire } from "./service"
 import { Item, CategoriesResponse, Category } from "./types"
-import { fetchUserFavorites } from "./favourites.ts"
-import { userFavorites } from "./utils/favorites-state"
+import { fetchUserFavorites, addFavorite } from "./favourites.ts"
+import { userFavorites, addFavoriteToSet } from "./utils/favorites-state"
 import { createItemCard } from "./utils/itemCard"
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL as string
@@ -111,6 +111,28 @@ const handleSearch = (): void => {
   }
 }
 
+// Function to perform pending favorite action
+const performPendingFavorite = async (): Promise<void> => {
+  const pendingFavoriteId = sessionStorage.getItem("pending_favorite_id")
+  if (pendingFavoriteId) {
+    const itemId = parseInt(pendingFavoriteId, 10)
+    if (!isNaN(itemId)) {
+      await addFavorite(itemId)
+      addFavoriteToSet(itemId)
+
+      const heartIcon = document.querySelector(
+        `img[data-item-id="${itemId}"]`,
+      ) as HTMLImageElement
+      if (heartIcon) {
+        heartIcon.src = "/images/heart_full.png"
+        heartIcon.alt = "Unfavorite"
+      }
+
+      sessionStorage.removeItem("pending_favorite_id")
+    }
+  }
+}
+
 // Initialize homepage
 const initHomepage = async (): Promise<void> => {
   try {
@@ -139,6 +161,9 @@ const initHomepage = async (): Promise<void> => {
         }
       })
     }
+
+    // **Perform Pending Favorite Action if Exists**
+    await performPendingFavorite()
   } catch (error) {
     console.error("Error initializing homepage:", error)
   }
