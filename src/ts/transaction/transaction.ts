@@ -8,6 +8,16 @@ import {
 import { AuctionPayload, RentalPayload, SalePayload } from "./types.ts"
 import { Validator } from "../validator-types.ts"
 
+const isLoggedIn = (): boolean => {
+  return !!localStorage.getItem("accessToken")
+}
+
+const redirectToLogin = (): void => {
+  const currentPath =
+    window.location.pathname + window.location.search + window.location.hash
+  window.location.href = `/login/?redirect=${encodeURIComponent(currentPath)}`
+}
+
 const transactionform = document.querySelector(
   "#transaction-form",
 ) as HTMLFormElement
@@ -30,8 +40,11 @@ if (!transactionform) {
   throw new Error("Cannot find transaction form")
 }
 
-if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../"
+// **Modify the authentication check here**
+if (!isLoggedIn()) {
+  redirectToLogin()
+  // Optionally, you can return to prevent further script execution
+  // return
 }
 
 const formValidator = new FormValidator(transactionform)
@@ -70,7 +83,7 @@ if (id) {
                 document.querySelectorAll('input[name="huurtijd"]'),
               ).some((radio) => (radio as HTMLInputElement).checked)
             },
-            message: "Please select an item type",
+            message: "Please select a rental duration",
           })
 
           formValidator.addValidator({
@@ -85,7 +98,7 @@ if (id) {
               }
               return false
             },
-            message: "Invalid tijd",
+            message: "Invalid rental duration",
           })
           if (tijdparam == "maand") {
             console.log(tijdparam)
@@ -124,7 +137,7 @@ if (id) {
               }
               return false
             },
-            message: "Invalid prijs",
+            message: "Invalid bid amount",
           })
         }
       } else {
@@ -148,7 +161,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid stad",
+  message: "Invalid city",
 })
 
 formValidator.addValidator({
@@ -163,7 +176,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid adress",
+  message: "Invalid address",
 })
 
 formValidator.addValidator({
@@ -178,7 +191,7 @@ formValidator.addValidator({
     }
     return false
   },
-  message: "Invalid huisnummer",
+  message: "Invalid house number",
 })
 
 formValidator.addValidator({
@@ -188,7 +201,7 @@ formValidator.addValidator({
       (radio) => (radio as HTMLInputElement).checked,
     )
   },
-  message: "Please select an item type",
+  message: "Please select a payment method",
 })
 
 radioButtons.forEach((radio) => {
@@ -213,7 +226,7 @@ radioButtons.forEach((radio) => {
           }
           return false
         },
-        message: "Invalid amount",
+        message: "Invalid card number",
       })
       formValidator.addValidator({
         name: "name",
@@ -227,7 +240,7 @@ radioButtons.forEach((radio) => {
           }
           return false
         },
-        message: "Invalid amount",
+        message: "Invalid name",
       })
       formValidator.addValidator({
         name: "date",
@@ -241,7 +254,7 @@ radioButtons.forEach((radio) => {
           }
           return false
         },
-        message: "Invalid amount",
+        message: "Invalid expiration date",
       })
       formValidator.addValidator({
         name: "cvv",
@@ -257,7 +270,7 @@ radioButtons.forEach((radio) => {
           }
           return false
         },
-        message: "Invalid amount",
+        message: "Invalid CVV",
       })
     }
   })
@@ -272,8 +285,6 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
 
   const formData = new FormData(transactionform)
 
-  // console.log(cata)
-
   if (cata === "auction") {
     console.log("auction")
     const payloadauction: AuctionPayload = {
@@ -283,12 +294,11 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
       street: formData.get("address") as string,
       nummer: Number(formData.get("nummer")),
     }
-    // console.log(payloadauction)
 
     AuctionTransaction(payloadauction)
       .then((json) => {
         console.log(json)
-        console.log("Succesvol rental toegevoegd")
+        console.log("Successfully added auction bid")
         transactionform.reset()
         window.location.href = "../../transaction/thank-you/"
       })
@@ -312,12 +322,11 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
       nummer: Number(formData.get("nummer")),
       tijd: soortValue,
     }
-    // console.log(payloadrental)
-    // return
+
     RentalTransaction(payloadrental)
       .then((json) => {
         console.log(json)
-        console.log("Succesvol rental toegevoegd")
+        console.log("Successfully added rental")
         transactionform.reset()
         window.location.href = "../../transaction/thank-you/"
       })
@@ -337,7 +346,7 @@ transactionform.addEventListener("submit", function (e: SubmitEvent) {
     SaleTransaction(payloadsale)
       .then((json) => {
         console.log(json)
-        console.log("Succesvol sale toegevoegd")
+        console.log("Successfully added sale")
         transactionform.reset()
         window.location.href = "../../transaction/thank-you/"
       })
