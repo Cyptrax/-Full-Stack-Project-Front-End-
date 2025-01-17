@@ -187,3 +187,21 @@ fieldset div {
     width: 70%;
   }
 }
+
+.redirect-message {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #ffd42a;
+  border-radius: 0.3rem;
+  background-color: #ffefc5;
+  color: #665c00;
+  font-size: 1.1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}

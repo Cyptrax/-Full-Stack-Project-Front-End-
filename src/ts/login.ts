@@ -23,7 +23,23 @@ if (registerButton) {
   })
 }
 
-console.log("test")
+const displayRedirectMessage = (): void => {
+  const redirectParam = getQueryParam("redirect")
+  if (redirectParam) {
+    const redirectMessage = document.getElementById(
+      "redirect-message",
+    ) as HTMLDivElement
+    if (redirectMessage) {
+      redirectMessage.classList.remove("hidden")
+      redirectMessage.classList.add("visible")
+    }
+  }
+}
+
+// Display the redirect message on page load if redirected
+document.addEventListener("DOMContentLoaded", () => {
+  displayRedirectMessage()
+})
 
 // Check if the user is already logged in
 if (localStorage.getItem("accessToken")) {
