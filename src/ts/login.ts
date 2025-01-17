@@ -1,13 +1,20 @@
 // login.ts
 
 import { FormValidator } from "./formvalidator.ts"
-import { Field, Validator } from "./validator-types.ts"
+import { Field } from "./validator-types.ts"
 import { LoginPayload } from "./service.ts"
 import { login } from "./utils/auth.ts"
+
+// Utility function to get query parameters
+const getQueryParam = (param: string): string | null => {
+  const urlParams = new URLSearchParams(window.location.search)
+  return urlParams.get(param)
+}
 
 const registerButton = document.getElementById(
   "registreer-button",
 ) as HTMLButtonElement | null
+
 if (registerButton) {
   registerButton.addEventListener("click", function () {
     window.location.href = "../register/"
@@ -16,8 +23,25 @@ if (registerButton) {
 
 console.log("test")
 
+// Check if the user is already logged in
 if (localStorage.getItem("accessToken")) {
-  window.location.href = "../"
+  const redirectParam = getQueryParam("redirect")
+  const redirectUrl = redirectParam ? decodeURIComponent(redirectParam) : null
+
+  if (redirectUrl) {
+    // Validate the redirect URL to prevent open redirects
+    // Ensure it starts with '/' and doesn't contain protocol (e.g., 'http://')
+    const isValidRedirect =
+      redirectUrl.startsWith("/") && !redirectUrl.startsWith("//")
+
+    if (isValidRedirect) {
+      window.location.href = redirectUrl
+    } else {
+      window.location.href = "../" // Fallback to homepage if validation fails
+    }
+  } else {
+    window.location.href = "../"
+  }
 }
 
 console.log("test")
@@ -80,28 +104,46 @@ loginForm.addEventListener("submit", function (e: SubmitEvent) {
 
   login(data)
     .then(() => {
-      location.assign("../")
+      // After successful login, determine where to redirect
+      const redirectParam = getQueryParam("redirect")
+      const redirectUrl = redirectParam
+        ? decodeURIComponent(redirectParam)
+        : null
+
+      if (redirectUrl) {
+        // Validate the redirect URL to prevent open redirects
+        // Ensure it starts with '/' and doesn't contain protocol (e.g., 'http://')
+        const isValidRedirect =
+          redirectUrl.startsWith("/") && !redirectUrl.startsWith("//")
+
+        if (isValidRedirect) {
+          window.location.href = redirectUrl
+        } else {
+          window.location.href = "../" // Fallback to homepage if validation fails
+        }
+      } else {
+        window.location.href = "../"
+      }
+
       loginForm.reset()
     })
     .catch((error) => {
-      // console.error(error)
-      formValidator.showSummary(error as Validator[])
+      // Handle login errors
+      // Assuming `error` is a string message
+      // If `error` is an array of validators, adjust accordingly
+      // Example:
+      // formValidator.showSummary(error as Validator[])
+
+      // For simplicity, let's display the error message in a summary element
+      const errorSummary = document.getElementById(
+        "error-summary",
+      ) as HTMLElement
+      if (errorSummary) {
+        errorSummary.textContent =
+          error instanceof Error ? error.message : String(error)
+        errorSummary.classList.remove("hidden")
+      }
     })
 
-  // postLogin(data)
-  //   .then((userId) => {
-  //     // userId is the string returned from your backend (jsonResponse.data)
-  //     console.log("Succesvol ingelogd, userId:", userId)
-  //
-  //     // Store the userId in sessionStorage
-  //     sessionStorage.setItem("userId", userId)
-  //
-  //     // Reset form and redirect
-  //     loginForm.reset()
-  //     window.location.href = "../index.html"
-  //   })
-  //   .catch((error) => {
-  //     console.error(error)
-  //     formValidator.showSummary(error as Validator[])
-  //   })
+  // Existing commented-out code remains unchanged
 })

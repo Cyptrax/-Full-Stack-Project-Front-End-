@@ -100,6 +100,9 @@ nav ul li {
 .nav-right li {
   height: 2.3em;
   padding: 0.3em;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
 .nav-right li div {
@@ -140,6 +143,10 @@ nav ul li {
   color: var(--white);
   font-size: 1.5rem;
   text-decoration: none;
+}
+
+.nav-right li:hover {
+  transform: translateY(-3px);
 }
 
 .profile-dropdown {

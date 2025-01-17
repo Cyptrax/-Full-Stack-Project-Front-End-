@@ -96,7 +96,10 @@ const renderAuctionDetails = (item: AuctionItem): void => {
   endDate.textContent = `Ends on: ${endDateObj.toLocaleDateString(undefined, options)}`
 }
 
-// Function to handle bid form submission
+const isLoggedIn = (): boolean => {
+  return !!localStorage.getItem("accessToken")
+}
+
 const handleBidForm = (itemId: number, currentHighestBid: number): void => {
   const bidForm = document.getElementById("bid-form") as HTMLFormElement
   const bidAmountInput = document.getElementById(
@@ -107,7 +110,15 @@ const handleBidForm = (itemId: number, currentHighestBid: number): void => {
   bidForm.addEventListener("submit", (e: Event) => {
     e.preventDefault()
 
-    const bidAmount = bidAmountInput.value.trim() // Trim whitespace
+    if (!isLoggedIn()) {
+      // Construct a relative URL for redirection
+      const currentPath =
+        window.location.pathname + window.location.search + window.location.hash
+      window.location.href = `../../login/?redirect=${encodeURIComponent(currentPath)}`
+      return
+    }
+
+    const bidAmount = bidAmountInput.value.trim()
 
     if (bidAmount === "") {
       // If input is empty
@@ -207,7 +218,6 @@ const initAuctionPage = async () => {
   }
 }
 
-// Run the initializer when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   void initAuctionPage()
 })

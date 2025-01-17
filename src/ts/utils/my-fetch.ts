@@ -1,4 +1,3 @@
-// Filename: my-fetch.ts
 import {
   getAccessToken,
   refreshAccessToken,
@@ -17,12 +16,10 @@ export const myFetch = async (
   const currentTimeInSeconds = Math.floor(Date.now() / 1000)
   if (decodedToken?.exp - 60 < currentTimeInSeconds) {
     await refreshAccessToken().catch(() => {
-      // todo: "log out" and redirect?
       location.assign("../logout/")
     })
   }
-  // add the Authorizatoin header,
-  // keep the rest
+
   init.headers = {
     ...init.headers,
     Authorization: `Bearer ${getAccessToken().accessToken}`,
