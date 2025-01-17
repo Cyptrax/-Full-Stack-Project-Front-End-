@@ -16,7 +16,9 @@ let count = 0
 const cat = document.querySelector("#cat")
 
 if (!localStorage.getItem("accessToken")) {
-  window.location.href = "../../login/"
+  const currentPath =
+    window.location.pathname + window.location.search + window.location.hash
+  window.location.href = `../../login/?redirect=${encodeURIComponent(currentPath)}`
 }
 
 getCategories()
